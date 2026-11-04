@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MixxxControllerPreset schemaVersion="1" mixxxVersion="2.4.0+">
+  <info>
+    <name>Mixette Clock</name>
+    <description>Tempo, phase et état du leader Mixxx vers SuperCollider.</description>
+  </info>
+  <controller id="Mixette Clock">
+    <scriptfiles>
+      <file filename="MixetteClockConfig.js" />
+      <file filename="MixetteClock.js" functionprefix="MixetteClock" />
+    </scriptfiles>
+    <controls />
+  </controller>
+</MixxxControllerPreset>

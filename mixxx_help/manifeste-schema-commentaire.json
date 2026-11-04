@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "format": "mixette-k3-comment",
+  "encoding": "json-object-inside-xml-comment",
+  "display": {
+    "emptyField": "omit",
+    "fieldOrder": [
+      "physicalNumber",
+      "control",
+      "gesture",
+      "modifiers",
+      "action",
+      "led",
+      "explanation"
+    ]
+  },
+  "record": {
+    "type": "object",
+    "required": [
+      "physicalNumber",
+      "control",
+      "explanation"
+    ],
+    "properties": {
+      "physicalNumber": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "control": {
+        "type": "string",
+        "minLength": 1
+      },
+      "gesture": {
+        "type": "string",
+        "values": [
+          "press",
+          "double_press",
+          "long_press",
+          "turn"
+        ]
+      },
+      "modifiers": {
+        "type": "array",
+        "values": [
+          "SHIFT"
+        ],
+        "empty": []
+      },
+      "action": {
+        "type": "string",
+        "minLength": 1
+      },
+      "led": {
+        "optional": true,
+        "type": "object",
+        "required": [
+          "changes"
+        ],
+        "properties": {
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "state",
+                "color",
+                "brightness"
+              ],
+              "properties": {
+                "state": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "color": {
+                  "type": "string",
+                  "values": [
+                    "red",
+                    "green",
+                    "blue",
+                    "purple",
+                    "amber",
+                    "orange",
+                    "yellow",
+                    "cyan",
+                    "lime",
+                    "teal",
+                    "white",
+                    "magenta",
+                    "unspecified"
+                  ]
+                },
+                "brightness": {
+                  "type": "string",
+                  "values": [
+                    "off",
+                    "dim",
+                    "full"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "explanation": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

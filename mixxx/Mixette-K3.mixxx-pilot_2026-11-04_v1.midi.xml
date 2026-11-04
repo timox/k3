@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MixxxControllerPreset schemaVersion="1" mixxxVersion="2.4.0+">
+  <info><name>Mixette K3 - Mixxx - pilote actif - deux platines</name><description>Preset actif : deux platines, effets, hotcues, bibliothèque et sélecteurs de paramètres.</description></info>
+  <controller id="Mixette K3"><scriptfiles><file filename="Mixette-K3.mixxx-pilot.js" functionprefix="MixetteK3Pilot"/></scriptfiles><controls>
+  <!-- {"physicalNumber":1,"control":"ENC-A","gesture":"double_press","modifiers":[],"action":"deck1.loop.toggle","explanation":"Entre ou sort du mode LOOP de la platine 1."} -->
+  <!-- {"physicalNumber":1,"control":"ENC-A","gesture":"turn","modifiers":[],"action":"deck1.loop.size","explanation":"Règle la longueur de la boucle de la platine 1 quand le mode tonalité est inactif."} -->
+  <!-- {"physicalNumber":1,"control":"ENC-A","gesture":"turn","modifiers":[],"action":"deck1.tone.navigate","led":{"changes":[{"state":"tone_mode_inactive","color":"unspecified","brightness":"off"},{"state":"tone_mode_active","color":"blue","brightness":"full"}]},"explanation":"Navigue par demi-tons dans la tonalité de la platine 1 quand 22 est actif."} -->
+  <!-- {"physicalNumber":2,"control":"ENC-B","gesture":"turn","modifiers":[],"action":"deck1.selector","explanation":"Change le paramètre de la platine 1 ; déplace la boucle en mode LOOP."} -->
+  <!-- {"physicalNumber":3,"control":"ENC-C","gesture":"turn","modifiers":[],"action":"deck2.selector","explanation":"Change le paramètre de la platine 2 ; déplace la boucle en mode LOOP."} -->
+  <!-- {"physicalNumber":4,"control":"ENC-D","gesture":"double_press","modifiers":[],"action":"deck2.loop.toggle","explanation":"Entre ou sort du mode LOOP de la platine 2."} -->
+  <!-- {"physicalNumber":4,"control":"ENC-D","gesture":"turn","modifiers":[],"action":"deck2.loop.size","explanation":"Règle la longueur de la boucle de la platine 2 quand le mode tonalité est inactif."} -->
+  <!-- {"physicalNumber":4,"control":"ENC-D","gesture":"turn","modifiers":[],"action":"deck2.tone.navigate","led":{"changes":[{"state":"tone_mode_inactive","color":"unspecified","brightness":"off"},{"state":"tone_mode_active","color":"blue","brightness":"full"}]},"explanation":"Navigue par demi-tons dans la tonalité de la platine 2 quand 25 est actif."} -->
+  <!-- {"physicalNumber":5,"control":"A-EQ-HIGH","gesture":"turn","modifiers":[],"action":"deck1.eq.high","explanation":"Règle l’égaliseur aigu de la platine 1."} -->
+  <!-- {"physicalNumber":6,"control":"A-EQ-MID","gesture":"turn","modifiers":[],"action":"deck1.eq.mid","explanation":"Règle l’égaliseur médium de la platine 1."} -->
+  <!-- {"physicalNumber":7,"control":"A-EQ-LOW","gesture":"turn","modifiers":[],"action":"deck1.eq.low","explanation":"Règle l’égaliseur grave de la platine 1."} -->
+  <!-- {"physicalNumber":8,"control":"D-EQ-HIGH","gesture":"turn","modifiers":[],"action":"deck2.eq.high","explanation":"Règle l’égaliseur aigu de la platine 2."} -->
+  <!-- {"physicalNumber":9,"control":"D-EQ-MID","gesture":"turn","modifiers":[],"action":"deck2.eq.mid","explanation":"Règle l’égaliseur médium de la platine 2."} -->
+  <!-- {"physicalNumber":10,"control":"D-EQ-LOW","gesture":"turn","modifiers":[],"action":"deck2.eq.low","explanation":"Règle l’égaliseur grave de la platine 2."} -->
+  <!-- {"physicalNumber":11,"control":"A-TEMPO-UP","gesture":"press","modifiers":[],"action":"deck1.rate_temp_up","explanation":"Augmente temporairement le tempo de la platine 1."} -->
+  <!-- {"physicalNumber":12,"control":"A-TEMPO-DOWN","gesture":"press","modifiers":[],"action":"deck1.rate_temp_down","explanation":"Diminue temporairement le tempo de la platine 1."} -->
+  <!-- {"physicalNumber":13,"control":"A-CUE","gesture":"press","modifiers":[],"action":"deck1.pfl","explanation":"Active ou désactive l’écoute casque de la platine 1."} -->
+  <!-- {"physicalNumber":14,"control":"D-TEMPO-UP","gesture":"press","modifiers":[],"action":"deck2.rate_temp_up","explanation":"Augmente temporairement le tempo de la platine 2."} -->
+  <!-- {"physicalNumber":15,"control":"D-TEMPO-DOWN","gesture":"press","modifiers":[],"action":"deck2.rate_temp_down","explanation":"Diminue temporairement le tempo de la platine 2."} -->
+  <!-- {"physicalNumber":16,"control":"D-CUE","gesture":"press","modifiers":[],"action":"deck2.pfl","explanation":"Active ou désactive l’écoute casque de la platine 2."} -->
+  <!-- {"physicalNumber":22,"control":"A-TONE","gesture":"press","modifiers":[],"action":"deck1.tone.toggle","led":{"changes":[{"state":"tone_mode_inactive","color":"unspecified","brightness":"off"},{"state":"tone_mode_active","color":"blue","brightness":"full"}]},"explanation":"Active ou désactive le mode tonalité de la platine 1 ; LED bleue en mode actif."} -->
+  <!-- {"physicalNumber":25,"control":"B-TONE","gesture":"press","modifiers":[],"action":"deck2.tone.toggle","led":{"changes":[{"state":"tone_mode_inactive","color":"unspecified","brightness":"off"},{"state":"tone_mode_active","color":"blue","brightness":"full"}]},"explanation":"Active ou désactive le mode tonalité de la platine 2 ; LED bleue en mode actif."} -->
+  <!-- {"physicalNumber":23,"control":"H1-A","gesture":"press","modifiers":[],"action":"deck1.scrub.toggle","led":{"changes":[{"state":"scrub_inactive","color":"unspecified","brightness":"off"},{"state":"scrub_active","color":"green","brightness":"full"}]},"explanation":"Verrouille ou déverrouille le scrubbing de la platine 1."} -->
+  <!-- {"physicalNumber":24,"control":"H1-B","gesture":"press","modifiers":[],"action":"deck2.scrub.toggle","led":{"changes":[{"state":"scrub_inactive","color":"unspecified","brightness":"off"},{"state":"scrub_active","color":"green","brightness":"full"}]},"explanation":"Verrouille ou déverrouille le scrubbing de la platine 2."} -->
+  <!-- {"physicalNumber":26,"control":"A-PLAY","gesture":"press","modifiers":[],"action":"deck1.play","explanation":"Lecture ou pause de la platine 1."} -->
+  <!-- {"physicalNumber":26,"control":"A-PLAY","gesture":"press","modifiers":["SHIFT"],"action":"deck1.rate.reset","explanation":"Rétablit le tempo initial."} -->
+  <!-- {"physicalNumber":29,"control":"B-PLAY","gesture":"press","modifiers":[],"action":"deck2.play","explanation":"Lecture ou pause de la platine 2."} -->
+  <!-- {"physicalNumber":29,"control":"B-PLAY","gesture":"press","modifiers":["SHIFT"],"action":"deck2.rate.reset","explanation":"Rétablit le tempo initial."} -->
+  <!-- {"physicalNumber":30,"control":"A-SYNC","gesture":"long_press","modifiers":[],"action":"deck1.sync.toggle","explanation":"Active ou désactive la synchronisation de la platine 1."} -->
+  <!-- {"physicalNumber":30,"control":"A-SYNC","gesture":"double_press","modifiers":[],"action":"deck1.sync.leader","explanation":"Désigne la platine 1 comme leader."} -->
+  <!-- {"physicalNumber":31,"control":"B-SYNC","gesture":"long_press","modifiers":[],"action":"deck2.sync.toggle","explanation":"Active ou désactive la synchronisation de la platine 2."} -->
+  <!-- {"physicalNumber":31,"control":"B-SYNC","gesture":"double_press","modifiers":[],"action":"deck2.sync.leader","explanation":"Désigne la platine 2 comme leader."} -->
+  <!-- {"physicalNumber":32,"control":"A-LOAD","gesture":"press","modifiers":[],"action":"deck1.load_selected","explanation":"Charge la piste sélectionnée dans la platine 1."} -->
+  <!-- {"physicalNumber":33,"control":"B-LOAD","gesture":"press","modifiers":[],"action":"deck2.load_selected","explanation":"Charge la piste sélectionnée dans la platine 2."} -->
+  <!-- {"physicalNumber":34,"control":"NAV-TREE","gesture":"turn","modifiers":[],"action":"library.tree.navigate","explanation":"Parcourt l’arborescence de la bibliothèque."} -->
+  <!-- {"physicalNumber":34,"control":"NAV-TREE","gesture":"press","modifiers":[],"action":"library.tree.open","explanation":"Ouvre ou ferme l’élément sélectionné."} -->
+  <!-- {"physicalNumber":35,"control":"NAV-TRACKS","gesture":"turn","modifiers":[],"action":"library.tracks.navigate","explanation":"Parcourt la liste des pistes."} -->
+  <!-- {"physicalNumber":35,"control":"NAV-TRACKS","gesture":"press","modifiers":[],"action":"library.load_selected","explanation":"Charge la piste sélectionnée dans la première platine arrêtée."} -->
+  <!-- {"physicalNumber":37,"control":"SHIFT","gesture":"press","modifiers":[],"action":"modifier.shift","explanation":"Maintenir pour appliquer les fonctions secondaires."} -->
+  <!-- {"physicalNumber":18,"control":"A-VOL","gesture":"turn","modifiers":[],"action":"deck1.volume","explanation":"Règle le volume de la platine 1."} -->
+  <!-- {"physicalNumber":19,"control":"B-SCR","gesture":"turn","modifiers":[],"action":"deck1.scrub.position","explanation":"Déplace la position de lecture de la platine 1 quand H1-A est actif."} -->
+  <!-- {"physicalNumber":20,"control":"C-SCR","gesture":"turn","modifiers":[],"action":"deck2.scrub.position","explanation":"Déplace la position de lecture de la platine 2 quand H1-B est actif."} -->
+  <!-- {"physicalNumber":21,"control":"D-VOL","gesture":"turn","modifiers":[],"action":"deck2.volume","explanation":"Règle le volume de la platine 2."} -->
+  <!-- {"physicalNumber":27,"control":"H2-A","gesture":"press","modifiers":[],"action":"deck1.hotcue.2","explanation":"Active le hotcue 2 de la platine 1."} -->
+  <!-- {"physicalNumber":27,"control":"H2-A","gesture":"press","modifiers":["SHIFT"],"action":"deck1.hotcue.2.clear","explanation":"Efface le hotcue 2 de la platine 1."} -->
+  <!-- {"physicalNumber":28,"control":"H2-B","gesture":"press","modifiers":[],"action":"deck2.hotcue.2","explanation":"Active le hotcue 2 de la platine 2."} -->
+  <!-- {"physicalNumber":28,"control":"H2-B","gesture":"press","modifiers":["SHIFT"],"action":"deck2.hotcue.2.clear","explanation":"Efface le hotcue 2 de la platine 2."} -->
+      <control><group>[Master]</group><key>MixetteK3Pilot.shiftInput</key><status>0x90</status><midino>0x0f</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.shiftInput</key><status>0x80</status><midino>0x0f</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.loopSize1</key><status>0xb0</status><midino>0x00</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.loopToggle1</key><status>0x90</status><midino>0x34</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.loopToggle1</key><status>0x80</status><midino>0x34</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.selectorTurn1</key><status>0xb0</status><midino>0x01</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.selectorPush1</key><status>0x90</status><midino>0x35</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.selectorPush1</key><status>0x80</status><midino>0x35</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.volume1</key><status>0xb0</status><midino>0x10</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.seekFader1</key><status>0xb0</status><midino>0x11</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.eq1_0</key><status>0xb0</status><midino>0x04</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.eq1_1</key><status>0xb0</status><midino>0x08</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.eq1_2</key><status>0xb0</status><midino>0x0c</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button1_0</key><status>0x90</status><midino>0x30</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button1_0</key><status>0x80</status><midino>0x30</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button1_1</key><status>0x90</status><midino>0x2c</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button1_1</key><status>0x80</status><midino>0x2c</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button1_2</key><status>0x90</status><midino>0x28</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button1_2</key><status>0x80</status><midino>0x28</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad1_0</key><status>0x91</status><midino>0x24</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad1_0</key><status>0x81</status><midino>0x24</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad1_1</key><status>0x90</status><midino>0x20</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad1_1</key><status>0x80</status><midino>0x20</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad1_2</key><status>0x90</status><midino>0x1c</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad1_2</key><status>0x80</status><midino>0x1c</midino><options><script-binding/></options></control>
+      <control><group>[Channel1]</group><key>LoadSelectedTrack</key><status>0x90</status><midino>0x74</midino><options><normal/></options></control>
+      <control><group>[Channel1]</group><key>LoadSelectedTrack</key><status>0x80</status><midino>0x74</midino><options><normal/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue1_1</key><status>0x91</status><midino>0x0f</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue1_1</key><status>0x81</status><midino>0x0f</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue1_2</key><status>0x90</status><midino>0x3a</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue1_2</key><status>0x80</status><midino>0x3a</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue1_3</key><status>0x90</status><midino>0x1d</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue1_3</key><status>0x80</status><midino>0x1d</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue1_4</key><status>0x90</status><midino>0x75</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue1_4</key><status>0x80</status><midino>0x75</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.loopSize2</key><status>0xb0</status><midino>0x03</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.loopToggle2</key><status>0x90</status><midino>0x37</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.loopToggle2</key><status>0x80</status><midino>0x37</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.selectorTurn2</key><status>0xb0</status><midino>0x02</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.selectorPush2</key><status>0x90</status><midino>0x36</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.selectorPush2</key><status>0x80</status><midino>0x36</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.volume2</key><status>0xb0</status><midino>0x13</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.seekFader2</key><status>0xb0</status><midino>0x12</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.eq2_0</key><status>0xb0</status><midino>0x07</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.eq2_1</key><status>0xb0</status><midino>0x0b</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.eq2_2</key><status>0xb0</status><midino>0x0f</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button2_0</key><status>0x90</status><midino>0x5f</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button2_0</key><status>0x80</status><midino>0x5f</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button2_1</key><status>0x90</status><midino>0x5c</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button2_1</key><status>0x80</status><midino>0x5c</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button2_2</key><status>0x90</status><midino>0x1a</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.button2_2</key><status>0x80</status><midino>0x1a</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad2_0</key><status>0x91</status><midino>0x39</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad2_0</key><status>0x81</status><midino>0x39</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad2_1</key><status>0x90</status><midino>0x23</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad2_1</key><status>0x80</status><midino>0x23</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad2_2</key><status>0x90</status><midino>0x1f</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.pad2_2</key><status>0x80</status><midino>0x1f</midino><options><script-binding/></options></control>
+      <control><group>[Channel2]</group><key>LoadSelectedTrack</key><status>0x90</status><midino>0x79</midino><options><normal/></options></control>
+      <control><group>[Channel2]</group><key>LoadSelectedTrack</key><status>0x80</status><midino>0x79</midino><options><normal/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue2_1</key><status>0x91</status><midino>0x38</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue2_1</key><status>0x81</status><midino>0x38</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue2_2</key><status>0x90</status><midino>0x22</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue2_2</key><status>0x80</status><midino>0x22</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue2_3</key><status>0x90</status><midino>0x1e</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue2_3</key><status>0x80</status><midino>0x1e</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue2_4</key><status>0x90</status><midino>0x78</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.hotcue2_4</key><status>0x80</status><midino>0x78</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.libraryTree</key><status>0xb0</status><midino>0x14</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.libraryTreePush</key><status>0x90</status><midino>0x0d</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.libraryTreePush</key><status>0x80</status><midino>0x0d</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.libraryTracks</key><status>0xb0</status><midino>0x15</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.libraryLoad</key><status>0x90</status><midino>0x0e</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteK3Pilot.libraryLoad</key><status>0x80</status><midino>0x0e</midino><options><script-binding/></options></control>
+  </controls><outputs/></controller>
+</MixxxControllerPreset>

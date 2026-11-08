@@ -1,0 +1,542 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - heading "Arturia MiniLab mkII · repères Mixxx" [level=1] [ref=e4]
+    - paragraph [ref=e5]: "Plan des contrôles et fiche de chaque geste. La page ne contient aucune donnée : importez un preset Mixxx commenté ou un manifeste."
+  - generic [ref=e6]:
+    - generic [ref=e7] [cursor=pointer]: Importer un fichier…
+    - textbox "nom-fichier.xml (même dossier)" [ref=e8]: Mixette-MiniLab-mkII.midi.xml
+    - button "Charger" [active] [ref=e9] [cursor=pointer]
+    - button "Modifier les libellés" [ref=e10] [cursor=pointer]
+    - button "Exporter le XML" [ref=e11] [cursor=pointer]
+    - button "Exporter en PDF" [ref=e12] [cursor=pointer]
+  - paragraph [ref=e13]:
+    - generic [ref=e141]: "Source : Mixette-MiniLab-mkII.midi.xml"
+    - generic [ref=e142]: 65 gestes documentés
+    - generic [ref=e143] [cursor=pointer]: 51 liaisons MIDI brutes
+    - generic [ref=e144] [cursor=pointer]: vider
+  - img "Plan du MiniLab mkII" [ref=e145]:
+    - generic [ref=e148]: PITCH
+    - generic [ref=e150]: MOD
+    - generic [ref=e153]: SHIFT
+    - generic [ref=e154]: PADS
+    - generic [ref=e190]:
+      - generic [ref=e191] [cursor=pointer]
+      - generic: "1"
+    - generic [ref=e192]:
+      - generic [ref=e193] [cursor=pointer]
+      - generic: "2"
+    - generic [ref=e194]:
+      - generic [ref=e195] [cursor=pointer]
+      - generic: "3"
+    - generic [ref=e196]:
+      - generic [ref=e197] [cursor=pointer]
+      - generic: "4"
+    - generic [ref=e198]:
+      - generic [ref=e199] [cursor=pointer]
+      - generic: "5"
+    - generic [ref=e200]:
+      - generic [ref=e201] [cursor=pointer]
+      - generic: "6"
+    - generic [ref=e202]:
+      - generic [ref=e203] [cursor=pointer]
+      - generic: "7"
+    - generic [ref=e204]:
+      - generic [ref=e205] [cursor=pointer]
+      - generic: "8"
+    - generic [ref=e206]:
+      - generic [ref=e207] [cursor=pointer]
+      - generic: "9"
+    - generic [ref=e208]:
+      - generic [ref=e209] [cursor=pointer]
+      - generic: "10"
+    - generic [ref=e210]:
+      - generic [ref=e211] [cursor=pointer]
+      - generic: "11"
+    - generic [ref=e212]:
+      - generic [ref=e213] [cursor=pointer]
+      - generic: "12"
+    - generic [ref=e214]:
+      - generic [ref=e215] [cursor=pointer]
+      - generic: "13"
+    - generic [ref=e216]:
+      - generic [ref=e217] [cursor=pointer]
+      - generic: "14"
+    - generic [ref=e218]:
+      - generic [ref=e219] [cursor=pointer]
+      - generic: "15"
+    - generic [ref=e220]:
+      - generic [ref=e221] [cursor=pointer]
+      - generic: "16"
+    - generic [ref=e222]:
+      - generic [ref=e223] [cursor=pointer]
+      - generic: "17"
+    - generic [ref=e224]:
+      - generic [ref=e225] [cursor=pointer]
+      - generic: "18"
+    - generic [ref=e226]:
+      - generic [ref=e227] [cursor=pointer]
+      - generic: "19"
+    - generic [ref=e228]:
+      - generic [ref=e229] [cursor=pointer]
+      - generic: "27"
+    - generic [ref=e230]:
+      - generic [ref=e231] [cursor=pointer]
+      - generic: "20"
+    - generic [ref=e232]:
+      - generic [ref=e233] [cursor=pointer]
+      - generic: "28"
+    - generic [ref=e234]:
+      - generic [ref=e235] [cursor=pointer]
+      - generic: "21"
+    - generic [ref=e236]:
+      - generic [ref=e237] [cursor=pointer]
+      - generic: "29"
+    - generic [ref=e238]:
+      - generic [ref=e239] [cursor=pointer]
+      - generic: "22"
+    - generic [ref=e240]:
+      - generic [ref=e241] [cursor=pointer]
+      - generic: "30"
+    - generic [ref=e242]:
+      - generic [ref=e243] [cursor=pointer]
+      - generic: "23"
+    - generic [ref=e244]:
+      - generic [ref=e245] [cursor=pointer]
+      - generic: "31"
+    - generic [ref=e246]:
+      - generic [ref=e247] [cursor=pointer]
+      - generic: "24"
+    - generic [ref=e248]:
+      - generic [ref=e249] [cursor=pointer]
+      - generic: "32"
+    - generic [ref=e250]:
+      - generic [ref=e251] [cursor=pointer]
+      - generic: "25"
+    - generic [ref=e252]:
+      - generic [ref=e253] [cursor=pointer]
+      - generic: "33"
+    - generic [ref=e254]:
+      - generic [ref=e255] [cursor=pointer]
+      - generic: "26"
+    - generic [ref=e256]:
+      - generic [ref=e257] [cursor=pointer]
+      - generic: "34"
+    - generic [ref=e258]:
+      - generic [ref=e259] [cursor=pointer]
+      - generic: "35"
+    - generic [ref=e260]:
+      - generic [ref=e261] [cursor=pointer]
+      - generic: "36"
+    - generic [ref=e262]:
+      - generic [ref=e263] [cursor=pointer]
+      - generic: "37"
+    - generic [ref=e264]:
+      - generic [ref=e265] [cursor=pointer]
+      - generic: "38"
+    - generic [ref=e266]:
+      - generic [ref=e267] [cursor=pointer]
+      - generic: "39"
+  - generic [ref=e268]:
+    - generic [ref=e269]:
+      - heading "1 ENC-1" [level=2] [ref=e270]:
+        - generic [ref=e271]: "1"
+        - generic [ref=e272]: ENC-1
+      - generic [ref=e273]:
+        - generic "rotation" [ref=e274]: ↻
+        - paragraph [ref=e275]: Parcourt la liste des pistes de la bibliothèque.
+      - generic [ref=e276]:
+        - generic "rotation" [ref=e277]: ↻
+        - paragraph [ref=e278]:
+          - generic [ref=e279]: SHIFT
+          - text: Parcourt l’arborescence de la bibliothèque.
+    - generic [ref=e281]:
+      - heading "2 A-EQ-HIGH" [level=2] [ref=e282]:
+        - generic [ref=e283]: "2"
+        - generic [ref=e284]: A-EQ-HIGH
+      - generic [ref=e285]:
+        - generic "rotation" [ref=e286]: ↻
+        - paragraph [ref=e287]: Règle l’égaliseur aigu de la platine 1.
+    - generic [ref=e288]:
+      - heading "3 A-EQ-MID" [level=2] [ref=e289]:
+        - generic [ref=e290]: "3"
+        - generic [ref=e291]: A-EQ-MID
+      - generic [ref=e292]:
+        - generic "rotation" [ref=e293]: ↻
+        - paragraph [ref=e294]: Règle l’égaliseur médium de la platine 1.
+    - generic [ref=e295]:
+      - heading "4 A-EQ-LOW" [level=2] [ref=e296]:
+        - generic [ref=e297]: "4"
+        - generic [ref=e298]: A-EQ-LOW
+      - generic [ref=e299]:
+        - generic "rotation" [ref=e300]: ↻
+        - paragraph [ref=e301]: Règle l’égaliseur grave de la platine 1.
+    - generic [ref=e302]:
+      - heading "5 A-FILTER" [level=2] [ref=e303]:
+        - generic [ref=e304]: "5"
+        - generic [ref=e305]: A-FILTER
+      - generic [ref=e306]:
+        - generic "rotation" [ref=e307]: ↻
+        - paragraph [ref=e308]: Balaye le filtre (QuickEffect) de la platine 1.
+    - generic [ref=e309]:
+      - heading "6 A-VOLUME" [level=2] [ref=e310]:
+        - generic [ref=e311]: "6"
+        - generic [ref=e312]: A-VOLUME
+      - generic [ref=e313]:
+        - generic "rotation" [ref=e314]: ↻
+        - paragraph [ref=e315]: Règle le volume de la platine 1.
+      - generic [ref=e316]:
+        - generic "rotation" [ref=e317]: ↻
+        - paragraph [ref=e318]:
+          - generic [ref=e319]: SHIFT
+          - text: Règle le gain d’entrée (trim) de la platine 1.
+    - generic [ref=e321]:
+      - heading "7 A-TEMPO" [level=2] [ref=e322]:
+        - generic [ref=e323]: "7"
+        - generic [ref=e324]: A-TEMPO
+      - generic [ref=e325]:
+        - generic "rotation" [ref=e326]: ↻
+        - paragraph [ref=e327]: Règle le tempo de la platine 1.
+      - generic [ref=e328]:
+        - generic "rotation" [ref=e329]: ↻
+        - paragraph [ref=e330]:
+          - generic [ref=e331]: SHIFT
+          - text: Transpose la platine 1 par demi-tons (keylock).
+    - generic [ref=e333]:
+      - heading "8 A-LOOP" [level=2] [ref=e334]:
+        - generic [ref=e335]: "8"
+        - generic [ref=e336]: A-LOOP
+      - generic [ref=e337]:
+        - generic "rotation" [ref=e338]: ↻
+        - paragraph [ref=e339]: Double ou divise la longueur de boucle de la platine 1.
+      - generic [ref=e340]:
+        - generic "rotation" [ref=e341]: ↻
+        - paragraph [ref=e342]:
+          - generic [ref=e343]: SHIFT
+          - text: Double ou divise la taille du beatjump de la platine 1.
+    - generic [ref=e345]:
+      - heading "9 ENC-9" [level=2] [ref=e346]:
+        - generic [ref=e347]: "9"
+        - generic [ref=e348]: ENC-9
+      - generic [ref=e349]:
+        - generic "rotation" [ref=e350]: ↻
+        - paragraph [ref=e351]: Déplace le crossfader.
+      - generic [ref=e352]:
+        - generic "rotation" [ref=e353]: ↻
+        - paragraph [ref=e354]:
+          - generic [ref=e355]: SHIFT
+          - text: Règle la balance casque / mix principal.
+    - generic [ref=e357]:
+      - heading "10 B-EQ-HIGH" [level=2] [ref=e358]:
+        - generic [ref=e359]: "10"
+        - generic [ref=e360]: B-EQ-HIGH
+      - generic [ref=e361]:
+        - generic "rotation" [ref=e362]: ↻
+        - paragraph [ref=e363]: Règle l’égaliseur aigu de la platine 2.
+    - generic [ref=e364]:
+      - heading "11 B-EQ-MID" [level=2] [ref=e365]:
+        - generic [ref=e366]: "11"
+        - generic [ref=e367]: B-EQ-MID
+      - generic [ref=e368]:
+        - generic "rotation" [ref=e369]: ↻
+        - paragraph [ref=e370]: Règle l’égaliseur médium de la platine 2.
+    - generic [ref=e371]:
+      - heading "12 B-EQ-LOW" [level=2] [ref=e372]:
+        - generic [ref=e373]: "12"
+        - generic [ref=e374]: B-EQ-LOW
+      - generic [ref=e375]:
+        - generic "rotation" [ref=e376]: ↻
+        - paragraph [ref=e377]: Règle l’égaliseur grave de la platine 2.
+    - generic [ref=e378]:
+      - heading "13 B-FILTER" [level=2] [ref=e379]:
+        - generic [ref=e380]: "13"
+        - generic [ref=e381]: B-FILTER
+      - generic [ref=e382]:
+        - generic "rotation" [ref=e383]: ↻
+        - paragraph [ref=e384]: Balaye le filtre (QuickEffect) de la platine 2.
+    - generic [ref=e385]:
+      - heading "14 B-VOLUME" [level=2] [ref=e386]:
+        - generic [ref=e387]: "14"
+        - generic [ref=e388]: B-VOLUME
+      - generic [ref=e389]:
+        - generic "rotation" [ref=e390]: ↻
+        - paragraph [ref=e391]: Règle le volume de la platine 2.
+      - generic [ref=e392]:
+        - generic "rotation" [ref=e393]: ↻
+        - paragraph [ref=e394]:
+          - generic [ref=e395]: SHIFT
+          - text: Règle le gain d’entrée (trim) de la platine 2.
+    - generic [ref=e397]:
+      - heading "15 B-TEMPO" [level=2] [ref=e398]:
+        - generic [ref=e399]: "15"
+        - generic [ref=e400]: B-TEMPO
+      - generic [ref=e401]:
+        - generic "rotation" [ref=e402]: ↻
+        - paragraph [ref=e403]: Règle le tempo de la platine 2.
+      - generic [ref=e404]:
+        - generic "rotation" [ref=e405]: ↻
+        - paragraph [ref=e406]:
+          - generic [ref=e407]: SHIFT
+          - text: Transpose la platine 2 par demi-tons (keylock).
+    - generic [ref=e409]:
+      - heading "16 B-LOOP" [level=2] [ref=e410]:
+        - generic [ref=e411]: "16"
+        - generic [ref=e412]: B-LOOP
+      - generic [ref=e413]:
+        - generic "rotation" [ref=e414]: ↻
+        - paragraph [ref=e415]: Double ou divise la longueur de boucle de la platine 2.
+      - generic [ref=e416]:
+        - generic "rotation" [ref=e417]: ↻
+        - paragraph [ref=e418]:
+          - generic [ref=e419]: SHIFT
+          - text: Double ou divise la taille du beatjump de la platine 2.
+    - generic [ref=e421]:
+      - heading "17 ENC-1-PUSH" [level=2] [ref=e422]:
+        - generic [ref=e423]: "17"
+        - generic [ref=e424]: ENC-1-PUSH
+      - generic [ref=e425]:
+        - generic "appui" [ref=e426]: ●
+        - paragraph [ref=e427]: "Maintenir pour appliquer les fonctions secondaires : c’est le SHIFT logiciel, le Shift matériel du MiniLab n’émettant aucun message MIDI."
+    - generic [ref=e428]:
+      - heading "18 ENC-9-PUSH" [level=2] [ref=e429]:
+        - generic [ref=e430]: "18"
+        - generic [ref=e431]: ENC-9-PUSH
+      - generic [ref=e432]:
+        - generic "appui" [ref=e433]: ●
+        - paragraph [ref=e434]: Charge la piste sélectionnée dans la première platine arrêtée.
+      - generic [ref=e435]:
+        - generic "appui" [ref=e436]: ●
+        - paragraph [ref=e437]:
+          - generic [ref=e438]: SHIFT
+          - text: Ouvre ou ferme l’élément sélectionné de l’arborescence.
+    - generic [ref=e440]:
+      - heading "19 PAD-A1" [level=2] [ref=e441]:
+        - generic [ref=e442]: "19"
+        - generic [ref=e443]: PAD-A1
+      - generic [ref=e444]:
+        - generic "appui" [ref=e445]: ●
+        - paragraph [ref=e446]: Active le hotcue 1 de la platine 1.
+      - generic [ref=e447]:
+        - generic "appui" [ref=e448]: ●
+        - paragraph [ref=e449]:
+          - generic [ref=e450]: SHIFT
+          - text: Efface le hotcue 1 de la platine 1.
+    - generic [ref=e452]:
+      - heading "20 PAD-A2" [level=2] [ref=e453]:
+        - generic [ref=e454]: "20"
+        - generic [ref=e455]: PAD-A2
+      - generic [ref=e456]:
+        - generic "appui" [ref=e457]: ●
+        - paragraph [ref=e458]: Active le hotcue 2 de la platine 1.
+      - generic [ref=e459]:
+        - generic "appui" [ref=e460]: ●
+        - paragraph [ref=e461]:
+          - generic [ref=e462]: SHIFT
+          - text: Efface le hotcue 2 de la platine 1.
+    - generic [ref=e464]:
+      - heading "21 PAD-A3" [level=2] [ref=e465]:
+        - generic [ref=e466]: "21"
+        - generic [ref=e467]: PAD-A3
+      - generic [ref=e468]:
+        - generic "appui" [ref=e469]: ●
+        - paragraph [ref=e470]: Active le hotcue 3 de la platine 1.
+      - generic [ref=e471]:
+        - generic "appui" [ref=e472]: ●
+        - paragraph [ref=e473]:
+          - generic [ref=e474]: SHIFT
+          - text: Efface le hotcue 3 de la platine 1.
+    - generic [ref=e476]:
+      - heading "22 PAD-A4" [level=2] [ref=e477]:
+        - generic [ref=e478]: "22"
+        - generic [ref=e479]: PAD-A4
+      - generic [ref=e480]:
+        - generic "appui" [ref=e481]: ●
+        - paragraph [ref=e482]: Active le hotcue 4 de la platine 1.
+      - generic [ref=e483]:
+        - generic "appui" [ref=e484]: ●
+        - paragraph [ref=e485]:
+          - generic [ref=e486]: SHIFT
+          - text: Efface le hotcue 4 de la platine 1.
+    - generic [ref=e488]:
+      - heading "23 PAD-A5" [level=2] [ref=e489]:
+        - generic [ref=e490]: "23"
+        - generic [ref=e491]: PAD-A5
+      - generic [ref=e492]:
+        - generic "appui" [ref=e493]: ●
+        - paragraph [ref=e494]: Active le hotcue 1 de la platine 2.
+      - generic [ref=e495]:
+        - generic "appui" [ref=e496]: ●
+        - paragraph [ref=e497]:
+          - generic [ref=e498]: SHIFT
+          - text: Efface le hotcue 1 de la platine 2.
+    - generic [ref=e500]:
+      - heading "24 PAD-A6" [level=2] [ref=e501]:
+        - generic [ref=e502]: "24"
+        - generic [ref=e503]: PAD-A6
+      - generic [ref=e504]:
+        - generic "appui" [ref=e505]: ●
+        - paragraph [ref=e506]: Active le hotcue 2 de la platine 2.
+      - generic [ref=e507]:
+        - generic "appui" [ref=e508]: ●
+        - paragraph [ref=e509]:
+          - generic [ref=e510]: SHIFT
+          - text: Efface le hotcue 2 de la platine 2.
+    - generic [ref=e512]:
+      - heading "25 PAD-A7" [level=2] [ref=e513]:
+        - generic [ref=e514]: "25"
+        - generic [ref=e515]: PAD-A7
+      - generic [ref=e516]:
+        - generic "appui" [ref=e517]: ●
+        - paragraph [ref=e518]: Active le hotcue 3 de la platine 2.
+      - generic [ref=e519]:
+        - generic "appui" [ref=e520]: ●
+        - paragraph [ref=e521]:
+          - generic [ref=e522]: SHIFT
+          - text: Efface le hotcue 3 de la platine 2.
+    - generic [ref=e524]:
+      - heading "26 PAD-A8" [level=2] [ref=e525]:
+        - generic [ref=e526]: "26"
+        - generic [ref=e527]: PAD-A8
+      - generic [ref=e528]:
+        - generic "appui" [ref=e529]: ●
+        - paragraph [ref=e530]: Active le hotcue 4 de la platine 2.
+      - generic [ref=e531]:
+        - generic "appui" [ref=e532]: ●
+        - paragraph [ref=e533]:
+          - generic [ref=e534]: SHIFT
+          - text: Efface le hotcue 4 de la platine 2.
+    - generic [ref=e536]:
+      - heading "27 PAD-B1" [level=2] [ref=e537]:
+        - generic [ref=e538]: "27"
+        - generic [ref=e539]: PAD-B1
+      - generic [ref=e540]:
+        - generic "appui" [ref=e541]: ●
+        - paragraph [ref=e542]: Lecture ou pause de la platine 1.
+      - generic [ref=e543]:
+        - generic "appui" [ref=e544]: ●
+        - paragraph [ref=e545]:
+          - generic [ref=e546]: SHIFT
+          - text: Rétablit le tempo initial de la platine 1.
+    - generic [ref=e548]:
+      - heading "28 PAD-B2" [level=2] [ref=e549]:
+        - generic [ref=e550]: "28"
+        - generic [ref=e551]: PAD-B2
+      - generic [ref=e552]:
+        - generic "appui" [ref=e553]: ●
+        - paragraph [ref=e554]: "Point de repère de la platine 1 : joue tant que le pad est tenu."
+      - generic [ref=e555]:
+        - generic "appui" [ref=e556]: ●
+        - paragraph [ref=e557]:
+          - generic [ref=e558]: SHIFT
+          - text: Revient au début de la piste et arrête la platine 1.
+    - generic [ref=e560]:
+      - heading "29 PAD-B3" [level=2] [ref=e561]:
+        - generic [ref=e562]: "29"
+        - generic [ref=e563]: PAD-B3
+      - generic [ref=e564]:
+        - generic "appui" [ref=e565]: ●
+        - paragraph [ref=e566]: Active ou désactive la synchronisation de la platine 1.
+      - generic [ref=e567]:
+        - generic "appui" [ref=e568]: ●
+        - paragraph [ref=e569]:
+          - generic [ref=e570]: SHIFT
+          - text: Désigne la platine 1 comme leader.
+    - generic [ref=e572]:
+      - heading "30 PAD-B4" [level=2] [ref=e573]:
+        - generic [ref=e574]: "30"
+        - generic [ref=e575]: PAD-B4
+      - generic [ref=e576]:
+        - generic "appui" [ref=e577]: ●
+        - paragraph [ref=e578]: Active une boucle à la taille courante sur la platine 1.
+      - generic [ref=e579]:
+        - generic "appui" [ref=e580]: ●
+        - paragraph [ref=e581]:
+          - generic [ref=e582]: SHIFT
+          - text: Réentre dans la dernière boucle de la platine 1.
+    - generic [ref=e584]:
+      - heading "31 PAD-B5" [level=2] [ref=e585]:
+        - generic [ref=e586]: "31"
+        - generic [ref=e587]: PAD-B5
+      - generic [ref=e588]:
+        - generic "appui" [ref=e589]: ●
+        - paragraph [ref=e590]: Lecture ou pause de la platine 2.
+      - generic [ref=e591]:
+        - generic "appui" [ref=e592]: ●
+        - paragraph [ref=e593]:
+          - generic [ref=e594]: SHIFT
+          - text: Rétablit le tempo initial de la platine 2.
+    - generic [ref=e596]:
+      - heading "32 PAD-B6" [level=2] [ref=e597]:
+        - generic [ref=e598]: "32"
+        - generic [ref=e599]: PAD-B6
+      - generic [ref=e600]:
+        - generic "appui" [ref=e601]: ●
+        - paragraph [ref=e602]: "Point de repère de la platine 2 : joue tant que le pad est tenu."
+      - generic [ref=e603]:
+        - generic "appui" [ref=e604]: ●
+        - paragraph [ref=e605]:
+          - generic [ref=e606]: SHIFT
+          - text: Revient au début de la piste et arrête la platine 2.
+    - generic [ref=e608]:
+      - heading "33 PAD-B7" [level=2] [ref=e609]:
+        - generic [ref=e610]: "33"
+        - generic [ref=e611]: PAD-B7
+      - generic [ref=e612]:
+        - generic "appui" [ref=e613]: ●
+        - paragraph [ref=e614]: Active ou désactive la synchronisation de la platine 2.
+      - generic [ref=e615]:
+        - generic "appui" [ref=e616]: ●
+        - paragraph [ref=e617]:
+          - generic [ref=e618]: SHIFT
+          - text: Désigne la platine 2 comme leader.
+    - generic [ref=e620]:
+      - heading "34 PAD-B8" [level=2] [ref=e621]:
+        - generic [ref=e622]: "34"
+        - generic [ref=e623]: PAD-B8
+      - generic [ref=e624]:
+        - generic "appui" [ref=e625]: ●
+        - paragraph [ref=e626]: Active une boucle à la taille courante sur la platine 2.
+      - generic [ref=e627]:
+        - generic "appui" [ref=e628]: ●
+        - paragraph [ref=e629]:
+          - generic [ref=e630]: SHIFT
+          - text: Réentre dans la dernière boucle de la platine 2.
+    - generic [ref=e632]:
+      - heading "35 STRIP-PITCH" [level=2] [ref=e633]:
+        - generic [ref=e634]: "35"
+        - generic [ref=e635]: STRIP-PITCH
+      - generic [ref=e636]:
+        - generic "rotation" [ref=e637]: ↻
+        - paragraph [ref=e638]: "Non assigné : le tempo se règle à l’encodeur de la colonne 7. Aucune liaison MIDI — voir MCC-PRESET.md avant d’en ajouter une."
+    - generic [ref=e639]:
+      - heading "36 STRIP-MOD" [level=2] [ref=e640]:
+        - generic [ref=e641]: "36"
+        - generic [ref=e642]: STRIP-MOD
+      - generic [ref=e643]:
+        - generic "rotation" [ref=e644]: ↻
+        - paragraph [ref=e645]: Coupe progressivement la platine 2 ; au repos le volume revient exactement là où l’encodeur l’avait laissé.
+      - generic [ref=e646]:
+        - generic "rotation" [ref=e647]: ↻
+        - paragraph [ref=e648]:
+          - generic [ref=e649]: SHIFT
+          - text: Coupe progressivement la platine 1.
+    - generic [ref=e651]:
+      - heading "37 PAD-BANK" [level=2] [ref=e652]:
+        - generic [ref=e653]: "37"
+        - generic [ref=e654]: PAD-BANK
+      - generic [ref=e655]:
+        - generic "appui" [ref=e656]: ●
+        - paragraph [ref=e657]: "Bascule les pads entre la banque 1 (hotcues) et la banque 2 (transport). Traitement matériel : les deux banques envoient des notes différentes, Mixxx les distingue, mais ne sait pas laquelle est affichée."
+    - generic [ref=e658]:
+      - heading "38 SHIFT-HW" [level=2] [ref=e659]:
+        - generic [ref=e660]: "38"
+        - generic [ref=e661]: SHIFT-HW
+      - generic [ref=e662]:
+        - generic "appui" [ref=e663]: ●
+        - paragraph [ref=e664]: "Shift matériel du MiniLab : change de banque de pads et de preset. N’émet aucun message MIDI, donc inutilisable comme modificateur — c’est pour cela que le SHIFT est sur le clic de l’encodeur 1."
+    - generic [ref=e665]:
+      - heading "39 KEYS" [level=2] [ref=e666]:
+        - generic [ref=e667]: "39"
+        - generic [ref=e668]: KEYS
+      - generic [ref=e669]:
+        - generic "appui" [ref=e670]: ●
+        - paragraph [ref=e671]: "Clavier 25 touches, laissé sur le canal 2 et non mappé : il reste utilisable par un autre logiciel pendant que Mixxx écoute le canal 1."

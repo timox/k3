@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MixxxControllerPreset schemaVersion="1" mixxxVersion="2.4.0+">
+  <info><name>Mixette MiniLab mkII - deux platines</name><description>Arturia MiniLab mkII : deux platines, encodeurs relatifs accumules par Mixxx, pads en hotcues et transport. Demande le preset MCC decrit dans MCC-PRESET.md.</description></info>
+  <controller id="Arturia MiniLab mkII"><scriptfiles><file filename="Mixette-MiniLab-mkII.js" functionprefix="MixetteMiniLab"/></scriptfiles><controls>
+  <!-- {"physicalNumber": 1, "control": "ENC-1", "gesture": "turn", "modifiers": [], "action": "library.tracks.navigate", "explanation": "Parcourt la liste des pistes de la bibliothèque."} -->
+  <!-- {"physicalNumber": 1, "control": "ENC-1", "gesture": "turn", "modifiers": ["SHIFT"], "action": "library.tree.navigate", "explanation": "Parcourt l’arborescence de la bibliothèque."} -->
+  <!-- {"physicalNumber": 2, "control": "A-EQ-HIGH", "gesture": "turn", "modifiers": [], "action": "deck1.eq.high", "explanation": "Règle l’égaliseur aigu de la platine 1."} -->
+  <!-- {"physicalNumber": 3, "control": "A-EQ-MID", "gesture": "turn", "modifiers": [], "action": "deck1.eq.mid", "explanation": "Règle l’égaliseur médium de la platine 1."} -->
+  <!-- {"physicalNumber": 4, "control": "A-EQ-LOW", "gesture": "turn", "modifiers": [], "action": "deck1.eq.low", "explanation": "Règle l’égaliseur grave de la platine 1."} -->
+  <!-- {"physicalNumber": 5, "control": "A-FILTER", "gesture": "turn", "modifiers": [], "action": "deck1.filter", "explanation": "Balaye le filtre (QuickEffect) de la platine 1."} -->
+  <!-- {"physicalNumber": 6, "control": "A-VOLUME", "gesture": "turn", "modifiers": [], "action": "deck1.volume", "explanation": "Règle le volume de la platine 1."} -->
+  <!-- {"physicalNumber": 6, "control": "A-VOLUME", "gesture": "turn", "modifiers": ["SHIFT"], "action": "deck1.pregain", "explanation": "Règle le gain d’entrée (trim) de la platine 1."} -->
+  <!-- {"physicalNumber": 7, "control": "A-TEMPO", "gesture": "turn", "modifiers": [], "action": "deck1.rate", "explanation": "Règle le tempo de la platine 1."} -->
+  <!-- {"physicalNumber": 7, "control": "A-TEMPO", "gesture": "turn", "modifiers": ["SHIFT"], "action": "deck1.key", "explanation": "Transpose la platine 1 par demi-tons (keylock)."} -->
+  <!-- {"physicalNumber": 8, "control": "A-LOOP", "gesture": "turn", "modifiers": [], "action": "deck1.loop.size", "explanation": "Double ou divise la longueur de boucle de la platine 1."} -->
+  <!-- {"physicalNumber": 8, "control": "A-LOOP", "gesture": "turn", "modifiers": ["SHIFT"], "action": "deck1.beatjump.size", "explanation": "Double ou divise la taille du beatjump de la platine 1."} -->
+  <!-- {"physicalNumber": 9, "control": "ENC-9", "gesture": "turn", "modifiers": [], "action": "master.crossfader", "explanation": "Déplace le crossfader."} -->
+  <!-- {"physicalNumber": 9, "control": "ENC-9", "gesture": "turn", "modifiers": ["SHIFT"], "action": "master.headmix", "explanation": "Règle la balance casque / mix principal."} -->
+  <!-- {"physicalNumber": 10, "control": "B-EQ-HIGH", "gesture": "turn", "modifiers": [], "action": "deck2.eq.high", "explanation": "Règle l’égaliseur aigu de la platine 2."} -->
+  <!-- {"physicalNumber": 11, "control": "B-EQ-MID", "gesture": "turn", "modifiers": [], "action": "deck2.eq.mid", "explanation": "Règle l’égaliseur médium de la platine 2."} -->
+  <!-- {"physicalNumber": 12, "control": "B-EQ-LOW", "gesture": "turn", "modifiers": [], "action": "deck2.eq.low", "explanation": "Règle l’égaliseur grave de la platine 2."} -->
+  <!-- {"physicalNumber": 13, "control": "B-FILTER", "gesture": "turn", "modifiers": [], "action": "deck2.filter", "explanation": "Balaye le filtre (QuickEffect) de la platine 2."} -->
+  <!-- {"physicalNumber": 14, "control": "B-VOLUME", "gesture": "turn", "modifiers": [], "action": "deck2.volume", "explanation": "Règle le volume de la platine 2."} -->
+  <!-- {"physicalNumber": 14, "control": "B-VOLUME", "gesture": "turn", "modifiers": ["SHIFT"], "action": "deck2.pregain", "explanation": "Règle le gain d’entrée (trim) de la platine 2."} -->
+  <!-- {"physicalNumber": 15, "control": "B-TEMPO", "gesture": "turn", "modifiers": [], "action": "deck2.rate", "explanation": "Règle le tempo de la platine 2."} -->
+  <!-- {"physicalNumber": 15, "control": "B-TEMPO", "gesture": "turn", "modifiers": ["SHIFT"], "action": "deck2.key", "explanation": "Transpose la platine 2 par demi-tons (keylock)."} -->
+  <!-- {"physicalNumber": 16, "control": "B-LOOP", "gesture": "turn", "modifiers": [], "action": "deck2.loop.size", "explanation": "Double ou divise la longueur de boucle de la platine 2."} -->
+  <!-- {"physicalNumber": 16, "control": "B-LOOP", "gesture": "turn", "modifiers": ["SHIFT"], "action": "deck2.beatjump.size", "explanation": "Double ou divise la taille du beatjump de la platine 2."} -->
+  <!-- {"physicalNumber": 17, "control": "ENC-1-PUSH", "gesture": "press", "modifiers": [], "action": "modifier.shift", "explanation": "Maintenir pour appliquer les fonctions secondaires : c’est le SHIFT logiciel, le Shift matériel du MiniLab n’émettant aucun message MIDI."} -->
+  <!-- {"physicalNumber": 18, "control": "ENC-9-PUSH", "gesture": "press", "modifiers": [], "action": "library.load_selected", "explanation": "Charge la piste sélectionnée dans la première platine arrêtée."} -->
+  <!-- {"physicalNumber": 18, "control": "ENC-9-PUSH", "gesture": "press", "modifiers": ["SHIFT"], "action": "library.tree.open", "explanation": "Ouvre ou ferme l’élément sélectionné de l’arborescence."} -->
+  <!-- {"physicalNumber": 19, "control": "PAD-A1", "gesture": "press", "modifiers": [], "action": "deck1.hotcue.1", "explanation": "Active le hotcue 1 de la platine 1."} -->
+  <!-- {"physicalNumber": 19, "control": "PAD-A1", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck1.hotcue.1.clear", "explanation": "Efface le hotcue 1 de la platine 1."} -->
+  <!-- {"physicalNumber": 20, "control": "PAD-A2", "gesture": "press", "modifiers": [], "action": "deck1.hotcue.2", "explanation": "Active le hotcue 2 de la platine 1."} -->
+  <!-- {"physicalNumber": 20, "control": "PAD-A2", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck1.hotcue.2.clear", "explanation": "Efface le hotcue 2 de la platine 1."} -->
+  <!-- {"physicalNumber": 21, "control": "PAD-A3", "gesture": "press", "modifiers": [], "action": "deck1.hotcue.3", "explanation": "Active le hotcue 3 de la platine 1."} -->
+  <!-- {"physicalNumber": 21, "control": "PAD-A3", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck1.hotcue.3.clear", "explanation": "Efface le hotcue 3 de la platine 1."} -->
+  <!-- {"physicalNumber": 22, "control": "PAD-A4", "gesture": "press", "modifiers": [], "action": "deck1.hotcue.4", "explanation": "Active le hotcue 4 de la platine 1."} -->
+  <!-- {"physicalNumber": 22, "control": "PAD-A4", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck1.hotcue.4.clear", "explanation": "Efface le hotcue 4 de la platine 1."} -->
+  <!-- {"physicalNumber": 23, "control": "PAD-A5", "gesture": "press", "modifiers": [], "action": "deck2.hotcue.1", "explanation": "Active le hotcue 1 de la platine 2."} -->
+  <!-- {"physicalNumber": 23, "control": "PAD-A5", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck2.hotcue.1.clear", "explanation": "Efface le hotcue 1 de la platine 2."} -->
+  <!-- {"physicalNumber": 24, "control": "PAD-A6", "gesture": "press", "modifiers": [], "action": "deck2.hotcue.2", "explanation": "Active le hotcue 2 de la platine 2."} -->
+  <!-- {"physicalNumber": 24, "control": "PAD-A6", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck2.hotcue.2.clear", "explanation": "Efface le hotcue 2 de la platine 2."} -->
+  <!-- {"physicalNumber": 25, "control": "PAD-A7", "gesture": "press", "modifiers": [], "action": "deck2.hotcue.3", "explanation": "Active le hotcue 3 de la platine 2."} -->
+  <!-- {"physicalNumber": 25, "control": "PAD-A7", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck2.hotcue.3.clear", "explanation": "Efface le hotcue 3 de la platine 2."} -->
+  <!-- {"physicalNumber": 26, "control": "PAD-A8", "gesture": "press", "modifiers": [], "action": "deck2.hotcue.4", "explanation": "Active le hotcue 4 de la platine 2."} -->
+  <!-- {"physicalNumber": 26, "control": "PAD-A8", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck2.hotcue.4.clear", "explanation": "Efface le hotcue 4 de la platine 2."} -->
+  <!-- {"physicalNumber": 27, "control": "PAD-B1", "gesture": "press", "modifiers": [], "action": "deck1.play", "explanation": "Lecture ou pause de la platine 1."} -->
+  <!-- {"physicalNumber": 27, "control": "PAD-B1", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck1.rate.reset", "explanation": "Rétablit le tempo initial de la platine 1."} -->
+  <!-- {"physicalNumber": 28, "control": "PAD-B2", "gesture": "press", "modifiers": [], "action": "deck1.cue", "explanation": "Point de repère de la platine 1 : joue tant que le pad est tenu."} -->
+  <!-- {"physicalNumber": 28, "control": "PAD-B2", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck1.start_stop", "explanation": "Revient au début de la piste et arrête la platine 1."} -->
+  <!-- {"physicalNumber": 29, "control": "PAD-B3", "gesture": "press", "modifiers": [], "action": "deck1.sync.toggle", "explanation": "Active ou désactive la synchronisation de la platine 1."} -->
+  <!-- {"physicalNumber": 29, "control": "PAD-B3", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck1.sync.leader", "explanation": "Désigne la platine 1 comme leader."} -->
+  <!-- {"physicalNumber": 30, "control": "PAD-B4", "gesture": "press", "modifiers": [], "action": "deck1.loop.activate", "explanation": "Active une boucle à la taille courante sur la platine 1."} -->
+  <!-- {"physicalNumber": 30, "control": "PAD-B4", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck1.loop.reloop", "explanation": "Réentre dans la dernière boucle de la platine 1."} -->
+  <!-- {"physicalNumber": 31, "control": "PAD-B5", "gesture": "press", "modifiers": [], "action": "deck2.play", "explanation": "Lecture ou pause de la platine 2."} -->
+  <!-- {"physicalNumber": 31, "control": "PAD-B5", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck2.rate.reset", "explanation": "Rétablit le tempo initial de la platine 2."} -->
+  <!-- {"physicalNumber": 32, "control": "PAD-B6", "gesture": "press", "modifiers": [], "action": "deck2.cue", "explanation": "Point de repère de la platine 2 : joue tant que le pad est tenu."} -->
+  <!-- {"physicalNumber": 32, "control": "PAD-B6", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck2.start_stop", "explanation": "Revient au début de la piste et arrête la platine 2."} -->
+  <!-- {"physicalNumber": 33, "control": "PAD-B7", "gesture": "press", "modifiers": [], "action": "deck2.sync.toggle", "explanation": "Active ou désactive la synchronisation de la platine 2."} -->
+  <!-- {"physicalNumber": 33, "control": "PAD-B7", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck2.sync.leader", "explanation": "Désigne la platine 2 comme leader."} -->
+  <!-- {"physicalNumber": 34, "control": "PAD-B8", "gesture": "press", "modifiers": [], "action": "deck2.loop.activate", "explanation": "Active une boucle à la taille courante sur la platine 2."} -->
+  <!-- {"physicalNumber": 34, "control": "PAD-B8", "gesture": "press", "modifiers": ["SHIFT"], "action": "deck2.loop.reloop", "explanation": "Réentre dans la dernière boucle de la platine 2."} -->
+  <!-- {"physicalNumber": 35, "control": "STRIP-PITCH", "gesture": "turn", "modifiers": [], "action": "unassigned", "explanation": "Non assigné : le tempo se règle à l’encodeur de la colonne 7. Aucune liaison MIDI — voir MCC-PRESET.md avant d’en ajouter une."} -->
+  <!-- {"physicalNumber": 36, "control": "STRIP-MOD", "gesture": "turn", "modifiers": [], "action": "deck2.volume.dip", "explanation": "Coupe progressivement la platine 2 ; au repos le volume revient exactement là où l’encodeur l’avait laissé."} -->
+  <!-- {"physicalNumber": 36, "control": "STRIP-MOD", "gesture": "turn", "modifiers": ["SHIFT"], "action": "deck1.volume.dip", "explanation": "Coupe progressivement la platine 1."} -->
+  <!-- {"physicalNumber": 37, "control": "PAD-BANK", "gesture": "press", "modifiers": [], "action": "hardware.pad_bank", "explanation": "Bascule les pads entre la banque 1 (hotcues) et la banque 2 (transport). Traitement matériel : les deux banques envoient des notes différentes, Mixxx les distingue, mais ne sait pas laquelle est affichée."} -->
+  <!-- {"physicalNumber": 38, "control": "SHIFT-HW", "gesture": "press", "modifiers": [], "action": "hardware.shift", "explanation": "Shift matériel du MiniLab : change de banque de pads et de preset. N’émet aucun message MIDI, donc inutilisable comme modificateur — c’est pour cela que le SHIFT est sur le clic de l’encodeur 1."} -->
+  <!-- {"physicalNumber": 39, "control": "KEYS", "gesture": "press", "modifiers": [], "action": "unassigned", "explanation": "Clavier 25 touches, laissé sur le canal 2 et non mappé : il reste utilisable par un autre logiciel pendant que Mixxx écoute le canal 1."} -->
+      <control><group>[Master]</group><key>MixetteMiniLab.enc1</key><status>0xb0</status><midino>0x66</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc2</key><status>0xb0</status><midino>0x67</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc3</key><status>0xb0</status><midino>0x68</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc4</key><status>0xb0</status><midino>0x69</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc5</key><status>0xb0</status><midino>0x6a</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc6</key><status>0xb0</status><midino>0x6b</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc7</key><status>0xb0</status><midino>0x6c</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc8</key><status>0xb0</status><midino>0x6d</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc9</key><status>0xb0</status><midino>0x6e</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc10</key><status>0xb0</status><midino>0x6f</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc11</key><status>0xb0</status><midino>0x70</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc12</key><status>0xb0</status><midino>0x71</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc13</key><status>0xb0</status><midino>0x72</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc14</key><status>0xb0</status><midino>0x73</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc15</key><status>0xb0</status><midino>0x74</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.enc16</key><status>0xb0</status><midino>0x75</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.shiftInput</key><status>0xb0</status><midino>0x76</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.loadPush</key><status>0xb0</status><midino>0x77</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA1</key><status>0x90</status><midino>0x24</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA1</key><status>0x80</status><midino>0x24</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA2</key><status>0x90</status><midino>0x25</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA2</key><status>0x80</status><midino>0x25</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA3</key><status>0x90</status><midino>0x26</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA3</key><status>0x80</status><midino>0x26</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA4</key><status>0x90</status><midino>0x27</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA4</key><status>0x80</status><midino>0x27</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA5</key><status>0x90</status><midino>0x28</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA5</key><status>0x80</status><midino>0x28</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA6</key><status>0x90</status><midino>0x29</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA6</key><status>0x80</status><midino>0x29</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA7</key><status>0x90</status><midino>0x2a</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA7</key><status>0x80</status><midino>0x2a</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA8</key><status>0x90</status><midino>0x2b</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padA8</key><status>0x80</status><midino>0x2b</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB1</key><status>0x90</status><midino>0x2c</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB1</key><status>0x80</status><midino>0x2c</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB2</key><status>0x90</status><midino>0x2d</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB2</key><status>0x80</status><midino>0x2d</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB3</key><status>0x90</status><midino>0x2e</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB3</key><status>0x80</status><midino>0x2e</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB4</key><status>0x90</status><midino>0x2f</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB4</key><status>0x80</status><midino>0x2f</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB5</key><status>0x90</status><midino>0x30</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB5</key><status>0x80</status><midino>0x30</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB6</key><status>0x90</status><midino>0x31</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB6</key><status>0x80</status><midino>0x31</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB7</key><status>0x90</status><midino>0x32</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB7</key><status>0x80</status><midino>0x32</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB8</key><status>0x90</status><midino>0x33</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.padB8</key><status>0x80</status><midino>0x33</midino><options><script-binding/></options></control>
+      <control><group>[Master]</group><key>MixetteMiniLab.modStrip</key><status>0xb0</status><midino>0x01</midino><options><script-binding/></options></control>
+  </controls><outputs/></controller>
+</MixxxControllerPreset>

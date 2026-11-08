@@ -4,7 +4,6 @@
 
 - `Xone-K3-mapping.html` — la page elle-même (autonome, ouvrez-la dans un navigateur).
 - `manifeste-schema-commentaire.json` — le schéma décrivant le format de commentaire reconnu (référence, pas à charger dans la page).
-- `exemple-preset-avec-commentaires-json.xml` — un exemple de fichier chargeable (preset Mixxx réel + commentaires JSON).
 
 ## Usage
 

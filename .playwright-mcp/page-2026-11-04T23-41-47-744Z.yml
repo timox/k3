@@ -1,0 +1,141 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e3]:
+    - heading "Arturia MiniLab mkII · repères Mixxx" [level=1] [ref=f3e4]
+    - paragraph [ref=f3e5]: "Plan des contrôles et fiche de chaque geste. La page ne contient aucune donnée : importez un preset Mixxx commenté ou un manifeste."
+  - generic [ref=f3e6]:
+    - generic [ref=f3e7] [cursor=pointer]: Importer un fichier…
+    - textbox "nom-fichier.xml (même dossier)" [ref=f3e8]
+    - button "Charger" [ref=f3e9] [cursor=pointer]
+    - button "Modifier les libellés" [ref=f3e10] [cursor=pointer]
+    - button "Exporter le XML" [ref=f3e11] [cursor=pointer]
+    - button "Exporter en PDF" [ref=f3e12] [cursor=pointer]
+  - paragraph [ref=f3e13]:
+    - generic [ref=f3e14]: "Source : aucune."
+  - img "Plan du MiniLab mkII" [ref=f3e16]:
+    - generic [ref=f3e19]: PITCH
+    - generic [ref=f3e21]: MOD
+    - generic [ref=f3e24]: CLAVIER · CANAL 2 · NON MAPPÉ
+    - generic [ref=f3e25]: SHIFT
+    - generic [ref=f3e26]: PADS
+    - generic [ref=f3e51]: PADS · BANQUE 1 (19-26) puis BANQUE 2 (27-34)
+    - generic [ref=f3e52]: ENCODEURS 1-8 · PLATINE 1
+    - generic [ref=f3e53]: ENCODEURS 9-16 · PLATINE 2
+    - generic [ref=f3e54]: RUBANS
+    - generic [ref=f3e66]:
+      - generic [ref=f3e67] [cursor=pointer]
+      - generic: "1"
+    - generic [ref=f3e68]:
+      - generic [ref=f3e69] [cursor=pointer]
+      - generic: "2"
+    - generic [ref=f3e70]:
+      - generic [ref=f3e71] [cursor=pointer]
+      - generic: "3"
+    - generic [ref=f3e72]:
+      - generic [ref=f3e73] [cursor=pointer]
+      - generic: "4"
+    - generic [ref=f3e74]:
+      - generic [ref=f3e75] [cursor=pointer]
+      - generic: "5"
+    - generic [ref=f3e76]:
+      - generic [ref=f3e77] [cursor=pointer]
+      - generic: "6"
+    - generic [ref=f3e78]:
+      - generic [ref=f3e79] [cursor=pointer]
+      - generic: "7"
+    - generic [ref=f3e80]:
+      - generic [ref=f3e81] [cursor=pointer]
+      - generic: "8"
+    - generic [ref=f3e82]:
+      - generic [ref=f3e83] [cursor=pointer]
+      - generic: "9"
+    - generic [ref=f3e84]:
+      - generic [ref=f3e85] [cursor=pointer]
+      - generic: "10"
+    - generic [ref=f3e86]:
+      - generic [ref=f3e87] [cursor=pointer]
+      - generic: "11"
+    - generic [ref=f3e88]:
+      - generic [ref=f3e89] [cursor=pointer]
+      - generic: "12"
+    - generic [ref=f3e90]:
+      - generic [ref=f3e91] [cursor=pointer]
+      - generic: "13"
+    - generic [ref=f3e92]:
+      - generic [ref=f3e93] [cursor=pointer]
+      - generic: "14"
+    - generic [ref=f3e94]:
+      - generic [ref=f3e95] [cursor=pointer]
+      - generic: "15"
+    - generic [ref=f3e96]:
+      - generic [ref=f3e97] [cursor=pointer]
+      - generic: "16"
+    - generic [ref=f3e98]:
+      - generic [ref=f3e99] [cursor=pointer]
+      - generic: "17"
+    - generic [ref=f3e100]:
+      - generic [ref=f3e101] [cursor=pointer]
+      - generic: "18"
+    - generic [ref=f3e102]:
+      - generic [ref=f3e103] [cursor=pointer]
+      - generic: "19"
+    - generic [ref=f3e104]:
+      - generic [ref=f3e105] [cursor=pointer]
+      - generic: "27"
+    - generic [ref=f3e106]:
+      - generic [ref=f3e107] [cursor=pointer]
+      - generic: "20"
+    - generic [ref=f3e108]:
+      - generic [ref=f3e109] [cursor=pointer]
+      - generic: "28"
+    - generic [ref=f3e110]:
+      - generic [ref=f3e111] [cursor=pointer]
+      - generic: "21"
+    - generic [ref=f3e112]:
+      - generic [ref=f3e113] [cursor=pointer]
+      - generic: "29"
+    - generic [ref=f3e114]:
+      - generic [ref=f3e115] [cursor=pointer]
+      - generic: "22"
+    - generic [ref=f3e116]:
+      - generic [ref=f3e117] [cursor=pointer]
+      - generic: "30"
+    - generic [ref=f3e118]:
+      - generic [ref=f3e119] [cursor=pointer]
+      - generic: "23"
+    - generic [ref=f3e120]:
+      - generic [ref=f3e121] [cursor=pointer]
+      - generic: "31"
+    - generic [ref=f3e122]:
+      - generic [ref=f3e123] [cursor=pointer]
+      - generic: "24"
+    - generic [ref=f3e124]:
+      - generic [ref=f3e125] [cursor=pointer]
+      - generic: "32"
+    - generic [ref=f3e126]:
+      - generic [ref=f3e127] [cursor=pointer]
+      - generic: "25"
+    - generic [ref=f3e128]:
+      - generic [ref=f3e129] [cursor=pointer]
+      - generic: "33"
+    - generic [ref=f3e130]:
+      - generic [ref=f3e131] [cursor=pointer]
+      - generic: "26"
+    - generic [ref=f3e132]:
+      - generic [ref=f3e133] [cursor=pointer]
+      - generic: "34"
+    - generic [ref=f3e134]:
+      - generic [ref=f3e135] [cursor=pointer]
+      - generic: "35"
+    - generic [ref=f3e136]:
+      - generic [ref=f3e137] [cursor=pointer]
+      - generic: "36"
+    - generic [ref=f3e138]:
+      - generic [ref=f3e139] [cursor=pointer]
+      - generic: "37"
+    - generic [ref=f3e140]:
+      - generic [ref=f3e141] [cursor=pointer]
+      - generic: "38"
+    - generic [ref=f3e142]:
+      - generic [ref=f3e143] [cursor=pointer]
+      - generic: "39"
+  - paragraph [ref=f3e145]: Aucun fichier chargé.Importez un preset Mixxx commenté, un manifeste JSON, ou un XML exporté par cette page.

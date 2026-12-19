@@ -62,16 +62,10 @@ dans une platine désignée ou dans la première platine arrêtée.
 
 ### LED
 
-Le pilote pilote les LED **en SysEx RGB**, pas en notes MIDI :
-
-```text
-F0 00 00 1A 50 15 00 0E <index> <R> <G> <B> <luminosité> F7
-```
-
-Composantes de `0` à `127`, une LED éteinte étant `0 0 0` à luminosité `0`. Chaque mode a sa
-couleur et éteint celle des autres, de sorte que la LED dit toujours dans quel mode est la platine.
-Les index de LED font partie du mapping en cours ; la table à jour et le contrat de documentation
-sont dans [`mixxx_help/MIXXX_K3_LEDS.md`](mixxx_help/MIXXX_K3_LEDS.md).
+Le pilote indique les modes en allumant/éteignant les LED via les messages MIDI de retour affectés
+aux contrôles. La couleur allumée reste configurée dans Xone Editor ; le mapping ne la modifie pas.
+En mode Tone, la LED du bouton Tone et celle de l'encodeur associé s'allument. Voir la table et le
+contrat dans [`mixxx_help/MIXXX_K3_LEDS.md`](mixxx_help/MIXXX_K3_LEDS.md).
 
 ---
 

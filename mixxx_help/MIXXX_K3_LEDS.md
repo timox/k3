@@ -2,32 +2,19 @@
 
 ## Source du comportement
 
-Le comportement est dans `api/k3-mixxx-pilot.js`, puis exporté dans `exports/Mixette-K3.mixxx-pilot.js`. Le XML ne contient que les contrôles MIDI et leurs commentaires. Le HTML n’est pas une source de code et ne doit pas être modifié.
+Le comportement est dans `mixxx/Mixette-K3.mixxx-pilot.js`. Le XML déclare les contrôles MIDI et leurs commentaires structurés. Le HTML est uniquement le schéma d'aide.
 
-## Protocole RGB
+## Retour LED
 
-Le K3 reçoit les couleurs par SysEx RGB :
-
-```text
-F0 00 00 1A 50 15 00 0E index R G B luminosité F7
-```
-
-Les composantes RGB et la luminosité vont de `0` à `127`. Une LED éteinte utilise `R=0`, `G=0`, `B=0`, `luminosité=0`. Le pilote utilise `midi.sendSysexMsg`; il n’envoie pas de fausses couleurs par notes MIDI.
-
-## Index utilisés par le pilote
+Le mapping utilise `midi.sendShortMsg` avec le Note On affecté au contrôle : vélocité `127` allume la LED en mode REMOTE, vélocité `0` l'éteint. La couleur allumée reste celle configurée dans Xone Editor ; le mapping n'impose aucune couleur.
 
 | Fonction | Platine 1 | Platine 2 |
 | --- | ---: | ---: |
-| LED du bouton de tonalité | 12 | 15 |
-| LED de l’encodeur LOOP/tonalité | 30 | 33 |
-| LED H1 / scrubbing | 13 | 14 |
+| LED du bouton Tone (Note) | 36 | 39 |
+| LED de l'encodeur LOOP/Tone (Note) | 52 | 55 |
+| LED H1 / scrubbing (Note) | 37 | 38 |
 
-États actuellement prévus :
-
-- mode tonalité actif : bleu vif (`0, 0, 127, 127`) sur le bouton et l’encodeur de la colonne correspondante ;
-- mode tonalité inactif : extinction de ces deux LED ;
-- mode LOOP actif hors tonalité : vert vif (`0, 127, 0, 127`) sur l’encodeur ;
-- scrubbing actif : vert vif sur la LED H1 ; extinction à la sortie.
+En mode Tone actif, les deux LED de la platine correspondante sont allumées. Hors mode Tone, elles sont éteintes. Les encodeurs reviennent alors à leur fonction loop.
 
 ## Contrat de documentation
 
@@ -42,8 +29,8 @@ Les changements attendus sont décrits dans les commentaires JSON du XML avec `l
 }
 ```
 
-Le manifeste de format impose cette structure. Il n’y a pas de fallback note MIDI : si SysEx RGB n’est pas disponible, le pilote n’invente pas un autre protocole.
+Le manifeste de format impose cette structure. Les couleurs sont descriptives ; le script pilote seulement l'état allumé/éteint.
 
 ## Vérification
 
-Après modification, recharger ensemble le JavaScript et le XML dans Mixxx. Vérifier dans le journal Mixxx que les changements de mode déclenchent les sorties SysEx, puis contrôler physiquement les LED du bouton et de l’encodeur concernés.
+Après modification, recharger ensemble le JavaScript et le XML dans Mixxx, puis contrôler physiquement que les LED du bouton Tone et de l'encodeur associé s'allument et s'éteignent à l'activation du mode.

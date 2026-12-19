@@ -3,15 +3,16 @@
 Dépôt de mappings MIDI pour le contrôleur **Allen & Heath Xone:K3** utilisé avec **Mixxx 2.4+**,
 plus la documentation et un plan de câblage interactif pour s'y retrouver.
 
-Trois briques indépendantes :
+Quatre briques indépendantes
 
 | Dossier | Rôle |
 | --- | --- |
 | [`mixxx/`](#mixxx--le-pilote-k3-deux-platines) | Le preset principal : deux platines pilotées depuis le K3. |
 | [`mixxx_bpmMidi/`](#mixxx_bpmmidi--pont-dhorloge-vers-supercollider) | Un preset sans contrôleur qui publie tempo/phase/leader de Mixxx en MIDI. |
+| [`mixxx_midi_clock/`](mixxx_midi_clock/) | Horloge MIDI standard pour séquenceur externe. Start, 24 ticks par noire et Stop. |
 | [`mixxx_help/`](#mixxx_help--documentation-et-plan-interactif) | Doc des LED, schéma du format de commentaire, page HTML de consultation. |
 
-Les deux presets sont autonomes : on peut n'en installer qu'un.
+Chaque preset peut être installé seul.
 
 ---
 

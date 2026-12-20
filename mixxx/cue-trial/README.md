@@ -97,4 +97,20 @@ a été supprimée à la demande de l’utilisateur, ainsi que son enregistremen
 persistant. Son absence a été vérifiée dans `midi loopback list` et
 `midi enumerate endpoints`. Aucun routage n’avait été ajouté ni message de test
 envoyé. Les autres ports restent inchangés. Le transport et le retour d’état
-pour l’interaction de l’agent ne sont pas configurés.
+pour l’interaction de l’agent ne sont pas configurés par cette ancienne paire.
+
+L’utilisateur a ensuite ajouté le port dans son interface TimoxVasio existante :
+**TimoxVasio Gr 5** est le port réservé à l’agent. Vérification des propriétés de
+Windows MIDI Services : endpoint `midiu_apppub_timox-bridge`, bloc fonctionnel
+`TimoxVasio codexcontrol`, groupe 5 (index UMP 4), bidirectionnel. Le bloc
+`TimoxVasio mixxx` est le groupe 4, exposé comme **TimoxVasio Gr 4** aux API MIDI 1.0.
+Les groupes sont distincts des canaux MIDI ; les gestes K3 restent sur le canal 1.
+
+Le service Windows MIDI fonctionne en mode Windows MIDI Services. Les ports des
+groupes 4 et 5 sont présents dans son énumération MIDI 1.0. Mixxx utilise PortMidi /
+WinMM sur cette installation, au-dessus du nouveau service. Lors du diagnostic,
+le service avait redémarré à 23 h 24 après le lancement de Mixxx à 23 h 05 ;
+Mixxx signalait `PortMidi: Host error` et n’apparaissait plus parmi les sessions
+connectées au service. Relancer Mixxx seul est l’étape de récupération proposée,
+sans basculer Windows en mode MIDI historique ni redémarrer à nouveau le service.
+La reconnexion et les échanges via le groupe 5 restent à vérifier.

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "format": "mixette-k3-comment",
   "encoding": "json-object-inside-xml-comment",
   "display": {
@@ -7,6 +7,7 @@
     "fieldOrder": [
       "physicalNumber",
       "control",
+      "bindings",
       "gesture",
       "modifiers",
       "action",
@@ -19,7 +20,8 @@
     "required": [
       "physicalNumber",
       "control",
-      "explanation"
+      "explanation",
+      "bindings"
     ],
     "properties": {
       "physicalNumber": {
@@ -36,11 +38,13 @@
           "press",
           "double_press",
           "long_press",
-          "turn"
+          "turn",
+          "move"
         ]
       },
       "modifiers": {
         "type": "array",
+        "description": "Condition documentaire : [\"SHIFT\"] signifie SHIFT maintenu ; [] ne pose aucune condition SHIFT. Le JavaScript applique cette condition, pas ce commentaire. Les modes Tone et les couches matérielles sont distincts.",
         "values": [
           "SHIFT"
         ],
@@ -107,6 +111,20 @@
       "explanation": {
         "type": "string",
         "minLength": 1
+      },
+      "bindings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "mappingStatus": {
+        "type": "string",
+        "values": [
+          "mapped",
+          "unmapped"
+        ]
       }
     }
   }

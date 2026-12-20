@@ -7,6 +7,10 @@ Mise à jour : le 20 décembre 2026, l’utilisateur a confirmé avoir chargé
 Les trois autres exports Xone sont conservés dans `archive/` ; les comparaisons
 ci-dessous décrivent leur état historique. L’adaptation XML/JS Mixxx reste à faire.
 
+L’utilisateur confirme l’émission sur le canal MIDI 1. La résolution Global=1
+employée ici correspond à cette configuration déclarée ; aucune nouvelle capture
+MIDI n’a été effectuée par l’agent.
+
 ## Principe commun
 
 Le K3 doit émettre les mêmes codes pour une position, une couche et un geste

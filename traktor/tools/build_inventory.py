@@ -38,7 +38,7 @@ def add(layer, number, title, text, gesture='press', shift=False):
     kind, index = position
     element = next(e for e in layers[layer].findall(kind) if int(e.findtext(kind + 'Index')) == index)
     midi_number = element.findtext('SwitchNote') if kind == 'Switch' else element.findtext('Control/MIDINumber')
-    address = f"{kind}Index {index} · {'note' if kind == 'Switch' else 'CC'} {midi_number} · canal exporté {element.findtext('Control/Channel')} (Global)."
+    address = f"{kind}Index {index} · {'note' if kind == 'Switch' else 'CC'} {midi_number} · canal MIDI 1 (export Channel={element.findtext('Control/Channel')} : Global)."
     records.append(dict(layer=layer, physicalNumber=number, control=title, gesture=gesture,
                         modifiers=['SHIFT'] if shift else [], sourceStatus='PDF : intention, TSI non confirmé',
                         midi=dict(kind=kind, index=index, number=int(midi_number), channel=int(element.findtext('Control/Channel'))),
@@ -123,7 +123,7 @@ navigation = '''<nav aria-label="Couche Traktor" style="display:flex;gap:12px;fl
 <button sc-camel-on-click="{{layerBase}}">1 · Base / mixage</button>
 <button sc-camel-on-click="{{layerFx}}">2 · Effets</button>
 <button sc-camel-on-click="{{layerCues}}">3 · Hotcues</button>
-<span>Inventaire documentaire : aucune modification du preset.</span>
+<span>Validés pour Mixxx : Navigation / LAYER / SHIFT et grille rangées 2, 3, 4. Presets inchangés.</span>
 </nav>
 <details style="font:14px/1.5 system-ui;margin:12px 0"><summary>Points à valider avant transposition Mixxx</summary>
 <ul><li>Nouveaux exports du 20 décembre : 24 boutons diffèrent entre maptrakktor.xml et xonemap-mixxxp.xml ; sous Global=1, 13 paires de boutons de la couche 0 Mixxx entrent en collision. Voir le rapport dans xone_editor/COMPARAISON_MAPPING_XONE.md. Aucun alignement appliqué.</li>
@@ -148,7 +148,7 @@ groups += [dict(col='right', title=f'Grille · rangée {i + 1}', nums=row) for i
 template = template[:start] + 'const GROUPS = ' + json.dumps(groups) + ';\n' + template[end:]
 template = template.replace('Exporter le XML', 'Exporter les fiches XML')
 template = template.replace('Canal MIDI 1 · CC et notes distincts des repères. 49–52 : nouveaux repères des quatre boutons centraux auparavant omis. Les fiches « Non affecté » ne créent aucun mapping.',
-    'Canal Global : sa valeur réelle dépend du K3. CC et notes distincts des repères. Les 52 repères sont repris du visualiseur Mixxx ; ils ne sont pas les numéros de légende du PDF Traktor. Les couleurs dessinées ne prouvent aucun retour LED.')
+    'Canal MIDI 1 confirmé par l’utilisateur ; Channel=16 désigne Global dans l’export. CC et notes distincts des repères. Les 52 repères sont repris du visualiseur Mixxx ; ils ne sont pas les numéros de légende du PDF Traktor. Les couleurs dessinées ne prouvent aucun retour LED.')
 template = template.replace('<head>', '<head><title>K3 — inventaire Traktor à valider</title>', 1)
 encoded = json.dumps(template, ensure_ascii=False).replace('<', '\\u003c')
 output = outer[:match.start(2)] + encoded + outer[match.end(2):]

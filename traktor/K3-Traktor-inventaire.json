@@ -19,7 +19,7 @@
         "number": 0,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 0 · CC 0 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 0 · CC 0 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -34,7 +34,7 @@
         "number": 52,
         "channel": 16
       },
-      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 30 · note 52 · canal exporté 16 (Global).]"
+      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 30 · note 52 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -49,7 +49,7 @@
         "number": 4,
         "channel": 16
       },
-      "explanation": "PDF : règle les aigus. [AnalogueIndex 0 · CC 4 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les aigus. [AnalogueIndex 0 · CC 4 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -64,7 +64,7 @@
         "number": 8,
         "channel": 16
       },
-      "explanation": "PDF : règle les médiums. [AnalogueIndex 4 · CC 8 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les médiums. [AnalogueIndex 4 · CC 8 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -79,7 +79,7 @@
         "number": 12,
         "channel": 16
       },
-      "explanation": "PDF : règle les graves. [AnalogueIndex 8 · CC 12 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les graves. [AnalogueIndex 8 · CC 12 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -94,7 +94,7 @@
         "number": 16,
         "channel": 16
       },
-      "explanation": "PDF : volume de la platine. [AnalogueIndex 12 · CC 16 · canal exporté 16 (Global).]"
+      "explanation": "PDF : volume de la platine. [AnalogueIndex 12 · CC 16 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -109,7 +109,7 @@
         "number": 48,
         "channel": 16
       },
-      "explanation": "PDF : Accélération temporaire maintenue. [SwitchIndex 0 · note 48 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Accélération temporaire maintenue. [SwitchIndex 0 · note 48 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -124,7 +124,7 @@
         "number": 44,
         "channel": 16
       },
-      "explanation": "PDF : Ralentissement temporaire maintenu. [SwitchIndex 4 · note 44 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Ralentissement temporaire maintenu. [SwitchIndex 4 · note 44 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -139,7 +139,7 @@
         "number": 40,
         "channel": 16
       },
-      "explanation": "PDF : Bascule écoute casque. [SwitchIndex 8 · note 40 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Bascule écoute casque. [SwitchIndex 8 · note 40 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -154,7 +154,7 @@
         "number": 36,
         "channel": 16
       },
-      "explanation": "PDF : Cue maintenu. [SwitchIndex 12 · note 36 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Cue maintenu. [SwitchIndex 12 · note 36 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -169,7 +169,7 @@
         "number": 32,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 16 · note 32 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 16 · note 32 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -184,7 +184,7 @@
         "number": 28,
         "channel": 16
       },
-      "explanation": "PDF : Active Sync. [SwitchIndex 20 · note 28 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Active Sync. [SwitchIndex 20 · note 28 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -199,7 +199,7 @@
         "number": 24,
         "channel": 16
       },
-      "explanation": "PDF : Charge la piste sélectionnée. [SwitchIndex 24 · note 24 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Charge la piste sélectionnée. [SwitchIndex 24 · note 24 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -216,7 +216,7 @@
         "number": 36,
         "channel": 16
       },
-      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 12 · note 36 · canal exporté 16 (Global).]"
+      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 12 · note 36 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -233,7 +233,7 @@
         "number": 28,
         "channel": 16
       },
-      "explanation": "PDF : désigne la platine comme Master. [SwitchIndex 20 · note 28 · canal exporté 16 (Global).]"
+      "explanation": "PDF : désigne la platine comme Master. [SwitchIndex 20 · note 28 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -248,7 +248,7 @@
         "number": 1,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 1 · CC 1 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 1 · CC 1 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -263,7 +263,7 @@
         "number": 53,
         "channel": 16
       },
-      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 31 · note 53 · canal exporté 16 (Global).]"
+      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 31 · note 53 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -278,7 +278,7 @@
         "number": 5,
         "channel": 16
       },
-      "explanation": "PDF : règle les aigus. [AnalogueIndex 1 · CC 5 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les aigus. [AnalogueIndex 1 · CC 5 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -293,7 +293,7 @@
         "number": 9,
         "channel": 16
       },
-      "explanation": "PDF : règle les médiums. [AnalogueIndex 5 · CC 9 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les médiums. [AnalogueIndex 5 · CC 9 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -308,7 +308,7 @@
         "number": 13,
         "channel": 16
       },
-      "explanation": "PDF : règle les graves. [AnalogueIndex 9 · CC 13 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les graves. [AnalogueIndex 9 · CC 13 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -323,7 +323,7 @@
         "number": 17,
         "channel": 16
       },
-      "explanation": "PDF : volume de la platine. [AnalogueIndex 13 · CC 17 · canal exporté 16 (Global).]"
+      "explanation": "PDF : volume de la platine. [AnalogueIndex 13 · CC 17 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -338,7 +338,7 @@
         "number": 49,
         "channel": 16
       },
-      "explanation": "PDF : Accélération temporaire maintenue. [SwitchIndex 1 · note 49 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Accélération temporaire maintenue. [SwitchIndex 1 · note 49 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -353,7 +353,7 @@
         "number": 45,
         "channel": 16
       },
-      "explanation": "PDF : Ralentissement temporaire maintenu. [SwitchIndex 5 · note 45 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Ralentissement temporaire maintenu. [SwitchIndex 5 · note 45 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -368,7 +368,7 @@
         "number": 41,
         "channel": 16
       },
-      "explanation": "PDF : Bascule écoute casque. [SwitchIndex 9 · note 41 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Bascule écoute casque. [SwitchIndex 9 · note 41 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -383,7 +383,7 @@
         "number": 37,
         "channel": 16
       },
-      "explanation": "PDF : Cue maintenu. [SwitchIndex 13 · note 37 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Cue maintenu. [SwitchIndex 13 · note 37 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -398,7 +398,7 @@
         "number": 33,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 17 · note 33 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 17 · note 33 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -413,7 +413,7 @@
         "number": 29,
         "channel": 16
       },
-      "explanation": "PDF : Active Sync. [SwitchIndex 21 · note 29 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Active Sync. [SwitchIndex 21 · note 29 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -428,7 +428,7 @@
         "number": 25,
         "channel": 16
       },
-      "explanation": "PDF : Charge la piste sélectionnée. [SwitchIndex 25 · note 25 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Charge la piste sélectionnée. [SwitchIndex 25 · note 25 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -445,7 +445,7 @@
         "number": 37,
         "channel": 16
       },
-      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 13 · note 37 · canal exporté 16 (Global).]"
+      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 13 · note 37 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -462,7 +462,7 @@
         "number": 29,
         "channel": 16
       },
-      "explanation": "PDF : désigne la platine comme Master. [SwitchIndex 21 · note 29 · canal exporté 16 (Global).]"
+      "explanation": "PDF : désigne la platine comme Master. [SwitchIndex 21 · note 29 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -477,7 +477,7 @@
         "number": 2,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 2 · CC 2 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 2 · CC 2 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -492,7 +492,7 @@
         "number": 54,
         "channel": 16
       },
-      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 32 · note 54 · canal exporté 16 (Global).]"
+      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 32 · note 54 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -507,7 +507,7 @@
         "number": 6,
         "channel": 16
       },
-      "explanation": "PDF : règle les aigus. [AnalogueIndex 2 · CC 6 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les aigus. [AnalogueIndex 2 · CC 6 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -522,7 +522,7 @@
         "number": 10,
         "channel": 16
       },
-      "explanation": "PDF : règle les médiums. [AnalogueIndex 6 · CC 10 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les médiums. [AnalogueIndex 6 · CC 10 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -537,7 +537,7 @@
         "number": 14,
         "channel": 16
       },
-      "explanation": "PDF : règle les graves. [AnalogueIndex 10 · CC 14 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les graves. [AnalogueIndex 10 · CC 14 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -552,7 +552,7 @@
         "number": 18,
         "channel": 16
       },
-      "explanation": "PDF : volume de la platine. [AnalogueIndex 14 · CC 18 · canal exporté 16 (Global).]"
+      "explanation": "PDF : volume de la platine. [AnalogueIndex 14 · CC 18 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -567,7 +567,7 @@
         "number": 50,
         "channel": 16
       },
-      "explanation": "PDF : Accélération temporaire maintenue. [SwitchIndex 2 · note 50 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Accélération temporaire maintenue. [SwitchIndex 2 · note 50 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -582,7 +582,7 @@
         "number": 46,
         "channel": 16
       },
-      "explanation": "PDF : Ralentissement temporaire maintenu. [SwitchIndex 6 · note 46 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Ralentissement temporaire maintenu. [SwitchIndex 6 · note 46 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -597,7 +597,7 @@
         "number": 42,
         "channel": 16
       },
-      "explanation": "PDF : Bascule écoute casque. [SwitchIndex 10 · note 42 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Bascule écoute casque. [SwitchIndex 10 · note 42 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -612,7 +612,7 @@
         "number": 38,
         "channel": 16
       },
-      "explanation": "PDF : Cue maintenu. [SwitchIndex 14 · note 38 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Cue maintenu. [SwitchIndex 14 · note 38 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -627,7 +627,7 @@
         "number": 34,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 18 · note 34 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 18 · note 34 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -642,7 +642,7 @@
         "number": 30,
         "channel": 16
       },
-      "explanation": "PDF : Active Sync. [SwitchIndex 22 · note 30 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Active Sync. [SwitchIndex 22 · note 30 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -657,7 +657,7 @@
         "number": 26,
         "channel": 16
       },
-      "explanation": "PDF : Charge la piste sélectionnée. [SwitchIndex 26 · note 26 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Charge la piste sélectionnée. [SwitchIndex 26 · note 26 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -674,7 +674,7 @@
         "number": 38,
         "channel": 16
       },
-      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 14 · note 38 · canal exporté 16 (Global).]"
+      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 14 · note 38 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -691,7 +691,7 @@
         "number": 30,
         "channel": 16
       },
-      "explanation": "PDF : désigne la platine comme Master. [SwitchIndex 22 · note 30 · canal exporté 16 (Global).]"
+      "explanation": "PDF : désigne la platine comme Master. [SwitchIndex 22 · note 30 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -706,7 +706,7 @@
         "number": 3,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 3 · CC 3 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 3 · CC 3 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -721,7 +721,7 @@
         "number": 55,
         "channel": 16
       },
-      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 33 · note 55 · canal exporté 16 (Global).]"
+      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 33 · note 55 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -736,7 +736,7 @@
         "number": 7,
         "channel": 16
       },
-      "explanation": "PDF : règle les aigus. [AnalogueIndex 3 · CC 7 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les aigus. [AnalogueIndex 3 · CC 7 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -751,7 +751,7 @@
         "number": 11,
         "channel": 16
       },
-      "explanation": "PDF : règle les médiums. [AnalogueIndex 7 · CC 11 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les médiums. [AnalogueIndex 7 · CC 11 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -766,7 +766,7 @@
         "number": 15,
         "channel": 16
       },
-      "explanation": "PDF : règle les graves. [AnalogueIndex 11 · CC 15 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les graves. [AnalogueIndex 11 · CC 15 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -781,7 +781,7 @@
         "number": 19,
         "channel": 16
       },
-      "explanation": "PDF : volume de la platine. [AnalogueIndex 15 · CC 19 · canal exporté 16 (Global).]"
+      "explanation": "PDF : volume de la platine. [AnalogueIndex 15 · CC 19 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -796,7 +796,7 @@
         "number": 51,
         "channel": 16
       },
-      "explanation": "PDF : Accélération temporaire maintenue. [SwitchIndex 3 · note 51 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Accélération temporaire maintenue. [SwitchIndex 3 · note 51 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -811,7 +811,7 @@
         "number": 47,
         "channel": 16
       },
-      "explanation": "PDF : Ralentissement temporaire maintenu. [SwitchIndex 7 · note 47 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Ralentissement temporaire maintenu. [SwitchIndex 7 · note 47 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -826,7 +826,7 @@
         "number": 43,
         "channel": 16
       },
-      "explanation": "PDF : Bascule écoute casque. [SwitchIndex 11 · note 43 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Bascule écoute casque. [SwitchIndex 11 · note 43 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -841,7 +841,7 @@
         "number": 39,
         "channel": 16
       },
-      "explanation": "PDF : Cue maintenu. [SwitchIndex 15 · note 39 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Cue maintenu. [SwitchIndex 15 · note 39 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -856,7 +856,7 @@
         "number": 35,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 19 · note 35 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 19 · note 35 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -871,7 +871,7 @@
         "number": 31,
         "channel": 16
       },
-      "explanation": "PDF : Active Sync. [SwitchIndex 23 · note 31 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Active Sync. [SwitchIndex 23 · note 31 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -886,7 +886,7 @@
         "number": 27,
         "channel": 16
       },
-      "explanation": "PDF : Charge la piste sélectionnée. [SwitchIndex 27 · note 27 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Charge la piste sélectionnée. [SwitchIndex 27 · note 27 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -903,7 +903,7 @@
         "number": 39,
         "channel": 16
       },
-      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 15 · note 39 · canal exporté 16 (Global).]"
+      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 15 · note 39 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -920,7 +920,7 @@
         "number": 31,
         "channel": 16
       },
-      "explanation": "PDF : désigne la platine comme Master. [SwitchIndex 23 · note 31 · canal exporté 16 (Global).]"
+      "explanation": "PDF : désigne la platine comme Master. [SwitchIndex 23 · note 31 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -935,7 +935,7 @@
         "number": 20,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour parcourir les dossiers. [EncoderIndex 4 · CC 20 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour parcourir les dossiers. [EncoderIndex 4 · CC 20 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -950,7 +950,7 @@
         "number": 13,
         "channel": 16
       },
-      "explanation": "PDF : appui pour déplier/replier un dossier. [SwitchIndex 34 · note 13 · canal exporté 16 (Global).]"
+      "explanation": "PDF : appui pour déplier/replier un dossier. [SwitchIndex 34 · note 13 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -965,7 +965,7 @@
         "number": 21,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour parcourir les pistes. [EncoderIndex 5 · CC 21 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour parcourir les pistes. [EncoderIndex 5 · CC 21 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -980,7 +980,7 @@
         "number": 14,
         "channel": 16
       },
-      "explanation": "PDF : appui pour agrandir le navigateur. [SwitchIndex 35 · note 14 · canal exporté 16 (Global).]"
+      "explanation": "PDF : appui pour agrandir le navigateur. [SwitchIndex 35 · note 14 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -995,7 +995,7 @@
         "number": 12,
         "channel": 16
       },
-      "explanation": "Bouton visible sur le schéma. Cycle, maintien et retour couleur à confirmer sur le matériel ; ce document ne commande pas le K3. [SwitchIndex 28 · note 12 · canal exporté 16 (Global).]"
+      "explanation": "Bouton visible sur le schéma. Cycle, maintien et retour couleur à confirmer sur le matériel ; ce document ne commande pas le K3. [SwitchIndex 28 · note 12 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -1010,7 +1010,7 @@
         "number": 15,
         "channel": 16
       },
-      "explanation": "Modificateur utilisé dans la légende pour les gestes secondaires. Traitement exact par le TSI et relâchement à vérifier. [SwitchIndex 29 · note 15 · canal exporté 16 (Global).]"
+      "explanation": "Modificateur utilisé dans la légende pour les gestes secondaires. Traitement exact par le TSI et relâchement à vérifier. [SwitchIndex 29 · note 15 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1025,7 +1025,7 @@
         "number": 22,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour sélectionner le Mixer FX ; sens et liste non précisés. [EncoderIndex 0 · CC 22 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour sélectionner le Mixer FX ; sens et liste non précisés. [EncoderIndex 0 · CC 22 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1040,7 +1040,7 @@
         "number": 88,
         "channel": 16
       },
-      "explanation": "PDF : aucune fonction sur ce poussoir. [SwitchIndex 30 · note 88 · canal exporté 16 (Global).]"
+      "explanation": "PDF : aucune fonction sur ce poussoir. [SwitchIndex 30 · note 88 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1055,7 +1055,7 @@
         "number": 26,
         "channel": 16
       },
-      "explanation": "PDF : intensité du Mixer FX. [AnalogueIndex 0 · CC 26 · canal exporté 16 (Global).]"
+      "explanation": "PDF : intensité du Mixer FX. [AnalogueIndex 0 · CC 26 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1070,7 +1070,7 @@
         "number": 84,
         "channel": 16
       },
-      "explanation": "PDF : active le Mixer FX ; maintien/bascule à confirmer. [SwitchIndex 0 · note 84 · canal exporté 16 (Global).]"
+      "explanation": "PDF : active le Mixer FX ; maintien/bascule à confirmer. [SwitchIndex 0 · note 84 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1085,7 +1085,7 @@
         "number": 38,
         "channel": 16
       },
-      "explanation": "PDF : aucune fonction indiquée ; absence de liaison TSI non établie. [AnalogueIndex 12 · CC 38 · canal exporté 16 (Global).]"
+      "explanation": "PDF : aucune fonction indiquée ; absence de liaison TSI non établie. [AnalogueIndex 12 · CC 38 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1100,7 +1100,7 @@
         "number": 30,
         "channel": 16
       },
-      "explanation": "PDF : règle Dry/Wet de cette unité. [AnalogueIndex 4 · CC 30 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle Dry/Wet de cette unité. [AnalogueIndex 4 · CC 30 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1115,7 +1115,7 @@
         "number": 80,
         "channel": 16
       },
-      "explanation": "PDF : On/Off ; comportement selon effet. [SwitchIndex 4 · note 80 · canal exporté 16 (Global).]"
+      "explanation": "PDF : On/Off ; comportement selon effet. [SwitchIndex 4 · note 80 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1130,7 +1130,7 @@
         "number": 34,
         "channel": 16
       },
-      "explanation": "PDF : règle Dry/Wet de cette unité. [AnalogueIndex 8 · CC 34 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle Dry/Wet de cette unité. [AnalogueIndex 8 · CC 34 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1145,7 +1145,7 @@
         "number": 76,
         "channel": 16
       },
-      "explanation": "PDF : On/Off ; comportement selon effet. [SwitchIndex 8 · note 76 · canal exporté 16 (Global).]"
+      "explanation": "PDF : On/Off ; comportement selon effet. [SwitchIndex 8 · note 76 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1160,7 +1160,7 @@
         "number": 72,
         "channel": 16
       },
-      "explanation": "PDF : affecte l’unité FX 1 à la platine ; bascule/maintien à confirmer. [SwitchIndex 12 · note 72 · canal exporté 16 (Global).]"
+      "explanation": "PDF : affecte l’unité FX 1 à la platine ; bascule/maintien à confirmer. [SwitchIndex 12 · note 72 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1175,7 +1175,7 @@
         "number": 68,
         "channel": 16
       },
-      "explanation": "PDF : affecte l’unité FX 2 à la platine ; bascule/maintien à confirmer. [SwitchIndex 16 · note 68 · canal exporté 16 (Global).]"
+      "explanation": "PDF : affecte l’unité FX 2 à la platine ; bascule/maintien à confirmer. [SwitchIndex 16 · note 68 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1190,7 +1190,7 @@
         "number": 64,
         "channel": 16
       },
-      "explanation": "PDF : sélection gauche ; sélection de slot/effet à confirmer. [SwitchIndex 20 · note 64 · canal exporté 16 (Global).]"
+      "explanation": "PDF : sélection gauche ; sélection de slot/effet à confirmer. [SwitchIndex 20 · note 64 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1205,7 +1205,7 @@
         "number": 60,
         "channel": 16
       },
-      "explanation": "PDF : sélection gauche ; sélection de slot/effet à confirmer. [SwitchIndex 24 · note 60 · canal exporté 16 (Global).]"
+      "explanation": "PDF : sélection gauche ; sélection de slot/effet à confirmer. [SwitchIndex 24 · note 60 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1220,7 +1220,7 @@
         "number": 23,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour sélectionner le Mixer FX ; sens et liste non précisés. [EncoderIndex 1 · CC 23 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour sélectionner le Mixer FX ; sens et liste non précisés. [EncoderIndex 1 · CC 23 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1235,7 +1235,7 @@
         "number": 89,
         "channel": 16
       },
-      "explanation": "PDF : aucune fonction sur ce poussoir. [SwitchIndex 31 · note 89 · canal exporté 16 (Global).]"
+      "explanation": "PDF : aucune fonction sur ce poussoir. [SwitchIndex 31 · note 89 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1250,7 +1250,7 @@
         "number": 27,
         "channel": 16
       },
-      "explanation": "PDF : intensité du Mixer FX. [AnalogueIndex 1 · CC 27 · canal exporté 16 (Global).]"
+      "explanation": "PDF : intensité du Mixer FX. [AnalogueIndex 1 · CC 27 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1265,7 +1265,7 @@
         "number": 85,
         "channel": 16
       },
-      "explanation": "PDF : active le Mixer FX ; maintien/bascule à confirmer. [SwitchIndex 1 · note 85 · canal exporté 16 (Global).]"
+      "explanation": "PDF : active le Mixer FX ; maintien/bascule à confirmer. [SwitchIndex 1 · note 85 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1280,7 +1280,7 @@
         "number": 39,
         "channel": 16
       },
-      "explanation": "PDF : aucune fonction indiquée ; absence de liaison TSI non établie. [AnalogueIndex 13 · CC 39 · canal exporté 16 (Global).]"
+      "explanation": "PDF : aucune fonction indiquée ; absence de liaison TSI non établie. [AnalogueIndex 13 · CC 39 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1295,7 +1295,7 @@
         "number": 31,
         "channel": 16
       },
-      "explanation": "PDF : règle paramètre 1 de cette unité. [AnalogueIndex 5 · CC 31 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle paramètre 1 de cette unité. [AnalogueIndex 5 · CC 31 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1310,7 +1310,7 @@
         "number": 81,
         "channel": 16
       },
-      "explanation": "PDF : bouton 1 ; souvent reset, selon effet. [SwitchIndex 5 · note 81 · canal exporté 16 (Global).]"
+      "explanation": "PDF : bouton 1 ; souvent reset, selon effet. [SwitchIndex 5 · note 81 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1325,7 +1325,7 @@
         "number": 35,
         "channel": 16
       },
-      "explanation": "PDF : règle paramètre 1 de cette unité. [AnalogueIndex 9 · CC 35 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle paramètre 1 de cette unité. [AnalogueIndex 9 · CC 35 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1340,7 +1340,7 @@
         "number": 77,
         "channel": 16
       },
-      "explanation": "PDF : bouton 1 ; souvent reset, selon effet. [SwitchIndex 9 · note 77 · canal exporté 16 (Global).]"
+      "explanation": "PDF : bouton 1 ; souvent reset, selon effet. [SwitchIndex 9 · note 77 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1355,7 +1355,7 @@
         "number": 73,
         "channel": 16
       },
-      "explanation": "PDF : affecte l’unité FX 1 à la platine ; bascule/maintien à confirmer. [SwitchIndex 13 · note 73 · canal exporté 16 (Global).]"
+      "explanation": "PDF : affecte l’unité FX 1 à la platine ; bascule/maintien à confirmer. [SwitchIndex 13 · note 73 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1370,7 +1370,7 @@
         "number": 69,
         "channel": 16
       },
-      "explanation": "PDF : affecte l’unité FX 2 à la platine ; bascule/maintien à confirmer. [SwitchIndex 17 · note 69 · canal exporté 16 (Global).]"
+      "explanation": "PDF : affecte l’unité FX 2 à la platine ; bascule/maintien à confirmer. [SwitchIndex 17 · note 69 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1385,7 +1385,7 @@
         "number": 65,
         "channel": 16
       },
-      "explanation": "PDF : sélection droite ; sélection de slot/effet à confirmer. [SwitchIndex 21 · note 65 · canal exporté 16 (Global).]"
+      "explanation": "PDF : sélection droite ; sélection de slot/effet à confirmer. [SwitchIndex 21 · note 65 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1400,7 +1400,7 @@
         "number": 61,
         "channel": 16
       },
-      "explanation": "PDF : sélection droite ; sélection de slot/effet à confirmer. [SwitchIndex 25 · note 61 · canal exporté 16 (Global).]"
+      "explanation": "PDF : sélection droite ; sélection de slot/effet à confirmer. [SwitchIndex 25 · note 61 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1415,7 +1415,7 @@
         "number": 24,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour sélectionner le Mixer FX ; sens et liste non précisés. [EncoderIndex 2 · CC 24 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour sélectionner le Mixer FX ; sens et liste non précisés. [EncoderIndex 2 · CC 24 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1430,7 +1430,7 @@
         "number": 90,
         "channel": 16
       },
-      "explanation": "PDF : aucune fonction sur ce poussoir. [SwitchIndex 32 · note 90 · canal exporté 16 (Global).]"
+      "explanation": "PDF : aucune fonction sur ce poussoir. [SwitchIndex 32 · note 90 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1445,7 +1445,7 @@
         "number": 28,
         "channel": 16
       },
-      "explanation": "PDF : intensité du Mixer FX. [AnalogueIndex 2 · CC 28 · canal exporté 16 (Global).]"
+      "explanation": "PDF : intensité du Mixer FX. [AnalogueIndex 2 · CC 28 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1460,7 +1460,7 @@
         "number": 86,
         "channel": 16
       },
-      "explanation": "PDF : active le Mixer FX ; maintien/bascule à confirmer. [SwitchIndex 2 · note 86 · canal exporté 16 (Global).]"
+      "explanation": "PDF : active le Mixer FX ; maintien/bascule à confirmer. [SwitchIndex 2 · note 86 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1475,7 +1475,7 @@
         "number": 40,
         "channel": 16
       },
-      "explanation": "PDF : aucune fonction indiquée ; absence de liaison TSI non établie. [AnalogueIndex 14 · CC 40 · canal exporté 16 (Global).]"
+      "explanation": "PDF : aucune fonction indiquée ; absence de liaison TSI non établie. [AnalogueIndex 14 · CC 40 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1490,7 +1490,7 @@
         "number": 32,
         "channel": 16
       },
-      "explanation": "PDF : règle paramètre 2 de cette unité. [AnalogueIndex 6 · CC 32 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle paramètre 2 de cette unité. [AnalogueIndex 6 · CC 32 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1505,7 +1505,7 @@
         "number": 82,
         "channel": 16
       },
-      "explanation": "PDF : bouton 2 ; comportement selon effet. [SwitchIndex 6 · note 82 · canal exporté 16 (Global).]"
+      "explanation": "PDF : bouton 2 ; comportement selon effet. [SwitchIndex 6 · note 82 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1520,7 +1520,7 @@
         "number": 36,
         "channel": 16
       },
-      "explanation": "PDF : règle paramètre 2 de cette unité. [AnalogueIndex 10 · CC 36 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle paramètre 2 de cette unité. [AnalogueIndex 10 · CC 36 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1535,7 +1535,7 @@
         "number": 78,
         "channel": 16
       },
-      "explanation": "PDF : bouton 2 ; comportement selon effet. [SwitchIndex 10 · note 78 · canal exporté 16 (Global).]"
+      "explanation": "PDF : bouton 2 ; comportement selon effet. [SwitchIndex 10 · note 78 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1550,7 +1550,7 @@
         "number": 74,
         "channel": 16
       },
-      "explanation": "PDF : affecte l’unité FX 1 à la platine ; bascule/maintien à confirmer. [SwitchIndex 14 · note 74 · canal exporté 16 (Global).]"
+      "explanation": "PDF : affecte l’unité FX 1 à la platine ; bascule/maintien à confirmer. [SwitchIndex 14 · note 74 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1565,7 +1565,7 @@
         "number": 70,
         "channel": 16
       },
-      "explanation": "PDF : affecte l’unité FX 2 à la platine ; bascule/maintien à confirmer. [SwitchIndex 18 · note 70 · canal exporté 16 (Global).]"
+      "explanation": "PDF : affecte l’unité FX 2 à la platine ; bascule/maintien à confirmer. [SwitchIndex 18 · note 70 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1580,7 +1580,7 @@
         "number": 66,
         "channel": 16
       },
-      "explanation": "PDF : activation du verrouillage de tonalité ; maintien/bascule à confirmer. [SwitchIndex 22 · note 66 · canal exporté 16 (Global).]"
+      "explanation": "PDF : activation du verrouillage de tonalité ; maintien/bascule à confirmer. [SwitchIndex 22 · note 66 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1595,7 +1595,7 @@
         "number": 62,
         "channel": 16
       },
-      "explanation": "PDF : activation du verrouillage de tonalité ; maintien/bascule à confirmer. [SwitchIndex 26 · note 62 · canal exporté 16 (Global).]"
+      "explanation": "PDF : activation du verrouillage de tonalité ; maintien/bascule à confirmer. [SwitchIndex 26 · note 62 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1610,7 +1610,7 @@
         "number": 25,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour sélectionner le Mixer FX ; sens et liste non précisés. [EncoderIndex 3 · CC 25 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour sélectionner le Mixer FX ; sens et liste non précisés. [EncoderIndex 3 · CC 25 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1625,7 +1625,7 @@
         "number": 91,
         "channel": 16
       },
-      "explanation": "PDF : aucune fonction sur ce poussoir. [SwitchIndex 33 · note 91 · canal exporté 16 (Global).]"
+      "explanation": "PDF : aucune fonction sur ce poussoir. [SwitchIndex 33 · note 91 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1640,7 +1640,7 @@
         "number": 29,
         "channel": 16
       },
-      "explanation": "PDF : intensité du Mixer FX. [AnalogueIndex 3 · CC 29 · canal exporté 16 (Global).]"
+      "explanation": "PDF : intensité du Mixer FX. [AnalogueIndex 3 · CC 29 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1655,7 +1655,7 @@
         "number": 87,
         "channel": 16
       },
-      "explanation": "PDF : active le Mixer FX ; maintien/bascule à confirmer. [SwitchIndex 3 · note 87 · canal exporté 16 (Global).]"
+      "explanation": "PDF : active le Mixer FX ; maintien/bascule à confirmer. [SwitchIndex 3 · note 87 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1670,7 +1670,7 @@
         "number": 41,
         "channel": 16
       },
-      "explanation": "PDF : aucune fonction indiquée ; absence de liaison TSI non établie. [AnalogueIndex 15 · CC 41 · canal exporté 16 (Global).]"
+      "explanation": "PDF : aucune fonction indiquée ; absence de liaison TSI non établie. [AnalogueIndex 15 · CC 41 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1685,7 +1685,7 @@
         "number": 33,
         "channel": 16
       },
-      "explanation": "PDF : règle paramètre 3 de cette unité. [AnalogueIndex 7 · CC 33 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle paramètre 3 de cette unité. [AnalogueIndex 7 · CC 33 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1700,7 +1700,7 @@
         "number": 83,
         "channel": 16
       },
-      "explanation": "PDF : bouton 3 ; comportement selon effet. [SwitchIndex 7 · note 83 · canal exporté 16 (Global).]"
+      "explanation": "PDF : bouton 3 ; comportement selon effet. [SwitchIndex 7 · note 83 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1715,7 +1715,7 @@
         "number": 37,
         "channel": 16
       },
-      "explanation": "PDF : règle paramètre 3 de cette unité. [AnalogueIndex 11 · CC 37 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle paramètre 3 de cette unité. [AnalogueIndex 11 · CC 37 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1730,7 +1730,7 @@
         "number": 79,
         "channel": 16
       },
-      "explanation": "PDF : bouton 3 ; comportement selon effet. [SwitchIndex 11 · note 79 · canal exporté 16 (Global).]"
+      "explanation": "PDF : bouton 3 ; comportement selon effet. [SwitchIndex 11 · note 79 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1745,7 +1745,7 @@
         "number": 75,
         "channel": 16
       },
-      "explanation": "PDF : affecte l’unité FX 1 à la platine ; bascule/maintien à confirmer. [SwitchIndex 15 · note 75 · canal exporté 16 (Global).]"
+      "explanation": "PDF : affecte l’unité FX 1 à la platine ; bascule/maintien à confirmer. [SwitchIndex 15 · note 75 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1760,7 +1760,7 @@
         "number": 71,
         "channel": 16
       },
-      "explanation": "PDF : affecte l’unité FX 2 à la platine ; bascule/maintien à confirmer. [SwitchIndex 19 · note 71 · canal exporté 16 (Global).]"
+      "explanation": "PDF : affecte l’unité FX 2 à la platine ; bascule/maintien à confirmer. [SwitchIndex 19 · note 71 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1775,7 +1775,7 @@
         "number": 67,
         "channel": 16
       },
-      "explanation": "PDF : activation du verrouillage de tonalité ; maintien/bascule à confirmer. [SwitchIndex 23 · note 67 · canal exporté 16 (Global).]"
+      "explanation": "PDF : activation du verrouillage de tonalité ; maintien/bascule à confirmer. [SwitchIndex 23 · note 67 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1790,7 +1790,7 @@
         "number": 63,
         "channel": 16
       },
-      "explanation": "PDF : activation du verrouillage de tonalité ; maintien/bascule à confirmer. [SwitchIndex 27 · note 63 · canal exporté 16 (Global).]"
+      "explanation": "PDF : activation du verrouillage de tonalité ; maintien/bascule à confirmer. [SwitchIndex 27 · note 63 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1805,7 +1805,7 @@
         "number": 42,
         "channel": 16
       },
-      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [EncoderIndex 4 · CC 42 · canal exporté 16 (Global).]"
+      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [EncoderIndex 4 · CC 42 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1820,7 +1820,7 @@
         "number": 17,
         "channel": 16
       },
-      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [SwitchIndex 34 · note 17 · canal exporté 16 (Global).]"
+      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [SwitchIndex 34 · note 17 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1835,7 +1835,7 @@
         "number": 43,
         "channel": 16
       },
-      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [EncoderIndex 5 · CC 43 · canal exporté 16 (Global).]"
+      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [EncoderIndex 5 · CC 43 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1850,7 +1850,7 @@
         "number": 18,
         "channel": 16
       },
-      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [SwitchIndex 35 · note 18 · canal exporté 16 (Global).]"
+      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [SwitchIndex 35 · note 18 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1865,7 +1865,7 @@
         "number": 16,
         "channel": 16
       },
-      "explanation": "Bouton visible sur le schéma. Cycle, maintien et retour couleur à confirmer sur le matériel ; ce document ne commande pas le K3. [SwitchIndex 28 · note 16 · canal exporté 16 (Global).]"
+      "explanation": "Bouton visible sur le schéma. Cycle, maintien et retour couleur à confirmer sur le matériel ; ce document ne commande pas le K3. [SwitchIndex 28 · note 16 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 1,
@@ -1880,7 +1880,7 @@
         "number": 19,
         "channel": 16
       },
-      "explanation": "Modificateur utilisé dans la légende pour les gestes secondaires. Traitement exact par le TSI et relâchement à vérifier. [SwitchIndex 29 · note 19 · canal exporté 16 (Global).]"
+      "explanation": "Modificateur utilisé dans la légende pour les gestes secondaires. Traitement exact par le TSI et relâchement à vérifier. [SwitchIndex 29 · note 19 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -1895,7 +1895,7 @@
         "number": 44,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 0 · CC 44 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 0 · CC 44 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -1910,7 +1910,7 @@
         "number": 124,
         "channel": 16
       },
-      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 30 · note 124 · canal exporté 16 (Global).]"
+      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 30 · note 124 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -1925,7 +1925,7 @@
         "number": 48,
         "channel": 16
       },
-      "explanation": "PDF : règle les aigus. [AnalogueIndex 0 · CC 48 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les aigus. [AnalogueIndex 0 · CC 48 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -1940,7 +1940,7 @@
         "number": 52,
         "channel": 16
       },
-      "explanation": "PDF : règle les médiums. [AnalogueIndex 4 · CC 52 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les médiums. [AnalogueIndex 4 · CC 52 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -1955,7 +1955,7 @@
         "number": 56,
         "channel": 16
       },
-      "explanation": "PDF : règle les graves. [AnalogueIndex 8 · CC 56 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les graves. [AnalogueIndex 8 · CC 56 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -1970,7 +1970,7 @@
         "number": 60,
         "channel": 16
       },
-      "explanation": "PDF : volume de la platine. [AnalogueIndex 12 · CC 60 · canal exporté 16 (Global).]"
+      "explanation": "PDF : volume de la platine. [AnalogueIndex 12 · CC 60 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -1985,7 +1985,7 @@
         "number": 120,
         "channel": 16
       },
-      "explanation": "PDF : Écoute casque. [SwitchIndex 0 · note 120 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Écoute casque. [SwitchIndex 0 · note 120 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2000,7 +2000,7 @@
         "number": 116,
         "channel": 16
       },
-      "explanation": "PDF : Lecture inversée avec Flux ; maintien/bascule non précisé. [SwitchIndex 4 · note 116 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture inversée avec Flux ; maintien/bascule non précisé. [SwitchIndex 4 · note 116 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2015,7 +2015,7 @@
         "number": 112,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 8 · note 112 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 8 · note 112 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2030,7 +2030,7 @@
         "number": 108,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 12 · note 108 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 12 · note 108 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2047,7 +2047,7 @@
         "number": 108,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 12 · note 108 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 12 · note 108 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2062,7 +2062,7 @@
         "number": 104,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 16 · note 104 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 16 · note 104 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2079,7 +2079,7 @@
         "number": 104,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 16 · note 104 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 16 · note 104 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2094,7 +2094,7 @@
         "number": 100,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 20 · note 100 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 20 · note 100 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2111,7 +2111,7 @@
         "number": 100,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 20 · note 100 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 20 · note 100 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2126,7 +2126,7 @@
         "number": 96,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 24 · note 96 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 24 · note 96 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2143,7 +2143,7 @@
         "number": 96,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 24 · note 96 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 24 · note 96 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2158,7 +2158,7 @@
         "number": 45,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 1 · CC 45 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 1 · CC 45 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2173,7 +2173,7 @@
         "number": 125,
         "channel": 16
       },
-      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 31 · note 125 · canal exporté 16 (Global).]"
+      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 31 · note 125 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2188,7 +2188,7 @@
         "number": 49,
         "channel": 16
       },
-      "explanation": "PDF : règle les aigus. [AnalogueIndex 1 · CC 49 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les aigus. [AnalogueIndex 1 · CC 49 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2203,7 +2203,7 @@
         "number": 53,
         "channel": 16
       },
-      "explanation": "PDF : règle les médiums. [AnalogueIndex 5 · CC 53 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les médiums. [AnalogueIndex 5 · CC 53 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2218,7 +2218,7 @@
         "number": 57,
         "channel": 16
       },
-      "explanation": "PDF : règle les graves. [AnalogueIndex 9 · CC 57 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les graves. [AnalogueIndex 9 · CC 57 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2233,7 +2233,7 @@
         "number": 61,
         "channel": 16
       },
-      "explanation": "PDF : volume de la platine. [AnalogueIndex 13 · CC 61 · canal exporté 16 (Global).]"
+      "explanation": "PDF : volume de la platine. [AnalogueIndex 13 · CC 61 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2248,7 +2248,7 @@
         "number": 121,
         "channel": 16
       },
-      "explanation": "PDF : Écoute casque. [SwitchIndex 1 · note 121 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Écoute casque. [SwitchIndex 1 · note 121 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2263,7 +2263,7 @@
         "number": 117,
         "channel": 16
       },
-      "explanation": "PDF : Lecture inversée avec Flux ; maintien/bascule non précisé. [SwitchIndex 5 · note 117 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture inversée avec Flux ; maintien/bascule non précisé. [SwitchIndex 5 · note 117 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2278,7 +2278,7 @@
         "number": 113,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 9 · note 113 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 9 · note 113 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2293,7 +2293,7 @@
         "number": 109,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 13 · note 109 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 13 · note 109 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2310,7 +2310,7 @@
         "number": 109,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 13 · note 109 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 13 · note 109 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2325,7 +2325,7 @@
         "number": 105,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 17 · note 105 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 17 · note 105 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2342,7 +2342,7 @@
         "number": 105,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 17 · note 105 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 17 · note 105 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2357,7 +2357,7 @@
         "number": 101,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 21 · note 101 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 21 · note 101 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2374,7 +2374,7 @@
         "number": 101,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 21 · note 101 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 21 · note 101 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2389,7 +2389,7 @@
         "number": 97,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 25 · note 97 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 25 · note 97 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2406,7 +2406,7 @@
         "number": 97,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 25 · note 97 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 25 · note 97 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2421,7 +2421,7 @@
         "number": 46,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 2 · CC 46 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 2 · CC 46 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2436,7 +2436,7 @@
         "number": 126,
         "channel": 16
       },
-      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 32 · note 126 · canal exporté 16 (Global).]"
+      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 32 · note 126 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2451,7 +2451,7 @@
         "number": 50,
         "channel": 16
       },
-      "explanation": "PDF : règle les aigus. [AnalogueIndex 2 · CC 50 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les aigus. [AnalogueIndex 2 · CC 50 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2466,7 +2466,7 @@
         "number": 54,
         "channel": 16
       },
-      "explanation": "PDF : règle les médiums. [AnalogueIndex 6 · CC 54 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les médiums. [AnalogueIndex 6 · CC 54 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2481,7 +2481,7 @@
         "number": 58,
         "channel": 16
       },
-      "explanation": "PDF : règle les graves. [AnalogueIndex 10 · CC 58 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les graves. [AnalogueIndex 10 · CC 58 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2496,7 +2496,7 @@
         "number": 62,
         "channel": 16
       },
-      "explanation": "PDF : volume de la platine. [AnalogueIndex 14 · CC 62 · canal exporté 16 (Global).]"
+      "explanation": "PDF : volume de la platine. [AnalogueIndex 14 · CC 62 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2511,7 +2511,7 @@
         "number": 122,
         "channel": 16
       },
-      "explanation": "PDF : Écoute casque. [SwitchIndex 2 · note 122 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Écoute casque. [SwitchIndex 2 · note 122 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2526,7 +2526,7 @@
         "number": 118,
         "channel": 16
       },
-      "explanation": "PDF : Lecture inversée avec Flux ; maintien/bascule non précisé. [SwitchIndex 6 · note 118 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture inversée avec Flux ; maintien/bascule non précisé. [SwitchIndex 6 · note 118 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2541,7 +2541,7 @@
         "number": 114,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 10 · note 114 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 10 · note 114 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2556,7 +2556,7 @@
         "number": 110,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 14 · note 110 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 14 · note 110 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2573,7 +2573,7 @@
         "number": 110,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 14 · note 110 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 14 · note 110 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2588,7 +2588,7 @@
         "number": 106,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 18 · note 106 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 18 · note 106 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2605,7 +2605,7 @@
         "number": 106,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 18 · note 106 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 18 · note 106 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2620,7 +2620,7 @@
         "number": 102,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 22 · note 102 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 22 · note 102 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2637,7 +2637,7 @@
         "number": 102,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 22 · note 102 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 22 · note 102 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2652,7 +2652,7 @@
         "number": 98,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 26 · note 98 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 26 · note 98 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2669,7 +2669,7 @@
         "number": 98,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 26 · note 98 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 26 · note 98 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2684,7 +2684,7 @@
         "number": 47,
         "channel": 16
       },
-      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 3 · CC 47 · canal exporté 16 (Global).]"
+      "explanation": "PDF : rotation pour choisir la taille de boucle ; sens non précisé. [EncoderIndex 3 · CC 47 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2699,7 +2699,7 @@
         "number": 127,
         "channel": 16
       },
-      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 33 · note 127 · canal exporté 16 (Global).]"
+      "explanation": "PDF : appui pour activer ; « appuyer deux fois pour sortir ». Séquence exacte à confirmer. [SwitchIndex 33 · note 127 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2714,7 +2714,7 @@
         "number": 51,
         "channel": 16
       },
-      "explanation": "PDF : règle les aigus. [AnalogueIndex 3 · CC 51 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les aigus. [AnalogueIndex 3 · CC 51 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2729,7 +2729,7 @@
         "number": 55,
         "channel": 16
       },
-      "explanation": "PDF : règle les médiums. [AnalogueIndex 7 · CC 55 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les médiums. [AnalogueIndex 7 · CC 55 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2744,7 +2744,7 @@
         "number": 59,
         "channel": 16
       },
-      "explanation": "PDF : règle les graves. [AnalogueIndex 11 · CC 59 · canal exporté 16 (Global).]"
+      "explanation": "PDF : règle les graves. [AnalogueIndex 11 · CC 59 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2759,7 +2759,7 @@
         "number": 63,
         "channel": 16
       },
-      "explanation": "PDF : volume de la platine. [AnalogueIndex 15 · CC 63 · canal exporté 16 (Global).]"
+      "explanation": "PDF : volume de la platine. [AnalogueIndex 15 · CC 63 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2774,7 +2774,7 @@
         "number": 123,
         "channel": 16
       },
-      "explanation": "PDF : Écoute casque. [SwitchIndex 3 · note 123 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Écoute casque. [SwitchIndex 3 · note 123 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2789,7 +2789,7 @@
         "number": 119,
         "channel": 16
       },
-      "explanation": "PDF : Lecture inversée avec Flux ; maintien/bascule non précisé. [SwitchIndex 7 · note 119 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture inversée avec Flux ; maintien/bascule non précisé. [SwitchIndex 7 · note 119 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2804,7 +2804,7 @@
         "number": 115,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 11 · note 115 · canal exporté 16 (Global).]"
+      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 11 · note 115 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2819,7 +2819,7 @@
         "number": 111,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 15 · note 111 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 15 · note 111 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2836,7 +2836,7 @@
         "number": 111,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 15 · note 111 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 15 · note 111 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2851,7 +2851,7 @@
         "number": 107,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 19 · note 107 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 19 · note 107 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2868,7 +2868,7 @@
         "number": 107,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 19 · note 107 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 19 · note 107 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2883,7 +2883,7 @@
         "number": 103,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 23 · note 103 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 23 · note 103 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2900,7 +2900,7 @@
         "number": 103,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 23 · note 103 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 23 · note 103 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2915,7 +2915,7 @@
         "number": 99,
         "channel": 16
       },
-      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 27 · note 99 · canal exporté 16 (Global).]"
+      "explanation": "PDF : pose un hotcue ; déclenchement et numéro exact dans le TSI à confirmer. Quatre hotcues annoncés par platine. [SwitchIndex 27 · note 99 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2932,7 +2932,7 @@
         "number": 99,
         "channel": 16
       },
-      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 27 · note 99 · canal exporté 16 (Global).]"
+      "explanation": "PDF : SHIFT + appui efface le hotcue. [SwitchIndex 27 · note 99 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2947,7 +2947,7 @@
         "number": 68,
         "channel": 16
       },
-      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [EncoderIndex 4 · CC 68 · canal exporté 16 (Global).]"
+      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [EncoderIndex 4 · CC 68 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2962,7 +2962,7 @@
         "number": 21,
         "channel": 16
       },
-      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [SwitchIndex 34 · note 21 · canal exporté 16 (Global).]"
+      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [SwitchIndex 34 · note 21 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2977,7 +2977,7 @@
         "number": 69,
         "channel": 16
       },
-      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [EncoderIndex 5 · CC 69 · canal exporté 16 (Global).]"
+      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [EncoderIndex 5 · CC 69 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -2992,7 +2992,7 @@
         "number": 22,
         "channel": 16
       },
-      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [SwitchIndex 35 · note 22 · canal exporté 16 (Global).]"
+      "explanation": "PDF : non renseigné sur cette couche ; ne pas supposer que la fonction de base est conservée. [SwitchIndex 35 · note 22 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -3007,7 +3007,7 @@
         "number": 20,
         "channel": 16
       },
-      "explanation": "Bouton visible sur le schéma. Cycle, maintien et retour couleur à confirmer sur le matériel ; ce document ne commande pas le K3. [SwitchIndex 28 · note 20 · canal exporté 16 (Global).]"
+      "explanation": "Bouton visible sur le schéma. Cycle, maintien et retour couleur à confirmer sur le matériel ; ce document ne commande pas le K3. [SwitchIndex 28 · note 20 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 2,
@@ -3022,7 +3022,7 @@
         "number": 23,
         "channel": 16
       },
-      "explanation": "Modificateur utilisé dans la légende pour les gestes secondaires. Traitement exact par le TSI et relâchement à vérifier. [SwitchIndex 29 · note 23 · canal exporté 16 (Global).]"
+      "explanation": "Modificateur utilisé dans la légende pour les gestes secondaires. Traitement exact par le TSI et relâchement à vérifier. [SwitchIndex 29 · note 23 · canal MIDI 1 (export Channel=16 : Global).]"
     }
   ]
 }

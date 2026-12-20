@@ -5,6 +5,11 @@ L’utilisateur a confirmé son chargement sur le K3 le 20 décembre 2026.
 Les autres exports Xone sont dans [`../xone_editor/archive/`](../xone_editor/archive/).
 L’adaptation Mixxx et les captures MIDI de validation restent à faire.
 
+Canal MIDI émis : **1**, confirmé par l’utilisateur ; `Channel=16` dans l’export
+désigne Global. Fonctions validées pour Mixxx : **Navigation / LAYER / SHIFT**
+et **grille, rangées 2, 3 et 4**, selon la couche. Voir le
+[détail de cette validation](../xone_editor/README.md#fonctions-validées-pour-mixxx).
+
 Ouvrir `Xone-K3-Traktor-inventaire.html` : même visualiseur et mêmes 52 repères
 que l’aide Mixxx, avec trois boutons de sélection de couche. Le document est
 autonome et préchargé. Les fonctions viennent de la lecture visuelle des trois

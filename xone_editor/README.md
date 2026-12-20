@@ -5,12 +5,31 @@
 Le 20 décembre 2026, l’utilisateur a confirmé avoir chargé cette configuration
 sur le K3 avec Xone Editor. Cette confirmation concerne le chargement ; aucune
 nouvelle capture MIDI n’a été effectuée par l’agent. L’emplacement mémoire du
-K3 et la valeur effective du canal Global ne sont pas consignés.
+K3 n’est pas consigné. L’utilisateur confirme que le K3 émet sur le **canal MIDI 1**.
+La valeur `Channel=16` du fichier désigne ici Global, résolu à 1 ; ce n’est pas
+une émission sur le canal MIDI 16. Mixxx devra recevoir les status `0x90`
+(Note On), `0x80` (Note Off) et `0xB0` (Control Change).
 
 Cet export constitue la référence MIDI matérielle commune pour Traktor et Mixxx :
 mêmes messages pour un même contrôle, geste et couche. La traduction des fonctions
 revient au TSI Traktor et au XML/JavaScript Mixxx. L’adaptation de Mixxx reste à faire ;
 le chargement de l’export ne prouve pas sa compatibilité avec le preset actuel.
+
+## Fonctions validées pour Mixxx
+
+L’utilisateur valide les blocs de l’inventaire Traktor **Navigation / LAYER /
+SHIFT** et **grille, rangées 2, 3 et 4**. Mixxx devra suivre ces fonctionnalités
+selon la couche sélectionnée. Les autres blocs restent à valider.
+
+En couche Base, cela comprend la navigation dossiers (rotation, appui pour
+déplier/replier), la navigation pistes (rotation, appui pour agrandir le
+navigateur), puis les rangées Play, Sync (SHIFT : leader) et Load.
+Les mêmes positions ont les fonctions décrites dans l’inventaire des couches
+Effets et Hotcues. LAYER sélectionne la couche ; SHIFT est maintenu pour les
+gestes secondaires. Les détails encore marqués « à confirmer » dans l’inventaire
+restent ouverts : ordre des voies, orientation des encodeurs inférieurs,
+navigation hors Base, sélection exacte des FX et numéro des hotcues.
+Cette validation constitue la cible fonctionnelle, pas une adaptation déjà réalisée.
 
 Les autres exports sont conservés sans changement dans [archive/](archive/) :
 

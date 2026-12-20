@@ -159,7 +159,7 @@
     {
       "layer": 0,
       "physicalNumber": 26,
-      "control": "Play · colonne 1 — platine à confirmer",
+      "control": "Play/Pause · colonne 1 — platine à confirmer",
       "gesture": "press",
       "modifiers": [],
       "sourceStatus": "PDF : intention, TSI non confirmé",
@@ -169,7 +169,7 @@
         "number": 32,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 16 · note 32 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Précision utilisateur : Lecture / pause (Play/Pause). [SwitchIndex 16 · note 32 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -388,7 +388,7 @@
     {
       "layer": 0,
       "physicalNumber": 27,
-      "control": "Play · colonne 2 — platine à confirmer",
+      "control": "Play/Pause · colonne 2 — platine à confirmer",
       "gesture": "press",
       "modifiers": [],
       "sourceStatus": "PDF : intention, TSI non confirmé",
@@ -398,7 +398,7 @@
         "number": 33,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 17 · note 33 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Précision utilisateur : Lecture / pause (Play/Pause). [SwitchIndex 17 · note 33 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -617,7 +617,7 @@
     {
       "layer": 0,
       "physicalNumber": 28,
-      "control": "Play · colonne 3 — platine à confirmer",
+      "control": "Play/Pause · colonne 3 — platine à confirmer",
       "gesture": "press",
       "modifiers": [],
       "sourceStatus": "PDF : intention, TSI non confirmé",
@@ -627,7 +627,7 @@
         "number": 34,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 18 · note 34 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Précision utilisateur : Lecture / pause (Play/Pause). [SwitchIndex 18 · note 34 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -846,7 +846,7 @@
     {
       "layer": 0,
       "physicalNumber": 29,
-      "control": "Play · colonne 4 — platine à confirmer",
+      "control": "Play/Pause · colonne 4 — platine à confirmer",
       "gesture": "press",
       "modifiers": [],
       "sourceStatus": "PDF : intention, TSI non confirmé",
@@ -856,7 +856,7 @@
         "number": 35,
         "channel": 16
       },
-      "explanation": "PDF : Lecture / arrêt. [SwitchIndex 19 · note 35 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Précision utilisateur : Lecture / pause (Play/Pause). [SwitchIndex 19 · note 35 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,

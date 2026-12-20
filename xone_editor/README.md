@@ -23,7 +23,9 @@ selon la couche sélectionnée. Les autres blocs restent à valider.
 
 En couche Base, cela comprend la navigation dossiers (rotation, appui pour
 déplier/replier), la navigation pistes (rotation, appui pour agrandir le
-navigateur), puis les rangées Play, Sync (SHIFT : leader) et Load.
+navigateur), puis les rangées **Play/Pause**, Sync (SHIFT : leader) et Load.
+Précision utilisateur : la rangée 2 de la couche Base bascule entre lecture et
+pause ; elle ne commande pas Stop.
 Les mêmes positions ont les fonctions décrites dans l’inventaire des couches
 Effets et Hotcues. LAYER sélectionne la couche ; SHIFT est maintenu pour les
 gestes secondaires. Les détails encore marqués « à confirmer » dans l’inventaire

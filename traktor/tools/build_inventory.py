@@ -126,14 +126,15 @@ navigation = '''<nav aria-label="Couche Traktor" style="display:flex;gap:12px;fl
 <span>Inventaire documentaire : aucune modification du preset.</span>
 </nav>
 <details style="font:14px/1.5 system-ui;margin:12px 0"><summary>Points à valider avant transposition Mixxx</summary>
-<ul><li>Ordre des platines entre les quatre colonnes non indiqué explicitement dans le PDF.</li>
+<ul><li>Nouveaux exports du 20 décembre : 24 boutons diffèrent entre maptrakktor.xml et xonemap-mixxxp.xml ; sous Global=1, 13 paires de boutons de la couche 0 Mixxx entrent en collision. Voir le rapport dans xone_editor/COMPARAISON_MAPPING_XONE.md. Aucun alignement appliqué.</li>
+<li>Ordre des platines entre les quatre colonnes non indiqué explicitement dans le PDF.</li>
 <li>« Deux appuis pour sortir de boucle » : double appui temporel ou deux pressions successives ?</li>
 <li>Navigation et SHIFT des couches 2 et 3 : fonctionnement non documenté complètement.</li>
 <li>Faders de la couche Effets : aucune fonction indiquée.</li>
 <li>Mixer FX et unités FX Traktor : équivalents Mixxx à choisir, sans supposer une correspondance exacte.</li>
 <li>Orientation des deux encodeurs inférieurs à confirmer : le schéma Mixxx et une ancienne capture divergent.</li>
-<li>Export Xone Mixxx actuel : couche index 2, AnalogueIndex 7 et 14 partagent CC62 ; export Traktor : CC55 et CC62 distincts. Collision dans l’export Mixxx, pas preuve d’une erreur Traktor.</li>
-<li>Couche index 0, AnalogueIndex 11 : Channel=16 (Global) dans Traktor, Channel=1 dans l’export Mixxx. Les retours LED diffèrent aussi.</li>
+<li>Ancien export mapXoneeditiork3.xml : couche index 2, AnalogueIndex 7 et 14 partagent CC62. Ce défaut est absent du nouvel export xonemap-mixxxp.xml.</li>
+<li>Ancien export mapXoneeditiork3.xml : couche index 0, AnalogueIndex 11 configuré sur Channel=1. Les deux nouveaux exports utilisent Global pour ce contrôle. Les couleurs LED diffèrent encore.</li>
 <li>TSI principal et Backup 1 de tailles différentes : sauvegarde non présumée équivalente.</li></ul></details>'''
 template = template.replace('  <main style=', navigation + '\n  <main style=', 1)
 start = template.index('const GROUPS = [')
@@ -151,6 +152,7 @@ template = template.replace('Canal MIDI 1 · CC et notes distincts des repères.
 template = template.replace('<head>', '<head><title>K3 — inventaire Traktor à valider</title>', 1)
 encoded = json.dumps(template, ensure_ascii=False).replace('<', '\\u003c')
 output = outer[:match.start(2)] + encoded + outer[match.end(2):]
+output = '\n'.join(line.rstrip() for line in output.splitlines()) + '\n'
 (ROOT / 'Xone-K3-Traktor-inventaire.html').write_text(output, encoding='utf8')
 (ROOT / 'K3-Traktor-inventaire.json').write_text(json.dumps(dict(source=str(SOURCE.relative_to(ROOT)), layers=LAYERS, controls=records), ensure_ascii=False, indent=2) + '\n', encoding='utf8')
 print(f'Inventaire généré : {len(records)} fiches, 52 repères × 3 couches. Presets inchangés.')

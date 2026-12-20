@@ -23,6 +23,13 @@ transposition vers Mixxx. Une collision CC62 est identifiée dans l’export Xon
 Mixxx existant (couche index 2, AnalogueIndex 7 et 14), pas dans l’export Traktor
 sur ces deux contrôles. Aucune correction matérielle ou logicielle n’est appliquée.
 
+Les nouveaux exports `xone_editor/maptrakktor.xml` et `xonemap-mixxxp.xml` font
+l’objet du [rapport de comparaison](../xone_editor/COMPARAISON_MAPPING_XONE.md).
+Le défaut CC62 ci-dessus concerne l’ancien export et a disparu du nouveau.
+Le nouvel export Mixxx présente en revanche 13 collisions de notes dans la
+première couche sous l’hypothèse Global=1. Le nouvel export Traktor conserve
+la SurfaceMap utilisée pour cet inventaire. La base commune reste à valider.
+
 Reconstruire depuis la racine du dépôt :
 
 ```powershell

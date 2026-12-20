@@ -92,18 +92,9 @@ les tests et la documentation des contrôles. Aucun pont de commande réseau ajo
 
 ## Ports MIDI pour l’interaction de l’agent
 
-Une paire Windows MIDI Services a été créée et enregistrée dans sa configuration :
-
-- **Codex Mixxx Agent** : extrémité A, utilisée par les outils de l’agent.
-- **Codex Mixxx TimoxVasio** : extrémité B, à raccorder dans TimoxVasio.
-
-Les deux extrémités sont bidirectionnelles : une émission sur A arrive en entrée
-sur B, et une émission sur B arrive en entrée sur A. Elles sont exposées aussi
-comme ports MIDI 1.0 In/Out pour les applications utilisant les anciennes API.
-Association : `{17a4c667-93d8-4c54-8c3e-e44c1000c504}` ; identifiant stable :
-`codex-mixxx-control`. Création persistante, sans modification des autres ports.
-
-Vérifié : présence dans `midi loopback list`, `midi enumerate endpoints` et
-`midi enumerate legacy`. Pas encore vérifié dans l’interface TimoxVasio ; aucune
-route n’a été créée par l’agent et aucun échange de test n’a été envoyé.
-Cette paire fournit le transport ; le retour d’état depuis Mixxx reste à programmer.
+La paire Windows MIDI Services « Codex Mixxx Agent ↔ Codex Mixxx TimoxVasio »
+a été supprimée à la demande de l’utilisateur, ainsi que son enregistrement
+persistant. Son absence a été vérifiée dans `midi loopback list` et
+`midi enumerate endpoints`. Aucun routage n’avait été ajouté ni message de test
+envoyé. Les autres ports restent inchangés. Le transport et le retour d’état
+pour l’interaction de l’agent ne sont pas configurés.

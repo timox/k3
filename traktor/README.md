@@ -19,7 +19,9 @@ de `Traktor 4.xml`. Les fichiers fournis restent inchangés.
 Chaque couche répertorie les 52 positions, même quand la légende n’indique aucune
 fonction. Les rotations et poussoirs sont séparés, comme les gestes avec SHIFT.
 Le JSON conserve la couche, le contrôle, le geste, les modificateurs, la provenance
-et les adresses MIDI. L’inventaire contient 198 fiches.
+et les adresses MIDI. L’inventaire contient 206 fiches, y compris les gestes CUE
+retenus pour Mixxx (court, long, double et SHIFT + double), distincts du reverse
+initialement décrit dans le PDF et rejeté par l’utilisateur.
 
 Ce document décrit l’intention du PDF, pas les liaisons exécutées du TSI :
 son champ Controller est un bloc binaire encodé en base64, non interprété ici.

@@ -1,0 +1,157 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+function fixture() {
+    let time = 0, nextTimer = 1;
+    const values = new Map(), timers = new Map(), connections = [], calls = [];
+    const put = (d, key, value) => values.set(`[Channel${d}]${key}`, value);
+    for (let d = 1; d <= 4; d++) {
+        put(d, 'track_loaded', 1); put(d, 'track_samples', 10000); put(d, 'playposition', 0.1);
+    }
+    const engine = {
+        getValue: (g, k) => values.get(g + k) ?? (k.endsWith('_position') ? -1 : 0),
+        setValue(g, k, v) {
+            calls.push([g, k, v]); values.set(g + k, v);
+            const match = k.match(/^hotcue_(\d+)_(setcue|clear|goto)$/);
+            if (!match || !v) return;
+            const prefix = 'hotcue_' + match[1];
+            if (match[2] === 'setcue') {
+                values.set(g + prefix + '_type', 1); values.set(g + prefix + '_status', 1);
+                values.set(g + prefix + '_position', engine.getValue(g, 'playposition') * engine.getValue(g, 'track_samples'));
+            } else if (match[2] === 'clear') {
+                values.set(g + prefix + '_type', 0); values.set(g + prefix + '_status', 0); values.set(g + prefix + '_position', -1);
+            } else values.set(g + 'playposition', engine.getValue(g, prefix + '_position') / engine.getValue(g, 'track_samples'));
+        },
+        beginTimer: (ms, callback) => {const id = nextTimer++; timers.set(id, {at: time + ms, callback}); return id;},
+        stopTimer: id => timers.delete(id),
+        makeConnection: (g, key, callback) => {const c = {g, key, callback, disconnect() {this.disconnected = true;}}; connections.push(c); return c;},
+    };
+    const advance = ms => {
+        const until = time + ms;
+        while (true) {
+            const due = [...timers].filter(([, t]) => t.at <= until).sort((a, b) => a[1].at - b[1].at)[0];
+            if (!due) break;
+            time = due[1].at; timers.delete(due[0]); due[1].callback();
+        }
+        time = until;
+    };
+    const context = {engine, Date: {now: () => time}, print: () => {}};
+    vm.createContext(context);
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../Mixette-K3-CUE-4.js'), 'utf8'), context);
+    const k = context.MixetteK3CueTrial;
+    k.init(); calls.length = 0;
+    const press = d => k.cue(d, 127, 0x90);
+    const release = d => k.cue(d, 0, 0x80);
+    const click = d => {press(d); advance(40); release(d);};
+    const double = d => {click(d); advance(80); click(d);};
+    const cue = (d, slot, position, type = 1) => {
+        put(d, `hotcue_${slot}_position`, position); put(d, `hotcue_${slot}_type`, type); put(d, `hotcue_${slot}_status`, 1);
+    };
+    return {k, engine, put, cue, calls, connections, timers, advance, press, release, click, double};
+}
+
+test('short press waits for double click and marks the press position without moving playback', () => {
+    const f = fixture();
+    f.press(1); f.advance(40); f.release(1);
+    assert.equal(f.calls.length, 0);
+    f.put(1, 'playposition', 0.2); f.advance(300);
+    assert.equal(f.engine.getValue('[Channel1]', 'hotcue_1_position'), 1000);
+    assert.equal(f.engine.getValue('[Channel1]', 'playposition'), 0.2);
+});
+
+test('double click navigates by track position, skips loops, and never creates a cue', () => {
+    const f = fixture();
+    f.cue(1, 1, 3000); f.cue(1, 4, 1500, 4); f.cue(1, 8, 2000);
+    f.double(1); f.advance(400);
+    assert.equal(f.engine.getValue('[Channel1]', 'playposition'), 0.2);
+    assert.equal(f.calls.some(c => c[1].endsWith('_setcue')), false);
+    f.double(1);
+    assert.equal(f.engine.getValue('[Channel1]', 'playposition'), 0.3);
+    f.double(1);
+    assert.equal(f.engine.getValue('[Channel1]', 'playposition'), 0.3);
+});
+
+test('SHIFT held on both clicks selects previous cue and preserves play state', () => {
+    const f = fixture();
+    f.cue(4, 2, 500); f.cue(4, 9, 2500); f.put(4, 'playposition', 0.4); f.put(4, 'play', 1);
+    f.k.shift(0, 15, 127, 0x90); f.double(4);
+    assert.equal(f.engine.getValue('[Channel4]', 'playposition'), 0.25);
+    assert.equal(f.engine.getValue('[Channel4]', 'play'), 1);
+    f.double(4);
+    assert.equal(f.engine.getValue('[Channel4]', 'playposition'), 0.05);
+});
+
+test('long press clears only the cue selected by this button, once, without a new cue', () => {
+    const f = fixture(); f.cue(2, 7, 2000); f.double(2);
+    f.calls.length = 0; f.press(2); f.advance(610); f.release(2); f.advance(400);
+    assert.equal(f.engine.getValue('[Channel2]', 'hotcue_7_status'), 0);
+    assert.equal(f.calls.filter(c => c[1] === 'hotcue_7_clear' && c[2] === 1).length, 1);
+    assert.equal(f.calls.some(c => c[1].endsWith('_setcue')), false);
+});
+
+test('long press without selection and full cue bank never erase existing markers', () => {
+    const f = fixture();
+    for (let n = 1; n <= 36; n++) f.cue(3, n, 2000 + n);
+    f.press(3); f.advance(610); f.release(3); f.click(3); f.advance(310);
+    assert.equal(f.calls.some(c => /_(clear|setcue)$/.test(c[1])), false);
+});
+
+test('four decks keep clicks independent and accept Note On velocity zero as release', () => {
+    const f = fixture();
+    for (let d = 1; d <= 4; d++) {f.press(d); f.k.cue(d, 0, 0x90);}
+    f.advance(310);
+    for (let d = 1; d <= 4; d++) assert.equal(f.engine.getValue(`[Channel${d}]`, 'hotcue_1_type'), 1);
+});
+
+test('track load, layer change and shutdown cancel pending destructive or delayed actions', () => {
+    const f = fixture(); f.click(1); f.press(2);
+    f.connections.find(c => c.g === '[Channel1]' && c.key === 'track_loaded').callback(1);
+    f.k.layer(0, 12, 127, 0x90); f.advance(1000);
+    assert.equal(f.calls.length, 0);
+    f.click(4); f.k.shutdown(); f.advance(1000);
+    assert.equal(f.calls.length, 0);
+    assert.equal(f.timers.size, 0);
+    assert.ok(f.connections.every(c => c.disconnected));
+});
+
+test('changed SHIFT between clicks and a held second press cannot become accidental navigation', () => {
+    const f = fixture(); f.cue(1, 5, 2000);
+    f.click(1); f.k.shift(0, 15, 127, 0x90); f.click(1); f.advance(310);
+    assert.equal(f.calls.some(c => c[1].endsWith('_goto')), false);
+    const g = fixture(); g.cue(1, 5, 2000);
+    g.click(1); g.advance(80); g.press(1); g.advance(650); g.release(1); g.advance(350);
+    assert.equal(g.calls.some(c => /_(goto|setcue)$/.test(c[1])), false);
+});
+
+test('a replaced selection is never cleared and a duplicate cue is not created', () => {
+    const f = fixture(); f.cue(1, 5, 2000); f.double(1);
+    f.put(1, 'hotcue_5_position', 2500); f.calls.length = 0;
+    f.press(1); f.advance(650); f.release(1);
+    assert.equal(f.calls.some(c => c[1].endsWith('_clear')), false);
+    const g = fixture(); g.cue(2, 9, 1000); g.click(2); g.advance(310);
+    assert.equal(g.calls.some(c => c[1].endsWith('_setcue')), false);
+});
+
+test('transport addresses all four decks, ignores releases and refuses loading a playing deck', () => {
+    const f = fixture();
+    for (let d = 1; d <= 4; d++) {
+        f.k['row1deck' + d](0, 0, 127, 0x90);
+        f.k['row1deck' + d](0, 0, 0, 0x80);
+        assert.equal(f.engine.getValue(`[Channel${d}]`, 'play'), 1);
+        f.k['row3deck' + d](0, 0, 127, 0x90);
+    }
+    assert.equal(f.calls.some(c => c[1] === 'LoadSelectedTrack'), false);
+    f.k.shift(0, 15, 127, 0x90);
+    f.k.row2deck4(0, 0, 127, 0x90);
+    assert.equal(f.engine.getValue('[Channel4]', 'sync_leader'), 1);
+});
+
+test('shutdown remains safe when Mixxx cannot connect a deck control', () => {
+    const f = fixture(); f.k.shutdown();
+    f.engine.makeConnection = () => undefined;
+    f.k.init();
+    assert.doesNotThrow(() => f.k.shutdown());
+});

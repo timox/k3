@@ -40,10 +40,17 @@ décrite dans le PDF Traktor est rejetée et ne doit pas être transposée dans 
 Il faut également pouvoir parcourir les points CUE déjà présents dans le morceau,
 dans les deux directions.
 
-Proposition à valider : SHIFT + rotation de l’encodeur supérieur de la même
-colonne, gauche pour le CUE précédent et droite pour le suivant. Cette combinaison
-n’est pas encore approuvée ni implémentée. Le comportement pendant la lecture,
-aux extrémités de la liste et sans CUE reste à préciser avant implémentation.
+Combinaisons retenues : appui court pour poser ; maintien pour supprimer le CUE
+sélectionné ; double appui pour le suivant ; SHIFT maintenu + double appui pour
+le précédent. La proposition utilisant l’encodeur supérieur a été rejetée.
+
+Un [preset d’essai Mixxx quatre platines](../mixxx/cue-trial/README.md) est préparé
+et livré séparément : colonnes 1–4 vers platines 1–4, couche Base, canal 1.
+Seuils de l’essai : double appui 300 ms, maintien 600 ms. Court différé mais
+position du premier appui conservée. Navigation sans retour circulaire, parmi
+les hotcues normaux 1–36, en préservant lecture/pause. Suppression limitée au
+dernier point posé ou sélectionné avec le bouton. Cet essai ne transpose pas
+encore les effets, les faders ou la partie supérieure. Validation physique attendue.
 
 Les autres exports sont conservés sans changement dans [archive/](archive/) :
 

@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "es2016",
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "lib": ["ES2016"]
+  },
+  "include": [
+    "Mixette-K3-CUE-4.js",
+    "C:/Program Files/Mixxx/controllers/engine-api.d.ts",
+    "C:/Program Files/Mixxx/controllers/mixxx-controls.d.ts",
+    "C:/Program Files/Mixxx/controllers/console-api.d.ts"
+  ]
+}

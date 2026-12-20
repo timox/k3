@@ -204,8 +204,38 @@
     {
       "layer": 0,
       "physicalNumber": 22,
-      "control": "Cue + SHIFT · à définir · colonne 1 — platine à confirmer",
-      "gesture": "press",
+      "control": "CUE · suppression · colonne 1 — platine à confirmer",
+      "gesture": "long_press",
+      "modifiers": [],
+      "sourceStatus": "PDF : intention, TSI non confirmé",
+      "midi": {
+        "kind": "Switch",
+        "index": 12,
+        "number": 36,
+        "channel": 16
+      },
+      "explanation": "Cible Mixxx validée : appui long pour supprimer le CUE courant. Essai quatre platines : 600 ms, uniquement le dernier CUE posé ou sélectionné avec ce bouton. [SwitchIndex 12 · note 36 · canal MIDI 1 (export Channel=16 : Global).]"
+    },
+    {
+      "layer": 0,
+      "physicalNumber": 22,
+      "control": "CUE suivant · colonne 1 — platine à confirmer",
+      "gesture": "double_press",
+      "modifiers": [],
+      "sourceStatus": "PDF : intention, TSI non confirmé",
+      "midi": {
+        "kind": "Switch",
+        "index": 12,
+        "number": 36,
+        "channel": 16
+      },
+      "explanation": "Cible Mixxx validée : double appui sans SHIFT pour aller au CUE suivant. Essai : fenêtre 300 ms, sans retour circulaire et sans modifier lecture/pause. [SwitchIndex 12 · note 36 · canal MIDI 1 (export Channel=16 : Global).]"
+    },
+    {
+      "layer": 0,
+      "physicalNumber": 22,
+      "control": "CUE précédent · colonne 1 — platine à confirmer",
+      "gesture": "double_press",
       "modifiers": [
         "SHIFT"
       ],
@@ -216,7 +246,7 @@
         "number": 36,
         "channel": 16
       },
-      "explanation": "Reverse rejeté par l’utilisateur. Aucune action SHIFT+CUE validée. Navigation CUE avant/arrière requise ; proposition distincte SHIFT + rotation de l’encodeur supérieur, à valider. [SwitchIndex 12 · note 36 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Cible Mixxx validée : SHIFT maintenu pendant le double appui pour aller au CUE précédent. Reverse et usage de l’encodeur supérieur rejetés. [SwitchIndex 12 · note 36 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -433,8 +463,38 @@
     {
       "layer": 0,
       "physicalNumber": 23,
-      "control": "Cue + SHIFT · à définir · colonne 2 — platine à confirmer",
-      "gesture": "press",
+      "control": "CUE · suppression · colonne 2 — platine à confirmer",
+      "gesture": "long_press",
+      "modifiers": [],
+      "sourceStatus": "PDF : intention, TSI non confirmé",
+      "midi": {
+        "kind": "Switch",
+        "index": 13,
+        "number": 37,
+        "channel": 16
+      },
+      "explanation": "Cible Mixxx validée : appui long pour supprimer le CUE courant. Essai quatre platines : 600 ms, uniquement le dernier CUE posé ou sélectionné avec ce bouton. [SwitchIndex 13 · note 37 · canal MIDI 1 (export Channel=16 : Global).]"
+    },
+    {
+      "layer": 0,
+      "physicalNumber": 23,
+      "control": "CUE suivant · colonne 2 — platine à confirmer",
+      "gesture": "double_press",
+      "modifiers": [],
+      "sourceStatus": "PDF : intention, TSI non confirmé",
+      "midi": {
+        "kind": "Switch",
+        "index": 13,
+        "number": 37,
+        "channel": 16
+      },
+      "explanation": "Cible Mixxx validée : double appui sans SHIFT pour aller au CUE suivant. Essai : fenêtre 300 ms, sans retour circulaire et sans modifier lecture/pause. [SwitchIndex 13 · note 37 · canal MIDI 1 (export Channel=16 : Global).]"
+    },
+    {
+      "layer": 0,
+      "physicalNumber": 23,
+      "control": "CUE précédent · colonne 2 — platine à confirmer",
+      "gesture": "double_press",
       "modifiers": [
         "SHIFT"
       ],
@@ -445,7 +505,7 @@
         "number": 37,
         "channel": 16
       },
-      "explanation": "Reverse rejeté par l’utilisateur. Aucune action SHIFT+CUE validée. Navigation CUE avant/arrière requise ; proposition distincte SHIFT + rotation de l’encodeur supérieur, à valider. [SwitchIndex 13 · note 37 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Cible Mixxx validée : SHIFT maintenu pendant le double appui pour aller au CUE précédent. Reverse et usage de l’encodeur supérieur rejetés. [SwitchIndex 13 · note 37 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -662,8 +722,38 @@
     {
       "layer": 0,
       "physicalNumber": 24,
-      "control": "Cue + SHIFT · à définir · colonne 3 — platine à confirmer",
-      "gesture": "press",
+      "control": "CUE · suppression · colonne 3 — platine à confirmer",
+      "gesture": "long_press",
+      "modifiers": [],
+      "sourceStatus": "PDF : intention, TSI non confirmé",
+      "midi": {
+        "kind": "Switch",
+        "index": 14,
+        "number": 38,
+        "channel": 16
+      },
+      "explanation": "Cible Mixxx validée : appui long pour supprimer le CUE courant. Essai quatre platines : 600 ms, uniquement le dernier CUE posé ou sélectionné avec ce bouton. [SwitchIndex 14 · note 38 · canal MIDI 1 (export Channel=16 : Global).]"
+    },
+    {
+      "layer": 0,
+      "physicalNumber": 24,
+      "control": "CUE suivant · colonne 3 — platine à confirmer",
+      "gesture": "double_press",
+      "modifiers": [],
+      "sourceStatus": "PDF : intention, TSI non confirmé",
+      "midi": {
+        "kind": "Switch",
+        "index": 14,
+        "number": 38,
+        "channel": 16
+      },
+      "explanation": "Cible Mixxx validée : double appui sans SHIFT pour aller au CUE suivant. Essai : fenêtre 300 ms, sans retour circulaire et sans modifier lecture/pause. [SwitchIndex 14 · note 38 · canal MIDI 1 (export Channel=16 : Global).]"
+    },
+    {
+      "layer": 0,
+      "physicalNumber": 24,
+      "control": "CUE précédent · colonne 3 — platine à confirmer",
+      "gesture": "double_press",
       "modifiers": [
         "SHIFT"
       ],
@@ -674,7 +764,7 @@
         "number": 38,
         "channel": 16
       },
-      "explanation": "Reverse rejeté par l’utilisateur. Aucune action SHIFT+CUE validée. Navigation CUE avant/arrière requise ; proposition distincte SHIFT + rotation de l’encodeur supérieur, à valider. [SwitchIndex 14 · note 38 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Cible Mixxx validée : SHIFT maintenu pendant le double appui pour aller au CUE précédent. Reverse et usage de l’encodeur supérieur rejetés. [SwitchIndex 14 · note 38 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -891,8 +981,38 @@
     {
       "layer": 0,
       "physicalNumber": 25,
-      "control": "Cue + SHIFT · à définir · colonne 4 — platine à confirmer",
-      "gesture": "press",
+      "control": "CUE · suppression · colonne 4 — platine à confirmer",
+      "gesture": "long_press",
+      "modifiers": [],
+      "sourceStatus": "PDF : intention, TSI non confirmé",
+      "midi": {
+        "kind": "Switch",
+        "index": 15,
+        "number": 39,
+        "channel": 16
+      },
+      "explanation": "Cible Mixxx validée : appui long pour supprimer le CUE courant. Essai quatre platines : 600 ms, uniquement le dernier CUE posé ou sélectionné avec ce bouton. [SwitchIndex 15 · note 39 · canal MIDI 1 (export Channel=16 : Global).]"
+    },
+    {
+      "layer": 0,
+      "physicalNumber": 25,
+      "control": "CUE suivant · colonne 4 — platine à confirmer",
+      "gesture": "double_press",
+      "modifiers": [],
+      "sourceStatus": "PDF : intention, TSI non confirmé",
+      "midi": {
+        "kind": "Switch",
+        "index": 15,
+        "number": 39,
+        "channel": 16
+      },
+      "explanation": "Cible Mixxx validée : double appui sans SHIFT pour aller au CUE suivant. Essai : fenêtre 300 ms, sans retour circulaire et sans modifier lecture/pause. [SwitchIndex 15 · note 39 · canal MIDI 1 (export Channel=16 : Global).]"
+    },
+    {
+      "layer": 0,
+      "physicalNumber": 25,
+      "control": "CUE précédent · colonne 4 — platine à confirmer",
+      "gesture": "double_press",
       "modifiers": [
         "SHIFT"
       ],
@@ -903,7 +1023,7 @@
         "number": 39,
         "channel": 16
       },
-      "explanation": "Reverse rejeté par l’utilisateur. Aucune action SHIFT+CUE validée. Navigation CUE avant/arrière requise ; proposition distincte SHIFT + rotation de l’encodeur supérieur, à valider. [SwitchIndex 15 · note 39 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Cible Mixxx validée : SHIFT maintenu pendant le double appui pour aller au CUE précédent. Reverse et usage de l’encodeur supérieur rejetés. [SwitchIndex 15 · note 39 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,

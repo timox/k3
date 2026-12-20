@@ -36,7 +36,7 @@ test('all layers cover 52 positions and switching clears stale edits', () => {
 
 test('MIDI addresses and documentary status survive in the JSON inventory', () => {
     const data = JSON.parse(fs.readFileSync(path.join(root, 'K3-Traktor-inventaire.json'), 'utf8'));
-    assert.equal(data.controls.length, 198);
+    assert.equal(data.controls.length, 206);
     assert.ok(data.controls.every(r => r.sourceStatus.includes('TSI non confirmé')));
     const find = (layer, number, gesture) => data.controls.find(r => r.layer === layer && r.physicalNumber === number && r.gesture === gesture);
     assert.equal(find(0, 34, 'turn').midi.number, 20);

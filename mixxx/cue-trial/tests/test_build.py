@@ -1,0 +1,33 @@
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import unittest
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('cue_builder', ROOT / 'build.py')
+b = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(b)
+
+
+class CueBuildTests(unittest.TestCase):
+    def test_trial_binds_all_four_physical_cue_buttons_on_channel_one(self):
+        files = b.build()
+        xml = ET.fromstring(files[b.PRESET])
+        rows = xml.findall('.//controls/control')
+        for deck, note in [(1, 36), (2, 37), (3, 38), (4, 39)]:
+            addresses = {(int(c.findtext('status'), 0), int(c.findtext('midino'), 0))
+                         for c in rows if c.findtext('key') == f'MixetteK3CueTrial.cue{deck}'}
+            self.assertEqual(addresses, {(0x90, note), (0x80, note)})
+        self.assertTrue(all(int(c.findtext('status'), 0) & 15 == 0 for c in rows))
+        records = json.loads(files['K3-CUE-controls.json'])['controls']
+        self.assertEqual({r['physicalNumber'] for r in records}, set(range(1, 53)))
+        self.assertIn(b'ESSAI CUE', files[b.HELP])
+        self.assertEqual(len(files), 7)
+        for name, digest in json.loads(files['K3-CUE-release.json'])['files'].items():
+            self.assertEqual(hashlib.sha256(files[name]).hexdigest(), digest)
+
+
+if __name__ == '__main__':
+    unittest.main()

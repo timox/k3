@@ -65,7 +65,9 @@ for layer in range(3):
                 add(layer, BUTTONS[row][col], ['Tempo +', 'Tempo −', 'Casque'][row] + ' · ' + deck, 'PDF : ' + text)
             for row, text in enumerate(['Appui court : pose un point CUE.', 'Lecture / pause (Play/Pause).', 'Active Sync.', 'Charge la piste sélectionnée.']):
                 add(layer, GRID[row][col], ['Cue', 'Play/Pause', 'Sync', 'Load'][row] + ' · ' + deck, ('Précision utilisateur : ' if row in [0, 1] else 'PDF : ') + text)
-            add(layer, GRID[0][col], 'Cue + SHIFT · à définir · ' + deck, 'Reverse rejeté par l’utilisateur. Aucune action SHIFT+CUE validée. Navigation CUE avant/arrière requise ; proposition distincte SHIFT + rotation de l’encodeur supérieur, à valider.', shift=True)
+            add(layer, GRID[0][col], 'CUE · suppression · ' + deck, 'Cible Mixxx validée : appui long pour supprimer le CUE courant. Essai quatre platines : 600 ms, uniquement le dernier CUE posé ou sélectionné avec ce bouton.', 'long_press')
+            add(layer, GRID[0][col], 'CUE suivant · ' + deck, 'Cible Mixxx validée : double appui sans SHIFT pour aller au CUE suivant. Essai : fenêtre 300 ms, sans retour circulaire et sans modifier lecture/pause.', 'double_press')
+            add(layer, GRID[0][col], 'CUE précédent · ' + deck, 'Cible Mixxx validée : SHIFT maintenu pendant le double appui pour aller au CUE précédent. Reverse et usage de l’encodeur supérieur rejetés.', 'double_press', shift=True)
             add(layer, GRID[2][col], 'Sync + SHIFT · ' + deck, 'PDF : désigne la platine comme Master.', shift=True)
         elif layer == 2:
             for row, text in enumerate(['Écoute casque.', 'Lecture inversée avec Flux ; maintien/bascule non précisé.', 'Lecture / arrêt.']):

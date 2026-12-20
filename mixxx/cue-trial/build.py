@@ -1,0 +1,126 @@
+"""Build the isolated four-deck CUE trial; optional delivery uses the existing backup workflow."""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parent
+MIXXX = ROOT.parent
+REPO = MIXXX.parent
+PRESET = 'Mixette-K3-CUE-4.midi.xml'
+SCRIPT = 'Mixette-K3-CUE-4.js'
+HELP = 'Xone-K3-CUE-4.html'
+SOURCE = REPO / 'xone_editor/maptrakktor.xml'
+spec = importlib.util.spec_from_file_location('workflow', MIXXX / 'tools/workflow.py')
+workflow = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(workflow)
+
+
+def build():
+    layers = ET.parse(SOURCE).getroot().findall('SurfaceMap/SurfaceLayer')
+    records, rows = [], []
+
+    def control(layer, kind, index, physical, title, explanation, callback, gesture='press', modifiers=None):
+        element = next(e for e in layers[layer].findall(kind) if int(e.findtext(kind + 'Index')) == index)
+        assert element.findtext('Control/Channel') == '16', 'Export attendu sur Global, résolu au canal 1'
+        number = int(element.findtext('SwitchNote') if kind == 'Switch' else element.findtext('Control/MIDINumber'))
+        key = 'MixetteK3CueTrial.' + callback
+        record = dict(physicalNumber=physical, control=title, gesture=gesture, modifiers=modifiers or [], bindings=[key],
+                      explanation=f'Couche {layer + 1}, canal MIDI 1, {"note" if kind == "Switch" else "CC"} {number} : {explanation}')
+        records.append(record)
+        address = (0x90 if kind == 'Switch' else 0xB0, number, key)
+        if address not in rows:
+            rows.append(address)
+            if kind == 'Switch': rows.append((0x80, number, key))
+
+    grid = [[22, 23, 24, 25], [26, 27, 28, 29], [30, 49, 50, 31], [32, 51, 52, 33]]
+    for d in range(1, 5):
+        idx = 11 + d
+        desc = [
+            ('press', [], 'court : pose un hotcue normal au point du premier appui, après 300 ms au relâchement. Premier emplacement libre parmi 1–36, aucun écrasement ; sans SHIFT.'),
+            ('long_press', [], 'maintien 600 ms : supprime uniquement le dernier CUE posé ou sélectionné avec ce bouton, si sa position est inchangée ; sans sélection, aucune suppression. SHIFT ne change pas cette action.'),
+            ('double_press', [], 'deux appuis courts, second dans les 300 ms après le premier relâchement, SHIFT relâché : CUE suivant dans l’ordre du morceau ; ignore les boucles, sans bouclage de liste, conserve lecture/pause.'),
+            ('double_press', ['SHIFT'], 'SHIFT maintenu pendant les deux appuis courts : CUE précédent, mêmes limites. Appui court isolé avec SHIFT : aucune action.'),
+        ]
+        for gesture, modifiers, text in desc:
+            control(0, 'Switch', idx, grid[0][d - 1], f'CUE · platine {d}', text, f'cue{d}', gesture, modifiers)
+        for row, name, text in [
+            (1, 'Play/Pause', 'bascule lecture/pause ; SHIFT sans effet.'),
+            (2, 'Sync', 'appui : bascule Sync. SHIFT + appui : bascule le rôle leader.'),
+            (3, 'Load', 'charge la piste sélectionnée seulement si cette platine ne joue pas.'),
+        ]:
+            control(0, 'Switch', idx + row * 4, grid[row][d - 1], f'{name} · platine {d}', text, f'row{row}deck{d}')
+    for layer in range(3):
+        control(layer, 'Switch', 29, 37, 'SHIFT', 'maintenir pour le CUE précédent ; relâcher pour revenir au geste normal.', 'shift')
+        control(layer, 'Switch', 28, 36, 'LAYER', 'transition matérielle : annule les gestes CUE en attente. Seule la couche Base est affectée dans cet essai.', 'layer')
+    for number, index, callback, title, text, gesture in [
+        (34, 4, 'tree', 'Dossiers', 'rotation : parcourt les dossiers.', 'turn'),
+        (35, 5, 'tracks', 'Pistes', 'rotation : parcourt la liste des pistes.', 'turn'),
+        (34, 34, 'treePush', 'Dossiers', 'appui : déplie/replie le dossier sélectionné.', 'press'),
+        (35, 35, 'browser', 'Pistes', 'appui : agrandit/réduit le navigateur.', 'press'),
+    ]:
+        control(0, 'Encoder' if gesture == 'turn' else 'Switch', index, number, title, text, callback, gesture)
+    mapped = {r['physicalNumber'] for r in records}
+    for number in sorted(set(range(1, 53)) - mapped):
+        records.append(dict(physicalNumber=number, control='Hors essai CUE', gesture='press', modifiers=[], bindings=[], mappingStatus='unmapped',
+                            explanation='Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition.'))
+    schema = json.loads((MIXXX / 'manifeste-schema-commentaire.json').read_text(encoding='utf8'))
+    for record in records: workflow.validate(record, schema['record'])
+    root = ET.Element('MixxxControllerPreset', schemaVersion='1', mixxxVersion='2.4.0+')
+    info = ET.SubElement(root, 'info')
+    ET.SubElement(info, 'name').text = 'Mixette K3 — ESSAI CUE quatre platines'
+    ET.SubElement(info, 'description').text = 'Couche Base, colonnes 1–4 = platines 1–4, canal 1. Essai CUE et transport ; partie supérieure non affectée.'
+    controller = ET.SubElement(root, 'controller', id='Mixette K3 CUE Trial')
+    ET.SubElement(ET.SubElement(controller, 'scriptfiles'), 'file', filename=SCRIPT, functionprefix='MixetteK3CueTrial')
+    controls = ET.SubElement(controller, 'controls')
+    for record in records: controls.append(ET.Comment(' ' + json.dumps(record, ensure_ascii=False) + ' '))
+    for status, number, key in rows:
+        c = ET.SubElement(controls, 'control')
+        for tag, text in [('group', '[Master]'), ('key', key), ('status', hex(status)), ('midino', hex(number))]: ET.SubElement(c, tag).text = text
+        ET.SubElement(ET.SubElement(c, 'options'), 'script-binding')
+    ET.indent(root)
+    xml = ET.tostring(root, encoding='utf-8', xml_declaration=True)
+    workflow.bindings(xml.decode('utf8'))
+    script = (ROOT / SCRIPT).read_bytes()
+    check = "const vm=require('node:vm'),d=JSON.parse(require('node:fs').readFileSync(0,'utf8')),c={};vm.createContext(c);vm.runInContext(d.script,c,{timeout:1000});for(const k of d.keys)if(typeof k.split('.').reduce((o,n)=>o&&o[n],c)!=='function')throw Error(k);"
+    subprocess.run(['node', '-e', check], input=json.dumps(dict(script=script.decode('utf8'), keys=[r[2] for r in rows] + ['MixetteK3CueTrial.init', 'MixetteK3CueTrial.shutdown'])), text=True, check=True)
+    outer = (MIXXX / 'help/viewer-template.html').read_text(encoding='utf8')
+    match = re.search(workflow.TEMPLATE, outer, re.S)
+    template = json.loads(match[2])
+    template = template.replace('Xone:K3 · repères Mixxx', 'Xone:K3 · ESSAI CUE quatre platines')
+    template = template.replace("Deux platines. Aucune donnée n'est intégrée à la page : importez un fichier XML ou JSON pour afficher les commandes.", 'Essai ciblé : couche Base, canal 1, colonnes 1–4 = platines 1–4. Grille et navigation affectées ; partie supérieure et faders non affectés. Court : poser ; long 600 ms : supprimer la sélection ; double : suivant ; SHIFT + double : précédent.')
+    template = template.replace("'xoneK3Mapping.loadedData'", "'xoneK3CueTrial.loadedData'")
+    start = template.index('    try {\n      const saved = localStorage.getItem(STORAGE_KEY);')
+    end = template.index('    this._onResize', start)
+    template = template[:start] + '    this.applyParsed("Essai CUE quatre platines", ' + workflow.encoded(json.dumps(dict(controls=records), ensure_ascii=False)) + ', true);\n' + template[end:]
+    html = outer[:match.start(2)] + workflow.encoded(template) + outer[match.end(2):]
+    html = '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'
+    files = {PRESET: xml, SCRIPT: script, HELP: html.encode('utf8'),
+             'K3-CUE-controls.json': (json.dumps(dict(controls=records), ensure_ascii=False, indent=2) + '\n').encode('utf8'),
+             'K3-CUE-schema.json': (MIXXX / 'manifeste-schema-commentaire.json').read_bytes(),
+             'K3-CUE-README.md': (ROOT / 'README.md').read_bytes()}
+    files['K3-CUE-release.json'] = (json.dumps(dict(files={name: hashlib.sha256(data).hexdigest() for name, data in files.items()}, hardwareSource=hashlib.sha256(SOURCE.read_bytes()).hexdigest()), indent=2) + '\n').encode('utf8')
+    return files
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--deliver', action='store_true')
+    parser.add_argument('--destination', type=Path)
+    args = parser.parse_args()
+    files = build()
+    out = ROOT / 'build'
+    out.mkdir(exist_ok=True)
+    for name, data in files.items(): (out / name).write_bytes(data)
+    (ROOT / PRESET).write_bytes(files[PRESET])
+    (ROOT / HELP).write_bytes(files[HELP])
+    print(f'Essai construit : {out} — {len(files)} fichiers')
+    if args.deliver:
+        dest = args.destination or Path(os.environ['LOCALAPPDATA']) / 'Mixxx/controllers'
+        backup = workflow.deliver(files, dest)
+        print(f'Copie vérifiée : {dest}\nSauvegarde : {backup}')

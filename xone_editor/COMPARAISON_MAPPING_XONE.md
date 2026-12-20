@@ -2,6 +2,11 @@
 
 Statut : rapport à valider. Aucun preset modifié.
 
+Mise à jour : le 20 décembre 2026, l’utilisateur a confirmé avoir chargé
+`maptrakktor.xml` sur le K3. Cet export devient la référence MIDI commune.
+Les trois autres exports Xone sont conservés dans `archive/` ; les comparaisons
+ci-dessous décrivent leur état historique. L’adaptation XML/JS Mixxx reste à faire.
+
 ## Principe commun
 
 Le K3 doit émettre les mêmes codes pour une position, une couche et un geste
@@ -11,7 +16,7 @@ de Mixxx et au TSI de Traktor. Les retours LED constituent un contrat distinct.
 ## Sources
 
 - `maptrakktor.xml` : SHA-256 `f05c4562f18a0163748d001938ac2dd858b7d7cdd34985c251b351738bb97e5e`.
-- `xonemap-mixxxp.xml` : SHA-256 `a9b8dda269abadabce1db37e51e107eff4202d183127690b1e6962696df9abd4`.
+- `archive/xonemap-mixxxp.xml` : SHA-256 `a9b8dda269abadabce1db37e51e107eff4202d183127690b1e6962696df9abd4`.
 
 Chaque fichier contient trois couches : 36 Switch, 16 Analogue, six Encoder et
 34 LED par couche. Les 36 Switch incluent les poussoirs des six encodeurs :

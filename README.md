@@ -14,6 +14,12 @@ Quatre briques indépendantes
 
 Chaque preset peut être installé seul.
 
+Configuration matérielle commune du K3 : [`xone_editor/maptrakktor.xml`](xone_editor/maptrakktor.xml),
+chargée sur le contrôleur par l’utilisateur le 20 décembre 2026. Les anciens exports
+sont dans [`xone_editor/archive/`](xone_editor/archive/). Voir
+[`xone_editor/README.md`](xone_editor/README.md) pour l’état du matériel et les limites :
+l’adaptation du preset Mixxx à cette référence reste à faire.
+
 ---
 
 ## `mixxx/` — le pilote K3 deux platines

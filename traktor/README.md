@@ -1,5 +1,10 @@
 # Inventaire K3 / Traktor à valider
 
+Référence matérielle commune : [`../xone_editor/maptrakktor.xml`](../xone_editor/maptrakktor.xml).
+L’utilisateur a confirmé son chargement sur le K3 le 20 décembre 2026.
+Les autres exports Xone sont dans [`../xone_editor/archive/`](../xone_editor/archive/).
+L’adaptation Mixxx et les captures MIDI de validation restent à faire.
+
 Ouvrir `Xone-K3-Traktor-inventaire.html` : même visualiseur et mêmes 52 repères
 que l’aide Mixxx, avec trois boutons de sélection de couche. Le document est
 autonome et préchargé. Les fonctions viennent de la lecture visuelle des trois

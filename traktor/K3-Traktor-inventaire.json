@@ -154,7 +154,7 @@
         "number": 36,
         "channel": 16
       },
-      "explanation": "PDF : Cue maintenu. [SwitchIndex 12 · note 36 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Précision utilisateur : Appui court : pose un point CUE. [SwitchIndex 12 · note 36 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -204,7 +204,7 @@
     {
       "layer": 0,
       "physicalNumber": 22,
-      "control": "Cue + SHIFT · colonne 1 — platine à confirmer",
+      "control": "Cue + SHIFT · à définir · colonne 1 — platine à confirmer",
       "gesture": "press",
       "modifiers": [
         "SHIFT"
@@ -216,7 +216,7 @@
         "number": 36,
         "channel": 16
       },
-      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 12 · note 36 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Reverse rejeté par l’utilisateur. Aucune action SHIFT+CUE validée. Navigation CUE avant/arrière requise ; proposition distincte SHIFT + rotation de l’encodeur supérieur, à valider. [SwitchIndex 12 · note 36 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -383,7 +383,7 @@
         "number": 37,
         "channel": 16
       },
-      "explanation": "PDF : Cue maintenu. [SwitchIndex 13 · note 37 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Précision utilisateur : Appui court : pose un point CUE. [SwitchIndex 13 · note 37 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -433,7 +433,7 @@
     {
       "layer": 0,
       "physicalNumber": 23,
-      "control": "Cue + SHIFT · colonne 2 — platine à confirmer",
+      "control": "Cue + SHIFT · à définir · colonne 2 — platine à confirmer",
       "gesture": "press",
       "modifiers": [
         "SHIFT"
@@ -445,7 +445,7 @@
         "number": 37,
         "channel": 16
       },
-      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 13 · note 37 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Reverse rejeté par l’utilisateur. Aucune action SHIFT+CUE validée. Navigation CUE avant/arrière requise ; proposition distincte SHIFT + rotation de l’encodeur supérieur, à valider. [SwitchIndex 13 · note 37 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -612,7 +612,7 @@
         "number": 38,
         "channel": 16
       },
-      "explanation": "PDF : Cue maintenu. [SwitchIndex 14 · note 38 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Précision utilisateur : Appui court : pose un point CUE. [SwitchIndex 14 · note 38 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -662,7 +662,7 @@
     {
       "layer": 0,
       "physicalNumber": 24,
-      "control": "Cue + SHIFT · colonne 3 — platine à confirmer",
+      "control": "Cue + SHIFT · à définir · colonne 3 — platine à confirmer",
       "gesture": "press",
       "modifiers": [
         "SHIFT"
@@ -674,7 +674,7 @@
         "number": 38,
         "channel": 16
       },
-      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 14 · note 38 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Reverse rejeté par l’utilisateur. Aucune action SHIFT+CUE validée. Navigation CUE avant/arrière requise ; proposition distincte SHIFT + rotation de l’encodeur supérieur, à valider. [SwitchIndex 14 · note 38 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -841,7 +841,7 @@
         "number": 39,
         "channel": 16
       },
-      "explanation": "PDF : Cue maintenu. [SwitchIndex 15 · note 39 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Précision utilisateur : Appui court : pose un point CUE. [SwitchIndex 15 · note 39 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,
@@ -891,7 +891,7 @@
     {
       "layer": 0,
       "physicalNumber": 25,
-      "control": "Cue + SHIFT · colonne 4 — platine à confirmer",
+      "control": "Cue + SHIFT · à définir · colonne 4 — platine à confirmer",
       "gesture": "press",
       "modifiers": [
         "SHIFT"
@@ -903,7 +903,7 @@
         "number": 39,
         "channel": 16
       },
-      "explanation": "PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue. [SwitchIndex 15 · note 39 · canal MIDI 1 (export Channel=16 : Global).]"
+      "explanation": "Reverse rejeté par l’utilisateur. Aucune action SHIFT+CUE validée. Navigation CUE avant/arrière requise ; proposition distincte SHIFT + rotation de l’encodeur supérieur, à valider. [SwitchIndex 15 · note 39 · canal MIDI 1 (export Channel=16 : Global).]"
     },
     {
       "layer": 0,

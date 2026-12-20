@@ -63,9 +63,9 @@ for layer in range(3):
         if layer == 0:
             for row, text in enumerate(['Accélération temporaire maintenue.', 'Ralentissement temporaire maintenu.', 'Bascule écoute casque.']):
                 add(layer, BUTTONS[row][col], ['Tempo +', 'Tempo −', 'Casque'][row] + ' · ' + deck, 'PDF : ' + text)
-            for row, text in enumerate(['Cue maintenu.', 'Lecture / pause (Play/Pause).', 'Active Sync.', 'Charge la piste sélectionnée.']):
-                add(layer, GRID[row][col], ['Cue', 'Play/Pause', 'Sync', 'Load'][row] + ' · ' + deck, ('Précision utilisateur : ' if row == 1 else 'PDF : ') + text)
-            add(layer, GRID[0][col], 'Cue + SHIFT · ' + deck, 'PDF : reverse avec Flux pendant la lecture ; maintien indiqué par le geste Cue.', shift=True)
+            for row, text in enumerate(['Appui court : pose un point CUE.', 'Lecture / pause (Play/Pause).', 'Active Sync.', 'Charge la piste sélectionnée.']):
+                add(layer, GRID[row][col], ['Cue', 'Play/Pause', 'Sync', 'Load'][row] + ' · ' + deck, ('Précision utilisateur : ' if row in [0, 1] else 'PDF : ') + text)
+            add(layer, GRID[0][col], 'Cue + SHIFT · à définir · ' + deck, 'Reverse rejeté par l’utilisateur. Aucune action SHIFT+CUE validée. Navigation CUE avant/arrière requise ; proposition distincte SHIFT + rotation de l’encodeur supérieur, à valider.', shift=True)
             add(layer, GRID[2][col], 'Sync + SHIFT · ' + deck, 'PDF : désigne la platine comme Master.', shift=True)
         elif layer == 2:
             for row, text in enumerate(['Écoute casque.', 'Lecture inversée avec Flux ; maintien/bascule non précisé.', 'Lecture / arrêt.']):

@@ -33,6 +33,18 @@ restent ouverts : ordre des voies, orientation des encodeurs inférieurs,
 navigation hors Base, sélection exacte des FX et numéro des hotcues.
 Cette validation constitue la cible fonctionnelle, pas une adaptation déjà réalisée.
 
+## Rangée 1 de la grille — précision utilisateur
+
+En couche Base, un appui court pose un point CUE. L’association au reverse
+décrite dans le PDF Traktor est rejetée et ne doit pas être transposée dans Mixxx.
+Il faut également pouvoir parcourir les points CUE déjà présents dans le morceau,
+dans les deux directions.
+
+Proposition à valider : SHIFT + rotation de l’encodeur supérieur de la même
+colonne, gauche pour le CUE précédent et droite pour le suivant. Cette combinaison
+n’est pas encore approuvée ni implémentée. Le comportement pendant la lecture,
+aux extrémités de la liste et sans CUE reste à préciser avant implémentation.
+
 Les autres exports sont conservés sans changement dans [archive/](archive/) :
 
 - `mapXoneeditiork3.xml` : ancienne configuration Mixxx.

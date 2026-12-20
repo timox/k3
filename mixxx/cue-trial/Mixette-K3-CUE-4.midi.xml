@@ -79,6 +79,7 @@
       <!-- {"physicalNumber": 46, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
       <!-- {"physicalNumber": 47, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
       <!-- {"physicalNumber": 48, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
+      <!-- Diagnostic logiciel, sans repère matériel : canal 16, CC127, valeur 1–127 = identifiant de requête ; réponse SysEx 7D 4B 33 suivie du JSON ASCII et copie dans le journal. Lecture seule. -->
       <control>
         <group>[Master]</group>
         <key>MixetteK3CueTrial.cue1</key>
@@ -525,6 +526,15 @@
         <key>MixetteK3CueTrial.browser</key>
         <status>0x80</status>
         <midino>0xe</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>MixetteK3CueTrial.report</key>
+        <status>0xbf</status>
+        <midino>0x7f</midino>
         <options>
           <script-binding />
         </options>

@@ -20,7 +20,9 @@ class CueBuildTests(unittest.TestCase):
             addresses = {(int(c.findtext('status'), 0), int(c.findtext('midino'), 0))
                          for c in rows if c.findtext('key') == f'MixetteK3CueTrial.cue{deck}'}
             self.assertEqual(addresses, {(0x90, note), (0x80, note)})
-        self.assertTrue(all(int(c.findtext('status'), 0) & 15 == 0 for c in rows))
+        diagnostics = [c for c in rows if c.findtext('key') == 'MixetteK3CueTrial.report']
+        self.assertEqual([(int(c.findtext('status'), 0), int(c.findtext('midino'), 0)) for c in diagnostics], [(0xBF, 127)])
+        self.assertTrue(all(int(c.findtext('status'), 0) & 15 == 0 for c in rows if c not in diagnostics))
         records = json.loads(files['K3-CUE-controls.json'])['controls']
         self.assertEqual({r['physicalNumber'] for r in records}, set(range(1, 53)))
         self.assertIn(b'ESSAI CUE', files[b.HELP])

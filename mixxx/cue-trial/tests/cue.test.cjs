@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 function fixture() {
     let time = 0, nextTimer = 1;
-    const values = new Map(), timers = new Map(), connections = [], calls = [];
+    const values = new Map(), timers = new Map(), connections = [], calls = [], sysex = [], logs = [];
     const put = (d, key, value) => values.set(`[Channel${d}]${key}`, value);
     for (let d = 1; d <= 4; d++) {
         put(d, 'track_loaded', 1); put(d, 'track_samples', 10000); put(d, 'playposition', 0.1);
@@ -38,7 +38,7 @@ function fixture() {
         }
         time = until;
     };
-    const context = {engine, Date: {now: () => time}, print: () => {}};
+    const context = {engine, Date: {now: () => time}, console: {log: text => logs.push(text), warn: () => {}}, midi: {sendSysexMsg: data => sysex.push(Array.from(data))}};
     vm.createContext(context);
     vm.runInContext(fs.readFileSync(path.join(__dirname, '../Mixette-K3-CUE-4.js'), 'utf8'), context);
     const k = context.MixetteK3CueTrial;
@@ -50,7 +50,7 @@ function fixture() {
     const cue = (d, slot, position, type = 1) => {
         put(d, `hotcue_${slot}_position`, position); put(d, `hotcue_${slot}_type`, type); put(d, `hotcue_${slot}_status`, 1);
     };
-    return {k, engine, put, cue, calls, connections, timers, advance, press, release, click, double};
+    return {k, engine, put, cue, calls, connections, timers, sysex, logs, advance, press, release, click, double};
 }
 
 test('short press waits for double click and marks the press position without moving playback', () => {
@@ -154,4 +154,27 @@ test('shutdown remains safe when Mixxx cannot connect a deck control', () => {
     f.engine.makeConnection = () => undefined;
     f.k.init();
     assert.doesNotThrow(() => f.k.shutdown());
+});
+
+test('diagnostic request returns correlated MIDI and log state without writing engine controls', () => {
+    const f = fixture(); f.cue(4, 8, 3200); f.put(4, 'play', 1);
+    f.k.report(15, 127, 42, 0xBF);
+    assert.equal(f.calls.length, 0);
+    const message = f.sysex[0];
+    assert.deepEqual(message.slice(0, 4), [0xF0, 0x7D, 0x4B, 0x33]);
+    assert.equal(message.at(-1), 0xF7);
+    assert.ok(message.slice(1, -1).every(byte => byte >= 0 && byte < 128));
+    const state = JSON.parse(String.fromCharCode(...message.slice(4, -1)));
+    assert.equal(state.request, 42);
+    assert.equal(state.decks.length, 4);
+    assert.equal(state.decks[3].playing, 1);
+    assert.deepEqual(state.decks[3].cues, [{slot: 8, type: 1, position: 3200}]);
+    assert.deepEqual(JSON.parse(f.logs[0].split('K3_CUE_STATE ')[1]), state);
+});
+
+test('diagnostic request ignores unrelated MIDI and zero values', () => {
+    const f = fixture();
+    for (const [n, v, s] of [[126, 1, 0xBF], [127, 0, 0xBF], [127, 1, 0xB0], [127, 1, 0x9F]]) f.k.report(15, n, v, s);
+    assert.equal(f.sysex.length, 0);
+    assert.equal(f.logs.length, 0);
 });

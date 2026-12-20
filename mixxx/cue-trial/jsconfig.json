@@ -10,6 +10,7 @@
     "Mixette-K3-CUE-4.js",
     "C:/Program Files/Mixxx/controllers/engine-api.d.ts",
     "C:/Program Files/Mixxx/controllers/mixxx-controls.d.ts",
-    "C:/Program Files/Mixxx/controllers/console-api.d.ts"
+    "C:/Program Files/Mixxx/controllers/console-api.d.ts",
+    "C:/Program Files/Mixxx/controllers/midi-controller-api.d.ts"
   ]
 }

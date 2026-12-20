@@ -113,4 +113,71 @@ le service avait redémarré à 23 h 24 après le lancement de Mixxx à 23 h 05 
 Mixxx signalait `PortMidi: Host error` et n’apparaissait plus parmi les sessions
 connectées au service. Relancer Mixxx seul est l’étape de récupération proposée,
 sans basculer Windows en mode MIDI historique ni redémarrer à nouveau le service.
-La reconnexion et les échanges via le groupe 5 restent à vérifier.
+Après relance de Mixxx et activation de Gr 5, la reconnexion et les échanges
+ont été vérifiés ; voir le diagnostic à distance ci-dessous.
+
+## Diagnostic à distance — groupes 1 et 5
+
+Avec l’accord de l’utilisateur, le groupe 1 « TimoxVasio » sert d’extrémité pour
+l’agent ; Mixxx écoute Gr 5. Deux routes ordinaires sont ajoutées par l’API locale :
+
+- `codex-mixxx-requests` : Gr 1 → Gr 5, notes et CC sur canaux 1 et 16.
+- `codex-mixxx-replies` : Gr 5 → Gr 1, SysEx uniquement.
+
+Les routes existantes, Gr 4 et les réglages d’horloge sont conservés. Une sauvegarde
+JSON de la configuration précédente est écrite dans `build/timox-midi-before-*.json`
+avant l’ajout. Aucun port Windows n’est créé et le service MIDI n’est pas redémarré.
+Une ancienne tentative Gr 5 → Gr 5 a été rejetée par TimoxVasio sans ajout de route.
+
+La requête est un CC127 sur le canal 16, valeur 1–127 comme identifiant. Le canal 1
+reste celui des gestes K3. `MixetteK3CueTrial.report` lit l’état des quatre platines
+et des CUE, sans écrire de contrôle moteur. Il répond par SysEx non commercial
+`F0 7D 4B 33 <JSON ASCII> F7`. Une copie `K3_CUE_STATE` est aussi émise via
+`console.log`, visible dans le journal si la journalisation contrôleur le permet.
+Le diagnostic n’a pas de repère physique sur le K3 ; il est documenté séparément
+dans le XML. La requête ne change ni lecture/pause, ni position, ni CUE.
+
+Depuis la racine du dépôt :
+
+```powershell
+python mixxx/cue-trial/remote.py setup-route
+python mixxx/cue-trial/remote.py query
+python mixxx/cue-trial/remote.py browser
+```
+
+`setup-route` utilise l’API TimoxVasio à `127.0.0.1:52525`, sauvegarde et préserve
+la configuration ; il ne remplace jamais une route de même identifiant modifiée
+par ailleurs. `query` envoie via l’outil officiel `midi` de Windows MIDI Services
+et reçoit la réponse MIDI réelle sur Gr 1. Un moniteur officiel temporaire capture
+les paquets UMP, l’outil réassemble le SysEx7 du groupe 1 et vérifie l’identifiant
+de requête. Le moniteur de l’outil est fermé après chaque requête, même en cas
+d’erreur. Aucun accès à la fenêtre ou au journal Mixxx n’est nécessaire.
+
+Les commandes `cue`, `next`, `previous`, `clear` avec `--deck 1` à `--deck 4`
+rejouent les gestes du bouton ; elles modifient potentiellement les CUE du morceau.
+Elles utilisent un fichier UMP envoyé sur une connexion unique pour respecter les
+60 ms entre messages du double appui et les 650 ms de maintien. Les relâchements
+sont réémis en fin d’envoi, même en cas d’erreur. Les tester sur un morceau de test.
+
+Contrôles utilisant le preset désactivés pendant `build.py --deliver`, puis
+réactivés pour charger le nouveau callback de diagnostic. Un succès d’envoi MIDI
+ne prouve pas l’exécution dans Mixxx : attendre la réponse corrélée de `query`.
+
+## Validation réelle du raccordement
+
+Le 20 décembre 2026, la requête d’état a obtenu une réponse MIDI réelle de Mixxx,
+réassemblée automatiquement sur Gr 1 : quatre platines vides, arrêtées, sans CUE.
+Le navigateur a ensuite été commandé à distance et vérifié par requêtes d’état :
+**0 → 1 → 0** (normal, agrandi, restauré). Les quatre états de platine étaient
+identiques avant et après. Les compteurs TimoxVasio confirment les deux routes
+actives ; les routes préexistantes et Gr 4 ont été préservés.
+
+Les tests automatiques couvrent aussi la distinction groupe/canal, les séquences
+de gestes, la préservation des routes, le décodage SysEx et les relâchements CUE /
+SHIFT malgré un échec d’envoi. La vérification TypeScript utilise les déclarations
+de l’API du Mixxx installé. Les gestes CUE ont été testés avec moteur simulé ;
+ils restent à vérifier sur un morceau de test chargé dans Mixxx et avec le K3.
+
+Pour retirer ce raccordement, supprimer seulement les routes
+`codex-mixxx-requests` et `codex-mixxx-replies` dans TimoxVasio. Ne pas restaurer
+aveuglément toute une ancienne configuration si d’autres routes ont évolué depuis.

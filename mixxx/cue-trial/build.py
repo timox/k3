@@ -79,6 +79,8 @@ def build():
     ET.SubElement(ET.SubElement(controller, 'scriptfiles'), 'file', filename=SCRIPT, functionprefix='MixetteK3CueTrial')
     controls = ET.SubElement(controller, 'controls')
     for record in records: controls.append(ET.Comment(' ' + json.dumps(record, ensure_ascii=False) + ' '))
+    controls.append(ET.Comment(' Diagnostic logiciel, sans repère matériel : canal 16, CC127, valeur 1–127 = identifiant de requête ; réponse SysEx 7D 4B 33 suivie du JSON ASCII et copie dans le journal. Lecture seule. '))
+    rows.append((0xBF, 127, 'MixetteK3CueTrial.report'))
     for status, number, key in rows:
         c = ET.SubElement(controls, 'control')
         for tag, text in [('group', '[Master]'), ('key', key), ('status', hex(status)), ('midino', hex(number))]: ET.SubElement(c, tag).text = text

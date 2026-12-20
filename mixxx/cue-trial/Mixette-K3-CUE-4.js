@@ -130,6 +130,24 @@ MixetteK3CueTrial.tracks = function(c, n, v) {
 MixetteK3CueTrial.browser = function(c, n, v, s) {
     if (MixetteK3CueTrial.pressed(v, s)) engine.setValue('[Skin]', 'show_maximized_library', engine.getValue('[Skin]', 'show_maximized_library') ? 0 : 1);
 };
+MixetteK3CueTrial.report = function(c, n, v, s) {
+    if (s !== 0xBF || n !== 127 || v < 1 || v > 127) return;
+    var state = {request: v, shifted: MixetteK3CueTrial.shifted, browser: engine.getValue('[Skin]', 'show_maximized_library'), decks: []};
+    [1, 2, 3, 4].forEach(function(d) {
+        var g = MixetteK3CueTrial.group(d), cues = [];
+        for (var slot = 1; slot <= 36; slot++) {
+            var type = engine.getValue(g, 'hotcue_' + slot + '_type');
+            if (type) cues.push({slot: slot, type: type, position: engine.getValue(g, 'hotcue_' + slot + '_position')});
+        }
+        state.decks.push({deck: d, loaded: engine.getValue(g, 'track_loaded'), playing: engine.getValue(g, 'play'),
+            position: engine.getValue(g, 'playposition'), samples: engine.getValue(g, 'track_samples'), selected: MixetteK3CueTrial.selection(d), cues: cues});
+    });
+    var text = JSON.stringify(state), bytes = [0xF0, 0x7D, 0x4B, 0x33];
+    for (var i = 0; i < text.length; i++) bytes.push(text.charCodeAt(i));
+    bytes.push(0xF7);
+    midi.sendSysexMsg(bytes);
+    console.log('K3_CUE_STATE ' + text);
+};
 [1, 2, 3, 4].forEach(function(d) {
     MixetteK3CueTrial['cue' + d] = function(c, n, v, s) { MixetteK3CueTrial.cue(d, v, s); };
     [1, 2, 3].forEach(function(row) {

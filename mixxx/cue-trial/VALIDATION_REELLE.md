@@ -16,8 +16,27 @@ de gauche, précisé par l’utilisateur. Volume, vitesse et EQ utilisent la rep
 native Mixxx ; le changement de mode réarme volume et vitesse. La valeur MIDI
 64 représente exactement le centre pour tempo et EQ.
 
-Tests automatisés et vérification TypeScript effectués ; les nouvelles liaisons
-doivent être rechargées dans Mixxx avant les essais réels de cette correction.
+Après rechargement par l’utilisateur, les essais MIDI réels ont vérifié :
+
+- Les quatre faders : variation du volume puis retour à la valeur initiale.
+- Les quatre switches volume/vitesse : modes indépendants, retour volume.
+- Les quatre boutons casque : bascule et restauration de PFL.
+- Les douze potentiomètres : action sur la bonne bande et retour exact à 1 au centre.
+- Les quatre poussoirs notes 52–55 : bascule SHIFT/tonalité puis retour au mode boucle.
+- Le poussoir note 55 : activation et sortie de boucle sur la platine 4, sans
+  changer lecture/pause, position ni CUE. Les platines 2 et 3 étaient à la fin
+  du morceau ; une création de boucle sur la platine 2 y a été refusée par Mixxx.
+- Sur la platine 2, reprise volume puis vitesse : les valeurs éloignées restent
+  sans effet, la cible rejointe autorise le mouvement ; le retour au mode volume
+  réarme la reprise. Même vérification pour les trois bandes EQ.
+
+Volumes, EQ, casques et modes testés sont restaurés ; les quatre platines restent
+arrêtées. Le tempo préexistant de la platine 1 n’a pas été modifié. Les CUE
+présents avant ces derniers tests sont conservés. Une boucle d’essai désactivée
+reste définie sur la platine 4. Relevés : `build/live-complete-controls.json`.
+43 tests automatisés réussis et vérification TypeScript réussie. La réception
+depuis les commandes physiques et les changements externes à la souris restent
+à vérifier ; ces essais utilisent Gr 5 et la reprise native Mixxx.
 
 Essai dans Mixxx avec les morceaux chargés par l’utilisateur, lecture autorisée
 et son coupé par l’utilisateur. Commandes envoyées via TimoxVasio Gr 1 → Gr 5 ;
@@ -76,8 +95,8 @@ L’utilisateur a ensuite confirmé les potentiomètres des rangées 1, 2 et 3,
 ainsi que les quatre faders pour le volume : colonne 1 → platine 1,
 colonne 2 → platine 2, colonne 3 → platine 3, colonne 4 → platine 4.
 Cette confirmation est consignée comme accord utilisateur sur ces commandes ;
-le preset d’essai CUE ne les affecte pas encore. Leur transposition dans ce
-preset et leur vérification dans Mixxx restent à effectuer.
+le preset d’essai CUE ne les affectait pas encore à ce stade. Elles sont depuis
+transposées et vérifiées dans Mixxx : voir la correction en tête de ce rapport.
 
 ## Extension encodeurs boucle / tonalité
 

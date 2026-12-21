@@ -1,5 +1,10 @@
 # Xone:K3 pour Mixxx — point d’entrée
 
+La version quatre platines en cours d’essai se trouve dans
+[cue-trial](cue-trial/README.md), avec sa [notice interactive agrandie](cue-trial/Xone-K3-CUE-4.html).
+Elle comprend CUE, transport, boucle/tonalité, EQ, casque et faders volume/vitesse
+avec reprise de position. La documentation ci-dessous concerne le preset historique deux platines.
+
 Ce dossier rassemble les sources du mapping deux platines et sa chaîne de livraison.
 Commencer par [l’état des lieux](docs/ETAT_DES_LIEUX.md) avant de modifier les gestes.
 

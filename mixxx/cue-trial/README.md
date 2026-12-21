@@ -75,8 +75,9 @@ Les liaisons sont CC 0–3 et notes **52–55**, canal 1, extraites de
 fois dans Mixxx. Les gestes CUE déjà validés restent inchangés. Après cette
 reprise, les fonctions ont été vérifiées par MIDI dans Mixxx, mais les poussoirs
 étaient initialement liés par erreur aux notes 48–51 (boutons supérieurs rangée 1).
-Leur correction aux notes 52–55 doit être vérifiée après rechargement du XML,
-puis par un essai des encodeurs physiques. Les essais antérieurs vérifient les
+Leur correction aux notes 52–55 a été vérifiée après rechargement du XML,
+avec les quatre switches SHIFT/tonalité et une activation/sortie de boucle sur
+la platine 4. L’essai des encodeurs physiques reste à effectuer. Les essais antérieurs vérifient les
 actions logicielles, pas la bonne association des poussoirs physiques.
 
 ## Notice interactive
@@ -109,8 +110,11 @@ Le preset démarre en mode volume ; SHIFT ne change pas ces commandes. Les
 changements de piste et de couche réarment la reprise, et les changements
 externes sont pris en charge par la reprise native.
 
-Ces affectations sont implémentées et testées automatiquement ; leur validation
-réelle après rechargement des nouvelles liaisons XML reste à effectuer.
+Ces affectations sont implémentées, testées automatiquement et vérifiées via
+MIDI dans Mixxx : les quatre faders, switches et casques, ainsi que les douze
+potentiomètres répondent. La reprise volume/vitesse, son réarmement au changement
+de mode et la reprise EQ ont été vérifiés sur la platine 2. Les valeurs testées
+ont été restaurées ; aucune lecture lancée. L’essai physique reste à effectuer.
 
 ## Construire et installer
 
@@ -265,8 +269,8 @@ Le 21 décembre 2026, l’utilisateur a également testé les gestes CUE sur le 
 physique et confirmé : « testé ça fonctionne très bien ». Cette version constitue
 la référence validée pour les gestes CUE. Il a également confirmé les
 potentiomètres des rangées 1–3 et les quatre faders de volume, colonnes 1–4
-pour les platines 1–4. Ces commandes restent à transposer et à vérifier dans
-ce preset d’essai, où elles ne sont pas encore affectées.
+pour les platines 1–4. Ces commandes sont désormais transposées et vérifiées via
+MIDI dans Mixxx ; voir les sections de commandes et le rapport réel.
 
 Pour retirer ce raccordement, supprimer seulement les routes
 `codex-mixxx-requests` et `codex-mixxx-replies` dans TimoxVasio. Ne pas restaurer

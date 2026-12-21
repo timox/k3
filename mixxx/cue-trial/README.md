@@ -197,7 +197,10 @@ de l’API du Mixxx installé. Les gestes ont ensuite été essayés dans Mixxx 
 les morceaux chargés par l’utilisateur : voir [le rapport réel](VALIDATION_REELLE.md).
 Le 21 décembre 2026, l’utilisateur a également testé les gestes CUE sur le K3
 physique et confirmé : « testé ça fonctionne très bien ». Cette version constitue
-la référence validée pour les gestes CUE. Les autres fonctions restent à valider.
+la référence validée pour les gestes CUE. Il a également confirmé les
+potentiomètres des rangées 1–3 et les quatre faders de volume, colonnes 1–4
+pour les platines 1–4. Ces commandes restent à transposer et à vérifier dans
+ce preset d’essai, où elles ne sont pas encore affectées.
 
 Pour retirer ce raccordement, supprimer seulement les routes
 `codex-mixxx-requests` et `codex-mixxx-replies` dans TimoxVasio. Ne pas restaurer

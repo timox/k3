@@ -51,6 +51,15 @@ La version du commit `dec1475` constitue donc la référence validée pour les
 gestes CUE, en complément des essais MIDI et des tests automatisés.
 Cette confirmation ne vaut pas validation des autres fonctions du mapping.
 
+## Validation complémentaire des commandes
+
+L’utilisateur a ensuite confirmé les potentiomètres des rangées 1, 2 et 3,
+ainsi que les quatre faders pour le volume : colonne 1 → platine 1,
+colonne 2 → platine 2, colonne 3 → platine 3, colonne 4 → platine 4.
+Cette confirmation est consignée comme accord utilisateur sur ces commandes ;
+le preset d’essai CUE ne les affecte pas encore. Leur transposition dans ce
+preset et leur vérification dans Mixxx restent à effectuer.
+
 Les relevés bruts locaux sont conservés dans le dossier ignoré `build/` :
 `live-cue-test.json`, `live-cue-columns.json`, `live-cue-preroll.json` et
 `live-cue-hot-reload.json`.

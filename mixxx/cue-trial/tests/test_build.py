@@ -12,6 +12,12 @@ spec.loader.exec_module(b)
 
 
 class CueBuildTests(unittest.TestCase):
+    def test_hot_reload_accepts_comment_changes_and_rejects_midi_binding_changes(self):
+        original = '<MixxxControllerPreset><!-- old --><control><status>0x90</status><midino>36</midino></control></MixxxControllerPreset>'
+        b.check_hot_reload(original, original.replace('old', 'new'))
+        with self.assertRaises(ValueError):
+            b.check_hot_reload(original, original.replace('<midino>36', '<midino>37'))
+
     def test_trial_binds_all_four_physical_cue_buttons_on_channel_one(self):
         files = b.build()
         xml = ET.fromstring(files[b.PRESET])

@@ -62,6 +62,15 @@ test('short press waits for double click and marks the press position without mo
     assert.equal(f.engine.getValue('[Channel1]', 'playposition'), 0.2);
 });
 
+test('a cue created in preroll or past the end stays inside the track', () => {
+    for (const [position, cuePosition] of [[-0.1, 0], [1.1, 10000]]) {
+        const f = fixture(); f.put(4, 'playposition', position);
+        f.click(4); f.advance(310);
+        assert.equal(f.engine.getValue('[Channel4]', 'hotcue_1_position'), cuePosition);
+        assert.equal(f.engine.getValue('[Channel4]', 'playposition'), position);
+    }
+});
+
 test('double click navigates by track position, skips loops, and never creates a cue', () => {
     const f = fixture();
     f.cue(1, 1, 3000); f.cue(1, 4, 1500, 4); f.cue(1, 8, 2000);

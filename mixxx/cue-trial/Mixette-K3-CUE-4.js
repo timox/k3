@@ -73,7 +73,7 @@ MixetteK3CueTrial.cue = function(d, v, s) {
         st.second = st.pending && st.firstShift === MixetteK3CueTrial.shifted;
         if (st.clickTimer) engine.stopTimer(st.clickTimer);
         st.clickTimer = 0; st.pending = false;
-        if (!st.second) {st.firstShift = MixetteK3CueTrial.shifted; st.position = engine.getValue(g, 'playposition') * samples;}
+        if (!st.second) {st.firstShift = MixetteK3CueTrial.shifted; st.position = Math.max(0, Math.min(samples, engine.getValue(g, 'playposition') * samples));}
         st.down = true; st.long = false;
         st.longTimer = engine.beginTimer(600, function() {
             st.longTimer = 0; st.long = true;

@@ -21,6 +21,11 @@ workflow = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(workflow)
 
 
+def check_hot_reload(current, incoming):
+    if ET.canonicalize(current, strip_text=True) != ET.canonicalize(incoming, strip_text=True):
+        raise ValueError('Liaisons XML différentes : rechargement à chaud refusé')
+
+
 def build():
     layers = ET.parse(SOURCE).getroot().findall('SurfaceMap/SurfaceLayer')
     records, rows = [], []
@@ -42,7 +47,7 @@ def build():
     for d in range(1, 5):
         idx = 11 + d
         desc = [
-            ('press', [], 'court : pose un hotcue normal au point du premier appui, après 300 ms au relâchement. Premier emplacement libre parmi 1–36, aucun écrasement ; sans SHIFT.'),
+            ('press', [], 'court : pose un hotcue normal au point du premier appui, borné entre début et fin du morceau, après 300 ms au relâchement. Premier emplacement libre parmi 1–36, aucun écrasement ; sans SHIFT.'),
             ('long_press', [], 'maintien 600 ms : supprime uniquement le dernier CUE posé ou sélectionné avec ce bouton, si sa position est inchangée ; sans sélection, aucune suppression. SHIFT ne change pas cette action.'),
             ('double_press', [], 'deux appuis courts, second dans les 300 ms après le premier relâchement, SHIFT relâché : CUE suivant dans l’ordre du morceau ; ignore les boucles, sans bouclage de liste, conserve lecture/pause.'),
             ('double_press', ['SHIFT'], 'SHIFT maintenu pendant les deux appuis courts : CUE précédent, mêmes limites. Appui court isolé avec SHIFT : aucune action.'),
@@ -113,16 +118,19 @@ def build():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--deliver', action='store_true')
+    parser.add_argument('--hot-reload', action='store_true', help='Livrer sans désactivation, seulement si le XML exécutable est inchangé')
     parser.add_argument('--destination', type=Path)
     args = parser.parse_args()
     files = build()
+    destination = args.destination or Path(os.environ['LOCALAPPDATA']) / 'Mixxx/controllers'
+    if args.hot_reload:
+        check_hot_reload((destination / PRESET).read_text(encoding='utf8'), files[PRESET].decode('utf8'))
     out = ROOT / 'build'
     out.mkdir(exist_ok=True)
     for name, data in files.items(): (out / name).write_bytes(data)
     (ROOT / PRESET).write_bytes(files[PRESET])
     (ROOT / HELP).write_bytes(files[HELP])
     print(f'Essai construit : {out} — {len(files)} fichiers')
-    if args.deliver:
-        dest = args.destination or Path(os.environ['LOCALAPPDATA']) / 'Mixxx/controllers'
-        backup = workflow.deliver(files, dest)
-        print(f'Copie vérifiée : {dest}\nSauvegarde : {backup}')
+    if args.deliver or args.hot_reload:
+        backup = workflow.deliver(files, destination)
+        print(f'Copie vérifiée : {destination}\nSauvegarde : {backup}')

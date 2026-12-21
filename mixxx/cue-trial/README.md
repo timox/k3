@@ -9,7 +9,7 @@ dans Mixxx et sélectionner ce preset pour le K3, à la place du preset principa
 
 | Geste CUE | Action |
 | --- | --- |
-| Court sans SHIFT | Pose un hotcue normal au point du premier appui ; action différée de 300 ms après relâchement |
+| Court sans SHIFT | Pose un hotcue normal au point du premier appui, borné entre début et fin du morceau ; action différée de 300 ms après relâchement |
 | Long, 600 ms | Supprime le dernier CUE posé ou sélectionné par ce bouton |
 | Double sans SHIFT | Va au CUE suivant |
 | SHIFT maintenu + double | Va au CUE précédent |
@@ -65,6 +65,23 @@ La commande reconstruit les sept fichiers, utilise la sauvegarde et la comparais
 des octets du workflow existant et conserve les fichiers du preset principal.
 Puis choisir le preset d’essai et réactiver le contrôleur. Pour revenir en arrière,
 sélectionner le preset principal. Ne pas activer les deux mappings sur le même port.
+
+Pendant les itérations JavaScript, l’utilisateur souhaite garder les contrôleurs
+actifs. Mixxx recharge automatiquement les scripts modifiés. Utiliser :
+
+```powershell
+python mixxx/cue-trial/build.py --hot-reload
+```
+
+Cette commande compare le XML installé au nouveau XML hors commentaires et
+espaces de mise en forme. Elle refuse les changements de liaisons, reconstruit
+et sauvegarde la livraison complète, puis laisse Mixxx recharger le JavaScript.
+Vérifier ensuite le comportement avec `remote.py query`. Il n’est pas nécessaire
+de débrancher le K3 ou de désactiver les contrôleurs pour une correction JS seule.
+Le rechargement réinitialise les séquences d’appuis et sélections privées du script :
+le faire entre deux gestes de test. Un changement de liaisons XML demande une
+étape distincte de rechargement du mapping.
+[Référence Mixxx](https://github.com/mixxxdj/mixxx/wiki/midi-scripting).
 
 Commencer sur un morceau de test : la création et la suppression de hotcues
 modifient les marqueurs enregistrés dans la bibliothèque Mixxx.
@@ -159,9 +176,10 @@ Elles utilisent un fichier UMP envoyé sur une connexion unique pour respecter l
 60 ms entre messages du double appui et les 650 ms de maintien. Les relâchements
 sont réémis en fin d’envoi, même en cas d’erreur. Les tester sur un morceau de test.
 
-Contrôles utilisant le preset désactivés pendant `build.py --deliver`, puis
-réactivés pour charger le nouveau callback de diagnostic. Un succès d’envoi MIDI
-ne prouve pas l’exécution dans Mixxx : attendre la réponse corrélée de `query`.
+L’ajout initial du callback de diagnostic modifie les liaisons XML et nécessite
+de recharger le mapping. Les corrections JS suivantes passent par `--hot-reload`.
+Un succès d’envoi MIDI ne prouve pas l’exécution dans Mixxx : attendre la réponse
+corrélée de `query`.
 
 ## Validation réelle du raccordement
 
@@ -175,8 +193,9 @@ actives ; les routes préexistantes et Gr 4 ont été préservés.
 Les tests automatiques couvrent aussi la distinction groupe/canal, les séquences
 de gestes, la préservation des routes, le décodage SysEx et les relâchements CUE /
 SHIFT malgré un échec d’envoi. La vérification TypeScript utilise les déclarations
-de l’API du Mixxx installé. Les gestes CUE ont été testés avec moteur simulé ;
-ils restent à vérifier sur un morceau de test chargé dans Mixxx et avec le K3.
+de l’API du Mixxx installé. Les gestes ont ensuite été essayés dans Mixxx avec
+les morceaux chargés par l’utilisateur : voir [le rapport réel](VALIDATION_REELLE.md).
+Le test physique des boutons K3 reste distinct des séquences MIDI envoyées par l’outil.
 
 Pour retirer ce raccordement, supprimer seulement les routes
 `codex-mixxx-requests` et `codex-mixxx-replies` dans TimoxVasio. Ne pas restaurer

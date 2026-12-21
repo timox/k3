@@ -22,7 +22,10 @@
 - Livraison demandée : `python tools/workflow.py deliver`. Cette commande reconstruit
   toujours l'aide et copie la livraison complète dans %LOCALAPPDATA%/Mixxx/controllers,
   avec sauvegarde dans %LOCALAPPDATA%/Mixxx/K3-backups et comparaison des octets.
-  Ne pas copier le seul JS ou XML. Désactiver le contrôleur pendant la copie puis
-  le réactiver ; ne pas interrompre une session audio sans consigne.
+  Ne pas copier le seul JS ou XML. Pour une modification JS avec liaisons XML
+  identiques, utiliser `cue-trial/build.py --hot-reload` : sauvegarde, contrôle
+  du XML et rechargement automatique, sans désactivation ni débranchement,
+  conformément à la demande utilisateur. Une modification des liaisons XML
+  nécessite un rechargement du preset ; ne pas interrompre une session audio sans consigne.
 - Ne pas modifier les exports ../xone_editor ni les autres presets sans demande.
 - Dire précisément ce qui a été testé automatiquement et ce qui attend le test physique.

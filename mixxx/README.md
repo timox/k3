@@ -50,6 +50,10 @@ des 52 repères. Il évalue uniquement les déclarations JS ; il n’appelle pas
 Ouvrir **Xone-K3-mapping.html** par double-clic. La même aide est aussi dans build.
 Elle fonctionne sans serveur, se recharge depuis le XML intégré et peut défiler
 pour afficher tous les gestes. Le modèle est isolé dans help/viewer-template.html.
+Les fiches sont maintenant affichées en 16 px, avec une lecture agrandie en
+18 px au clic sur une fiche ou un repère. La recherche accepte une commande,
+un texte, SHIFT ou `#22` ; Précédent/Suivant parcourt les repères filtrés.
+La présentation s’adapte aux petits écrans et les fiches sont accessibles au clavier.
 L’aide générée reprend le XML livré à chaque ouverture et ignore les imports
 conservés précédemment dans le navigateur. Les imports manuels restent possibles
 pendant la consultation. La liste brute affiche toutes les 84 liaisons.

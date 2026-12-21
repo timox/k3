@@ -72,8 +72,32 @@ longueur enregistrée, conformément au [fonctionnement Mixxx](https://manual.mi
 
 Les liaisons ajoutées sont CC 0–3 et notes 48–51, canal 1, extraites de
 `maptrakktor.xml`. Leur ajout modifie le XML : le preset doit être rechargé une
-fois dans Mixxx. Les gestes CUE déjà validés restent inchangés. Cette extension
-attend encore son essai dans Mixxx et sur les encodeurs physiques.
+fois dans Mixxx. Les gestes CUE déjà validés restent inchangés. Après cette
+reprise, les quatre colonnes ont été vérifiées par MIDI dans Mixxx : longueur,
+mode tonalité et montée/descente d’un demi-ton. Sur la platine 1, création,
+doublement, réduction et désactivation de boucle ont été vérifiés à l’arrêt,
+sans déplacer le curseur ni toucher les CUE. L’essai des encodeurs physiques
+reste à effectuer.
+
+## Notice interactive
+
+Ouvrir `Xone-K3-CUE-4.html` : texte des fiches agrandi, recherche par commande
+ou `#repère`, clic sur une fiche ou un repère pour une lecture agrandie.
+Précédent/Suivant parcourt les résultats. La présentation s’adapte au mobile
+et les fiches sont accessibles au clavier. Cette notice décrit les commandes
+effectivement affectées ; les fonctions futures restent signalées comme non affectées.
+
+## Affectations approuvées pour la suite
+
+- Potentiomètres : rangées 1, 2 et 3 approuvées par l’utilisateur.
+- Boutons supérieurs, rangée 3 : préécoute casque (PFL), une platine par colonne.
+- Boutons supérieurs, rangée 2 : interrupteur logiciel indépendant par colonne ;
+  ON affecte le fader à la vitesse, OFF au volume de la même platine.
+- Faders : colonnes 1–4 pour les platines 1–4. Reprise de position requise pour
+  le volume comme pour la vitesse, au changement de mode et après une modification
+  externe : aucun changement tant que le fader n’a pas rejoint la valeur Mixxx.
+
+Ces affectations ne sont pas encore exécutées par ce preset d’essai.
 
 ## Construire et installer
 

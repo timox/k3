@@ -72,12 +72,39 @@ platines, relâchements ignorés, aucune action sur platine vide, valeurs relati
 bornes de longueur, modes indépendants et retour au mode boucle au chargement.
 Le diagnostic expose aussi la boucle et le mode de chaque platine.
 
-Les nouvelles liaisons XML sont livrées avec sauvegarde. Un envoi réel de CC 0
-a confirmé qu’elles ne sont pas encore chargées par Mixxx ; aucune valeur n’a
-changé pendant cette vérification. La reprise du preset dans Mixxx puis les
-essais réels des boucles et de la tonalité restent à effectuer. Le rechargement
-automatique du JS seul ne recharge pas les nouvelles liaisons XML ; l’API MIDI
-TimoxVasio ne commande pas les préférences Mixxx.
+Les nouvelles liaisons XML ont été livrées avec sauvegarde puis rechargées par
+l’utilisateur pour Gr 5. Les quatre colonnes répondent aux commandes MIDI réelles :
+longueur doublée puis restaurée, mode tonalité activé puis quitté, tonalité
+augmentée d’un demi-ton puis restaurée. Les modes restent indépendants et les
+CUE, positions et états de lecture sont conservés. Une différence numérique
+résiduelle de tonalité de 3,84 × 10⁻¹⁵ demi-ton est négligeable.
+
+Sur la platine 1 arrêtée, l’appui a créé une boucle active ; la rotation l’a
+doublée puis réduite à sa longueur initiale, vérification des positions de
+début/fin comprise. L’appui suivant a désactivé la boucle. Le curseur, les CUE
+et lecture/pause sont restés inchangés. Les bornes de cette boucle d’essai
+restent visibles, boucle désactivée. Relevés : `build/live-upper-encoders.json`.
+L’essai des encodeurs physiques reste à effectuer.
+
+Le rechargement automatique du JS seul ne recharge pas les nouvelles liaisons
+XML ; l’API MIDI TimoxVasio ne commande pas les préférences Mixxx.
+
+## Nettoyage des CUE de test
+
+À la demande explicite de l’utilisateur, les CUE de test restants ont été
+supprimés via les gestes de navigation et de maintien. La vérification finale
+confirme zéro CUE sur les quatre platines, toutes arrêtées. Les platines 2 et 3
+partageaient le même morceau : la suppression sur l’une s’est répercutée sur
+l’autre. Les curseurs ont suivi les CUE pendant ce nettoyage.
+Relevé : `build/cleared-user-test-cues.json`.
+
+## Notice agrandie et interactive
+
+La notice commune propose des fiches en 16 px, un lecteur agrandi en 18 px,
+une recherche par commande, explication, SHIFT ou `#repère`, et une navigation
+Précédent/Suivant parmi les résultats. Deux tests de comportement sont passés.
+Le rendu et les interactions ont été vérifiés dans Chromium à 1280 et 390 px,
+sans débordement horizontal sur mobile. L’export PDF n’a pas été vérifié visuellement.
 
 Les relevés bruts locaux sont conservés dans le dossier ignoré `build/` :
 `live-cue-test.json`, `live-cue-columns.json`, `live-cue-preroll.json` et

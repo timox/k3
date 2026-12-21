@@ -5,6 +5,10 @@ La version quatre platines en cours d’essai se trouve dans
 Elle comprend CUE, transport, boucle/tonalité, EQ, casque et faders volume/vitesse
 avec reprise de position. La documentation ci-dessous concerne le preset historique deux platines.
 
+Pour aligner les quatre voies affichées sur le K3, la variante
+[LateNight1234](skins/LateNight1234/README.md) fournit le mélangeur en ordre
+1–2–3–4, avec ses trois modèles XML suivis dans Git. Le thème officiel reste disponible.
+
 Ce dossier rassemble les sources du mapping deux platines et sa chaîne de livraison.
 Commencer par [l’état des lieux](docs/ETAT_DES_LIEUX.md) avant de modifier les gestes.
 

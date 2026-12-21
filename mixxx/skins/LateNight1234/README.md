@@ -1,0 +1,55 @@
+# LateNight1234
+
+Variante de LateNight pour afficher les voies du mélangeur quatre platines
+de gauche à droite **1, 2, 3, 4**, comme les colonnes du mapping K3.
+Le LateNight fourni avec Mixxx affiche ces voies en **3, 1, 2, 4** pour placer
+les deux platines principales au centre. Le mapping MIDI reste 1, 2, 3, 4.
+
+## Fichiers du thème
+
+- `skin.xml` : entrée de la variante ; redirige seulement le mélangeur.
+- `mixer.xml` : redirige seulement le mélangeur quatre platines.
+- `mixer/mixer_4decks.xml` : réordonne les quatre voies complètes, avec leurs
+  faders, EQ, casque, indicateurs et styles de crossfader associés.
+
+Les autres ressources restent celles du LateNight installé dans Mixxx.
+Il faut donc conserver ce thème de base. La disposition des panneaux de
+platines et des formes d’onde n’est pas remaniée ; seul le mélangeur central
+quatre voies change d’ordre. Le mode deux platines reste celui de LateNight.
+
+Ces trois XML sont générés depuis le LateNight installé et suivis dans Git.
+Depuis la racine du dépôt, sous Windows :
+
+```powershell
+python mixxx/tools/skin_order.py
+python mixxx/tools/skin_order.py --install
+```
+
+La génération vérifie l’ordre initial et refuse une structure inattendue.
+L’installation copie les trois XML dans `%LOCALAPPDATA%/Mixxx/skins/LateNight1234`
+et vérifie les octets. Une version personnelle déjà présente est sauvegardée
+dans `%LOCALAPPDATA%/Mixxx/K3-backups/skin-…` avant remplacement.
+Le thème officiel et les presets MIDI ne sont pas modifiés.
+
+Dans Mixxx, choisir **Options → Préférences → Interface → Habillage →
+LateNight1234**, puis **Appliquer**. Si la variante n’apparaît pas encore,
+relancer Mixxx pour actualiser la liste. Pour revenir à l’affichage précédent,
+sélectionner LateNight. Voir les [instructions officielles sur les thèmes](https://github.com/mixxxdj/mixxx/wiki/Creating-Skins).
+
+## Vérification
+
+Test automatisé : ordre 1–2–3–4, conservation des styles attachés à chaque
+voie, références vers les deux fichiers remplacés, original inchangé et
+rejet d’une structure différente. Les trois XML installés sont valides et
+leurs références de modèles sont résolues. Le rendu final dans Mixxx reste
+à confirmer après sélection du thème.
+
+## Origine et licence
+
+Dérivé de **LateNight**, fourni par [Mixxx](https://mixxx.org/), de jus,
+Owen Williams et ronso0 ; crédits originaux conservés dans `skin.xml`.
+Modification de cette variante : ordre des voies du mélangeur, titre et
+redirections des deux modèles concernés.
+
+Les XML dérivés conservent la licence
+[Creative Commons Attribution–ShareAlike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/).

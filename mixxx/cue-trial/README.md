@@ -5,6 +5,12 @@ Preset distinct : **Mixette K3 — ESSAI CUE quatre platines**. Configuration ma
 Colonnes de gauche à droite : platines Mixxx 1, 2, 3 et 4. Activer quatre platines
 dans Mixxx et sélectionner ce preset pour le K3, à la place du preset principal.
 
+Le LateNight standard affiche les faders en ordre 3–1–2–4 : CC16, affecté à la
+platine 1, y déplace donc le deuxième fader affiché. Pour conserver le mapping
+1–2–3–4 et obtenir le même ordre visuel, sélectionner la variante
+[LateNight1234](../skins/LateNight1234/README.md). Ses modèles XML sont dans Git ;
+le mapping et le thème officiel restent inchangés.
+
 ## Gestes à essayer sur la première rangée de la grille
 
 | Geste CUE | Action |

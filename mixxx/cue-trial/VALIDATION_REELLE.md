@@ -41,7 +41,15 @@ débranchement. Le contrôle préalable a confirmé des liaisons XML identiques 
 Mixxx a rechargé automatiquement le JS. Sur la platine 4 toujours en prélecture,
 un appui court a créé un CUE normal à exactement 0, sans déplacer le curseur ni
 démarrer la lecture. Le maintien l’a supprimé et les quatre platines ont retrouvé
-exactement leur état initial. Le test physique des boutons reste à l’utilisateur.
+exactement leur état initial.
+
+## Validation sur le K3 physique
+
+Le 21 décembre 2026, après installation du correctif, l’utilisateur a testé les
+gestes CUE sur le K3 physique et confirmé : « testé ça fonctionne très bien ».
+La version du commit `dec1475` constitue donc la référence validée pour les
+gestes CUE, en complément des essais MIDI et des tests automatisés.
+Cette confirmation ne vaut pas validation des autres fonctions du mapping.
 
 Les relevés bruts locaux sont conservés dans le dossier ignoré `build/` :
 `live-cue-test.json`, `live-cue-columns.json`, `live-cue-preroll.json` et

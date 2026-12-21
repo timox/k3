@@ -195,7 +195,9 @@ de gestes, la préservation des routes, le décodage SysEx et les relâchements 
 SHIFT malgré un échec d’envoi. La vérification TypeScript utilise les déclarations
 de l’API du Mixxx installé. Les gestes ont ensuite été essayés dans Mixxx avec
 les morceaux chargés par l’utilisateur : voir [le rapport réel](VALIDATION_REELLE.md).
-Le test physique des boutons K3 reste distinct des séquences MIDI envoyées par l’outil.
+Le 21 décembre 2026, l’utilisateur a également testé les gestes CUE sur le K3
+physique et confirmé : « testé ça fonctionne très bien ». Cette version constitue
+la référence validée pour les gestes CUE. Les autres fonctions restent à valider.
 
 Pour retirer ce raccordement, supprimer seulement les routes
 `codex-mixxx-requests` et `codex-mixxx-replies` dans TimoxVasio. Ne pas restaurer

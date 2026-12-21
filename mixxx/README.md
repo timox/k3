@@ -1,5 +1,7 @@
 # Xone:K3 pour Mixxx — point d’entrée
 
+La [notice actuelle](Xone-K3-mapping.html) ouvre la version quatre platines.
+
 La version quatre platines en cours d’essai se trouve dans
 [cue-trial](cue-trial/README.md), avec sa [notice interactive agrandie](cue-trial/Xone-K3-CUE-4.html).
 Elle comprend CUE, transport, boucle/tonalité, EQ, casque et faders volume/vitesse
@@ -18,7 +20,7 @@ Commencer par [l’état des lieux](docs/ETAT_DES_LIEUX.md) avant de modifier le
 | --- | --- | --- |
 | `Mixette-K3.mixxx-pilot_2026-11-04_v1.midi.xml` | Liaisons MIDI et commentaires JSON des gestes | Source principale des affectations et de l’aide |
 | `Mixette-K3.mixxx-pilot.js` | Comportement des callbacks Mixxx | Source du comportement ; dernière définition d’une fonction prioritaire |
-| `Xone-K3-mapping.html` | Aide complète préchargée, générée par build | Ouvrir directement ; ne pas éditer les affectations ici |
+| `Xone-K3-mapping-deux-platines.html` | Aide complète préchargée, générée par build | Ouvrir directement ; ne pas éditer les affectations ici |
 | `help/viewer-template.html` | Modèle du visualiseur et ressources embarquées | Infrastructure de l’aide uniquement |
 | `manifeste-schema-commentaire.json` | Contrat documentaire, version 3 | Format des commentaires ; ce n’est pas une liste de gestes |
 | `MIXXX_K3_MIDI_REFERENCE.md` | Exports et captures MIDI déjà rapportées | Compléter après observation matérielle |
@@ -50,13 +52,13 @@ des 52 repères. Il évalue uniquement les déclarations JS ; il n’appelle pas
 `build` fait les mêmes vérifications et génère :
 
 - la paire XML + JS ;
-- `Xone-K3-mapping.html`, avec le XML de cette livraison intégré et chargé automatiquement ;
+- `Xone-K3-mapping-deux-platines.html`, avec le XML de cette livraison intégré et chargé automatiquement ;
 - `K3-controls.json`, manifeste des commentaires, liaisons et liaisons sans fiche ;
 - `K3-coverage.md`, liste explicite des callbacks restant à documenter ;
 - le contrat `manifeste-schema-commentaire.json` ;
 - `K3-release.json`, empreintes SHA-256 des six autres fichiers.
 
-Ouvrir **Xone-K3-mapping.html** par double-clic. La même aide est aussi dans build.
+Ouvrir **Xone-K3-mapping-deux-platines.html** par double-clic. La même aide est aussi dans build.
 Elle fonctionne sans serveur, se recharge depuis le XML intégré et peut défiler
 pour afficher tous les gestes. Le modèle est isolé dans help/viewer-template.html.
 Les fiches sont maintenant affichées en 16 px, avec une lecture agrandie en

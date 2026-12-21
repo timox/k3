@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 PRESET = 'Mixette-K3.mixxx-pilot_2026-11-04_v1.midi.xml'
 SCRIPT = 'Mixette-K3.mixxx-pilot.js'
-HELP = 'Xone-K3-mapping.html'
+HELP = 'Xone-K3-mapping-deux-platines.html'
 VIEWER = 'help/viewer-template.html'
 SCHEMA = 'manifeste-schema-commentaire.json'
 TEMPLATE = r'(<script type="__bundler/template">)(.*?)(</script>)'
@@ -141,6 +141,7 @@ def build(root=ROOT):
     if not match:
         raise ValueError('Template du visualiseur introuvable')
     template = json.loads(match[2])
+    template = template.replace('Xone:K3 · repères Mixxx', 'ARCHIVE · Xone:K3 · deux platines')
     template = template.replace("Deux platines. Aucune donnée n'est intégrée à la page : importez un fichier XML ou JSON pour afficher les commandes.",
         f'Canal MIDI 1 — deux platines. {len(records)} gestes décrits, '
         f'{len(documented)}/{len(keys)} callbacks documentés sur {len(rows)} liaisons MIDI. '
@@ -244,7 +245,7 @@ def main():
             destination = Path(os.environ['LOCALAPPDATA']) / 'Mixxx' / 'controllers'
         backup = deliver(files, destination)
         print(f'{len(files)} fichiers copiés et vérifiés : {destination}\nSauvegarde : {backup}')
-        print('Recharger le contrôleur dans Mixxx et ouvrir Xone-K3-mapping.html.')
+        print('Recharger le contrôleur historique et ouvrir Xone-K3-mapping-deux-platines.html.')
 
 
 if __name__ == '__main__':

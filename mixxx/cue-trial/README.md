@@ -88,11 +88,16 @@ actions logicielles, pas la bonne association des poussoirs physiques.
 
 ## Notice interactive
 
-Ouvrir `Xone-K3-CUE-4.html` : texte des fiches agrandi, recherche par commande
+Ouvrir `mixxx/Xone-K3-mapping.html` (point d’entrée) ou `Xone-K3-CUE-4.html` : texte des fiches agrandi, recherche par commande
 ou `#repère`, clic sur une fiche ou un repère pour une lecture agrandie.
 Précédent/Suivant parcourt les résultats. La présentation s’adapte au mobile
 et les fiches sont accessibles au clavier. Cette notice décrit les commandes
 effectivement affectées ; les fonctions futures restent signalées comme non affectées.
+Le titre « notice actuelle · quatre platines » distingue cette version de
+`Xone-K3-mapping-deux-platines.html`, conservée comme archive. Les mentions
+A-SCRUB, B-TONE et l’ancien fonctionnement à deux platines appartiennent à cette
+archive, pas au preset courant. Les douze EQ et les boutons de modes/casque
+sont regroupés par rangée et colonne, sans l’ancien groupe « Effets ».
 
 ## Égalisation, casque et faders
 
@@ -140,7 +145,7 @@ Contrôleur K3 désactivé dans Mixxx pendant la copie :
 python mixxx/cue-trial/build.py --deliver
 ```
 
-La commande reconstruit les sept fichiers, utilise la sauvegarde et la comparaison
+La commande reconstruit les huit fichiers (dont le point d’entrée de la notice), utilise la sauvegarde et la comparaison
 des octets du workflow existant et conserve les fichiers du preset principal.
 Puis choisir le preset d’essai et réactiver le contrôleur. Pour revenir en arrière,
 sélectionner le preset principal. Ne pas activer les deux mappings sur le même port.

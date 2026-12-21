@@ -14,6 +14,8 @@ spec.loader.exec_module(w)
 
 class WorkflowTests(unittest.TestCase):
     def test_real_sources_and_embedded_help(self):
+        self.assertEqual(w.HELP, 'Xone-K3-mapping-deux-platines.html')
+        self.assertIn('url=cue-trial/Xone-K3-CUE-4.html', (ROOT / 'Xone-K3-mapping.html').read_text(encoding='utf8'))
         files = w.build(ROOT)
         manifest = json.loads(files['K3-controls.json'])
         self.assertEqual({c['physicalNumber'] for c in manifest['controls']}, set(range(1, 53)))

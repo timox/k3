@@ -1,5 +1,26 @@
 # Essai réel des gestes CUE — 21 décembre 2026
 
+## Correction du point d’entrée de la notice
+
+La capture utilisateur montrait l’ancienne aide deux platines : A-SCRUB, B-TONE,
+ENC-B dédié à la longueur de boucle et actions Play différentes. Le fichier
+`mixxx/Xone-K3-mapping.html` ouvre maintenant la notice actuelle quatre platines.
+L’aide historique est conservée dans `Xone-K3-mapping-deux-platines.html`, avec
+un titre ARCHIVE, et sa génération ne peut plus écraser le point d’entrée courant.
+La livraison du preset courant comprend également le point d’entrée adapté au
+dossier controllers, soit huit fichiers au total.
+
+La notice actuelle regroupe les douze EQ, les boutons des trois rangées et
+les quatre faders correctement ; l’ancien groupe « Effets · trois slots par
+platine » est retiré de cette version. Les 52 repères apparaissent chacun dans
+un seul groupe. La fiche du mode fader affiche appui normal et SHIFT + retour
+au volume ensemble ; SHIFT décrit aussi ses autres fonctions.
+
+Vérification réelle dans Chromium : le point d’entrée redirige vers la bonne
+page, le titre indique quatre platines, aucun A-SCRUB n’est affiché et le clic
+sur la fiche du mode fader montre les deux gestes, dont la sortie explicite.
+Tests de génération et de l’aide historique réussis. Aucun code de mapping modifié.
+
 ## Sortie explicite du mode vitesse vers le volume
 
 À la demande de l’utilisateur, SHIFT + appui sur le bouton supérieur de rangée 2

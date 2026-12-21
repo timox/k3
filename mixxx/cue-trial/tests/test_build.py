@@ -1,6 +1,7 @@
 import hashlib
 import importlib.util
 import json
+import re
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
@@ -12,6 +13,18 @@ spec.loader.exec_module(b)
 
 
 class CueBuildTests(unittest.TestCase):
+    def test_default_notice_opens_current_version_and_groups_cover_four_columns(self):
+        files = b.build()
+        self.assertIn(b'Xone-K3-CUE-4.html', files['Xone-K3-mapping.html'])
+        template = json.loads(re.search(b.workflow.TEMPLATE, files[b.HELP].decode(), re.S)[2])
+        groups = json.loads(re.search(r'const GROUPS = (.*?);', template, re.S)[1])
+        numbers = [n for group in groups for n in group['nums']]
+        self.assertEqual(sorted(numbers), list(range(1, 53)))
+        eq = next(group for group in groups if group['title'] == 'Égalisation · quatre colonnes')
+        self.assertEqual(len(eq['nums']), 12)
+        self.assertNotIn('Effets · trois slots par platine', template)
+        self.assertIn('SHIFT + appui : quitte explicitement', template)
+
     def test_upper_encoders_use_verified_export_addresses(self):
         files = b.build()
         rows = ET.fromstring(files[b.PRESET]).findall('.//controls/control')
@@ -47,8 +60,8 @@ class CueBuildTests(unittest.TestCase):
         self.assertTrue(all(int(c.findtext('status'), 0) & 15 == 0 for c in rows if c not in diagnostics))
         records = json.loads(files['K3-CUE-controls.json'])['controls']
         self.assertEqual({r['physicalNumber'] for r in records}, set(range(1, 53)))
-        self.assertIn(b'ESSAI CUE', files[b.HELP])
-        self.assertEqual(len(files), 7)
+        self.assertTrue(b'notice actuelle' in files[b.HELP])
+        self.assertEqual(len(files), 8)
         for name, digest in json.loads(files['K3-CUE-release.json'])['files'].items():
             self.assertEqual(hashlib.sha256(files[name]).hexdigest(), digest)
 

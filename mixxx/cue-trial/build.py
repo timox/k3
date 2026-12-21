@@ -79,7 +79,7 @@ def build():
         ]:
             control(0, 'Switch', idx + row * 4, grid[row][d - 1], f'{name} · platine {d}', text, f'row{row}deck{d}')
     for layer in range(3):
-        control(layer, 'Switch', 29, 37, 'SHIFT', 'maintenir pour le CUE précédent ; relâcher pour revenir au geste normal.', 'shift')
+        control(layer, 'Switch', 29, 37, 'SHIFT', 'maintenir pour les gestes secondaires : double CUE précédent ; appui encodeur supérieur pour basculer boucle/tonalité ; appui bouton supérieur rangée 2 pour revenir au volume ; appui Sync pour basculer leader. Relâcher pour les gestes normaux.', 'shift')
         control(layer, 'Switch', 28, 36, 'LAYER', 'transition matérielle : annule les gestes CUE en attente. Seule la couche Base est affectée dans cet essai.', 'layer')
     for number, index, callback, title, text, gesture in [
         (34, 4, 'tree', 'Dossiers', 'rotation : parcourt les dossiers.', 'turn'),
@@ -117,15 +117,29 @@ def build():
     outer = (MIXXX / 'help/viewer-template.html').read_text(encoding='utf8')
     match = re.search(workflow.TEMPLATE, outer, re.S)
     template = json.loads(match[2])
-    template = template.replace('Xone:K3 · repères Mixxx', 'Xone:K3 · ESSAI CUE quatre platines')
+    template = template.replace('Xone:K3 · repères Mixxx', 'Xone:K3 · notice actuelle · quatre platines')
+    groups = [
+        dict(col='left', title='Encodeurs supérieurs · quatre colonnes', nums=[1, 2, 3, 4]),
+        dict(col='left', title='Égalisation · quatre colonnes', nums=[5, 38, 41, 8, 6, 39, 42, 9, 7, 40, 43, 10]),
+        dict(col='left', title='Boutons supérieurs · rangée 1 · non affectés', nums=[11, 44, 46, 14]),
+        dict(col='left', title='Boutons supérieurs · rangée 2 · volume / vitesse', nums=[12, 45, 47, 15]),
+        dict(col='left', title='Boutons supérieurs · rangée 3 · casque', nums=[13, 17, 48, 16]),
+        dict(col='right', title='Faders · quatre colonnes', nums=[18, 19, 20, 21]),
+        dict(col='right', title='Grille · CUE / Play-Pause / Sync / Load', nums=[n for row in grid for n in row]),
+        dict(col='right', title='Navigation / LAYER / SHIFT', nums=[34, 35, 36, 37]),
+    ]
+    template = re.sub(r'const GROUPS = .*?;', lambda _: 'const GROUPS = ' + json.dumps(groups, ensure_ascii=False) + ';', template, count=1, flags=re.S)
+    template = re.sub(r'const FX_NUMS = .*?;', 'const FX_NUMS = new Set([]);', template, count=1)
     template = template.replace("Deux platines. Aucune donnée n'est intégrée à la page : importez un fichier XML ou JSON pour afficher les commandes.", 'Couche Base, canal 1, colonnes 1–4 = platines 1–4. CUE, navigation, boucle/tonalité, EQ, casque et volume/vitesse avec reprise de position. Boutons supérieurs rangée 1 et couches Effets/Hotcues non affectés. Encodeurs : appui boucle, rotation longueur, SHIFT + appui mode tonalité.')
     template = template.replace("'xoneK3Mapping.loadedData'", "'xoneK3CueTrial.loadedData'")
     start = template.index('    try {\n      const saved = localStorage.getItem(STORAGE_KEY);')
     end = template.index('    this._onResize', start)
     template = template[:start] + '    this.applyParsed("Essai CUE quatre platines", ' + workflow.encoded(json.dumps(dict(controls=records), ensure_ascii=False)) + ', true);\n' + template[end:]
     html = outer[:match.start(2)] + workflow.encoded(template) + outer[match.end(2):]
+    html = html.replace('<title>Bundled Page</title>', '<title>Xone K3 · notice actuelle · quatre platines</title>', 1)
     html = '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'
     files = {PRESET: xml, SCRIPT: script, HELP: html.encode('utf8'),
+             'Xone-K3-mapping.html': ('<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' + HELP + '"><title>Notice actuelle K3 · quatre platines</title><p><a href="' + HELP + '">Ouvrir la notice actuelle quatre platines</a></p></html>\n').encode('utf8'),
              'K3-CUE-controls.json': (json.dumps(dict(controls=records), ensure_ascii=False, indent=2) + '\n').encode('utf8'),
              'K3-CUE-schema.json': (MIXXX / 'manifeste-schema-commentaire.json').read_bytes(),
              'K3-CUE-README.md': (ROOT / 'README.md').read_bytes()}

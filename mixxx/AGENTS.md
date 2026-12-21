@@ -14,8 +14,10 @@
   et lire docs/MODIFIERS_MIXXX.md avant de modifier un geste conditionnel.
 - Depuis ce dossier : `python -m unittest discover -s tests -v`, puis
   `node --test tests/mapping-help.test.cjs` et `python tools/workflow.py build`.
-  Ouvrir Xone-K3-mapping.html (généré, préchargé) et regarder
+  Ouvrir Xone-K3-mapping-deux-platines.html (historique généré, préchargé) et regarder
   build/K3-coverage.md. Toute nouvelle fonction ou fonction modifiée doit être documentée.
+- `Xone-K3-mapping.html` est le point d’entrée vers la notice actuelle quatre
+  platines dans cue-trial. Ne pas l’écraser avec la notice historique deux platines.
 - Le modèle du visualiseur est help/viewer-template.html. Ne pas éditer le HTML
   généré à la racine. Les 52 repères et tous les callbacks doivent être documentés ;
   build refuse les oublis. Un contrôle sans liaison a mappingStatus=unmapped et bindings=[].

@@ -27,9 +27,10 @@ class SkinOrderTests(unittest.TestCase):
             channels = root.findall('Template')
             self.assertEqual([x.findtext('SetVariable') for x in channels], ['1', '2', '3', '4'])
             self.assertEqual([x.findall('SetVariable')[1].text for x in channels], ['style1', 'style2', 'style3', 'style4'])
-            self.assertIn(b'skins:LateNight1234/mixer.xml', files['skin.xml'])
+            self.assertIn(b'skin:mixer.xml', files['skin.xml'])
             self.assertIn(b'skins:LateNight/decks/deck.xml', files['skin.xml'])
-            self.assertIn(b'skins:LateNight1234/mixer/mixer_4decks.xml', files['mixer.xml'])
+            self.assertIn(b'skin:mixer/mixer_4decks.xml', files['mixer.xml'])
+            self.assertFalse(any(b'skins:LateNight1234/' in data for data in files.values()))
             self.assertEqual(path.read_bytes(), before)
             path.write_text('<Template/>')
             with self.assertRaises(ValueError):

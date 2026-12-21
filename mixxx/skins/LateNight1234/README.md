@@ -17,6 +17,12 @@ Il faut donc conserver ce thème de base. La disposition des panneaux de
 platines et des formes d’onde n’est pas remaniée ; seul le mélangeur central
 quatre voies change d’ordre. Le mode deux platines reste celui de LateNight.
 
+Les deux redirections utilisent `skin:` pour les fichiers de cette variante
+personnelle ; `skins:LateNight/…` reste réservé aux ressources du thème officiel.
+La première installation utilisait `skins:LateNight1234/…`, que Mixxx ne résolvait
+pas dans le dossier utilisateur : le journal signalait un mélangeur introuvable.
+Ces références ont été corrigées, et le test vérifie l’emploi de `skin:`.
+
 Ces trois XML sont générés depuis le LateNight installé et suivis dans Git.
 Depuis la racine du dépôt, sous Windows :
 

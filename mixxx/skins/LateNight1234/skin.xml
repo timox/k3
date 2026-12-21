@@ -490,7 +490,7 @@
                           <SizePolicy>me,max</SizePolicy>
                           <Children>
                             <Template src="skins:LateNight/decks/decks_left.xml"/>
-                            <Template src="skins:LateNight1234/mixer.xml"/>
+                            <Template src="skin:mixer.xml"/>
                             <Template src="skins:LateNight/decks/decks_right.xml"/>
                           </Children>
                         </WidgetGroup>

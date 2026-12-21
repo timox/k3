@@ -24,8 +24,8 @@ def build(source=SOURCE):
     texts[paths[2]] = re.sub(pattern, lambda _: next(ordered), texts[paths[2]], flags=re.S)
     for name, old, new in [
         ('skin.xml', '<title>LateNight</title>', f'<title>{NAME}</title>'),
-        ('skin.xml', 'skins:LateNight/mixer.xml', f'skins:{NAME}/mixer.xml'),
-        ('mixer.xml', 'skins:LateNight/mixer/mixer_4decks.xml', f'skins:{NAME}/mixer/mixer_4decks.xml'),
+        ('skin.xml', 'skins:LateNight/mixer.xml', 'skin:mixer.xml'),
+        ('mixer.xml', 'skins:LateNight/mixer/mixer_4decks.xml', 'skin:mixer/mixer_4decks.xml'),
     ]:
         if texts[name].count(old) != 1:
             raise ValueError(f'Référence LateNight inattendue dans {name} : {old}')

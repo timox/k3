@@ -147,7 +147,7 @@ MixetteK3CueTrial.fader = function(d, v) {
 };
 MixetteK3CueTrial.faderMode = function(d, v, s) {
     if (!MixetteK3CueTrial.pressed(v, s)) return;
-    MixetteK3CueTrial.faderRate[d - 1] = !MixetteK3CueTrial.faderRate[d - 1];
+    MixetteK3CueTrial.faderRate[d - 1] = !MixetteK3CueTrial.shifted && !MixetteK3CueTrial.faderRate[d - 1];
     var g = MixetteK3CueTrial.group(d);
     engine.softTakeoverIgnoreNextValue(g, 'volume');
     engine.softTakeoverIgnoreNextValue(g, 'rate');

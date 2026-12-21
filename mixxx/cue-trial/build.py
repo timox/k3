@@ -58,7 +58,9 @@ def build():
         control(0, 'Analogue', 11 + d, 17 + d, f'Volume / vitesse · platine {d}',
                 'déplacement : volume par défaut, vitesse si le switch de la rangée supérieure 2 est ON. Reprise de position native sur les deux valeurs, au changement de mode et après modification externe. Vitesse centrée au milieu, plage définie par Mixxx. SHIFT sans effet.', f'fader{d}', 'move')
         control(0, 'Switch', 3 + d, [12, 45, 47, 15][d - 1], f'Mode du fader · platine {d}',
-                'appui : bascule indépendamment OFF = volume, ON = vitesse. Réarme la reprise de position des deux valeurs ; relâchement ignoré. Volume au chargement du preset. SHIFT sans effet.', f'faderMode{d}')
+                'appui sans SHIFT : bascule indépendamment OFF = volume, ON = vitesse. Réarme la reprise de position des deux valeurs ; relâchement ignoré. Volume au chargement du preset.', f'faderMode{d}')
+        control(0, 'Switch', 3 + d, [12, 45, 47, 15][d - 1], f'Retour volume · platine {d}',
+                'SHIFT + appui : quitte explicitement le mode vitesse et force le fader au volume, même si le volume est déjà actif. Réarme la reprise de position pour éviter un saut ; relâchement ignoré. Aucun changement de la valeur du tempo.', f'faderMode{d}', modifiers=['SHIFT'])
         control(0, 'Switch', 7 + d, [13, 17, 48, 16][d - 1], f'Casque / PFL · platine {d}',
                 'appui : active/désactive la préécoute casque de cette platine ; relâchement ignoré. SHIFT sans effet.', f'pfl{d}')
         idx = 11 + d

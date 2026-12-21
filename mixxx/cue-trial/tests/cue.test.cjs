@@ -79,6 +79,26 @@ test('four volume/rate faders switch independently and rearm native pickup on bo
     assert.deepEqual(Array.from(f.k.faderRate), [true, false, false, false]);
 });
 
+test('SHIFT plus fader-mode button always exits to volume, even if volume is already active', () => {
+    const f = fixture();
+    for (let d = 1; d <= 4; d++) {
+        f.k.shift(0, 15, 127, 0x90);
+        f.k['faderMode' + d](0, 43 + d, 127, 0x90);
+        assert.equal(f.k.faderRate[d - 1], false);
+        f.k.shift(0, 15, 0, 0x80);
+        f.k['faderMode' + d](0, 43 + d, 127, 0x90);
+        assert.equal(f.k.faderRate[d - 1], true);
+        f.k.shift(0, 15, 127, 0x90);
+        f.k['faderMode' + d](0, 43 + d, 127, 0x90);
+        f.k['faderMode' + d](0, 43 + d, 0, 0x80);
+        assert.equal(f.k.faderRate[d - 1], false);
+        assert.deepEqual(f.ignored.slice(-2), [[`[Channel${d}]`, 'volume'], [`[Channel${d}]`, 'rate']]);
+        f.k['fader' + d](0, 15 + d, 90);
+        assert.deepEqual(f.calls.at(-1), [`[Channel${d}]`, 'volume', 90 / 127]);
+        f.k.shift(0, 15, 0, 0x80);
+    }
+});
+
 test('upper pots address high/mid/low EQ with pickup and PFL only toggles on presses', () => {
     const f = fixture();
     for (let d = 1; d <= 4; d++) {

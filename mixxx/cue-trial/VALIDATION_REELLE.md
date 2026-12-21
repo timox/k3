@@ -1,5 +1,21 @@
 # Essai réel des gestes CUE — 21 décembre 2026
 
+## Sortie explicite du mode vitesse vers le volume
+
+À la demande de l’utilisateur, SHIFT + appui sur le bouton supérieur de rangée 2
+force maintenant le retour au volume de cette colonne. L’appui sans SHIFT garde
+la bascule volume/vitesse. La sortie explicite ne modifie pas le tempo du morceau
+et réarme la reprise de position ; le fader doit rejoindre le volume affiché
+avant de le modifier.
+
+Le test automatisé vérifie les quatre colonnes, la répétition du geste lorsque
+le volume est déjà actif et le réarmement des deux cibles. Le correctif a été
+livré par rechargement automatique du JS, avec liaisons XML inchangées.
+Dans Mixxx, les quatre colonnes ont ensuite été passées en vitesse puis sorties
+avec SHIFT, et un deuxième SHIFT + appui les a laissées au volume. Volumes,
+tempos, EQ, casques et CUE sont inchangés. Relevés :
+`build/live-explicit-volume-exit.json`. Le geste physique reste à confirmer.
+
 ## Correction après essai physique des commandes supérieures
 
 Le retour utilisateur « rien ne passe au-delà des boutons en bas » a révélé

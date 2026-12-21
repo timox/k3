@@ -102,6 +102,8 @@ effectivement affectées ; les fonctions futures restent signalées comme non af
   Notes 40–43, appui pour basculer, relâchement ignoré.
 - Boutons supérieurs, rangée 2 : interrupteur logiciel indépendant par colonne ;
   ON affecte le fader à la vitesse, OFF au volume de la même platine ; notes 44–47.
+  **SHIFT + appui force le retour au volume**, même si celui-ci est déjà actif.
+  Ce geste quitte le mode vitesse sans remettre le tempo du morceau à zéro.
 - Faders : colonnes 1–4 pour les platines 1–4. Reprise de position requise pour
   le volume comme pour la vitesse, au changement de mode et après une modification
   externe : aucun changement tant que le fader n’a pas rejoint la valeur Mixxx.
@@ -112,7 +114,8 @@ de mode réarme les deux cibles avec `softTakeoverIgnoreNextValue`.
 Un fader éloigné de la valeur Mixxx ne produit donc pas de changement immédiat :
 le déplacer doucement jusqu’à rejoindre la position affichée. Le réglage de
 vitesse est centré au milieu et respecte la plage de tempo configurée dans Mixxx.
-Le preset démarre en mode volume ; SHIFT ne change pas ces commandes. Les
+Le preset démarre en mode volume. SHIFT + bouton rangée 2 est la sortie explicite
+vers le volume ; SHIFT ne change pas les gestes des faders, de l’EQ et du casque. Les
 changements de piste et de couche réarment la reprise, et les changements
 externes sont pris en charge par la reprise native.
 

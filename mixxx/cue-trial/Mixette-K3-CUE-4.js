@@ -2,7 +2,17 @@ var MixetteK3CueTrial = {};
 MixetteK3CueTrial.states = [];
 MixetteK3CueTrial.connections = [];
 MixetteK3CueTrial.shifted = false;
+MixetteK3CueTrial.faderRate = [false, false, false, false];
 MixetteK3CueTrial.group = function(d) { return '[Channel' + d + ']'; };
+MixetteK3CueTrial.eqGroup = function(d) { return '[EqualizerRack1_[Channel' + d + ']_Effect1]'; };
+MixetteK3CueTrial.centered = function(v) { return v <= 64 ? v / 128 : 0.5 + (v - 64) / 126; };
+MixetteK3CueTrial.pickupTargets = function(d) {
+    var g = MixetteK3CueTrial.group(d), eq = MixetteK3CueTrial.eqGroup(d);
+    return [[g, 'volume'], [g, 'rate'], [eq, 'parameter1'], [eq, 'parameter2'], [eq, 'parameter3']];
+};
+MixetteK3CueTrial.rearmPickup = function(d) {
+    MixetteK3CueTrial.pickupTargets(d).forEach(function(t) {engine.softTakeoverIgnoreNextValue(t[0], t[1]);});
+};
 MixetteK3CueTrial.pressed = function(v, s) { return (s & 0xF0) === 0x90 && v > 0; };
 MixetteK3CueTrial.pulse = function(g, key) { engine.setValue(g, key, 1); engine.setValue(g, key, 0); };
 MixetteK3CueTrial.reset = function(d) {
@@ -15,9 +25,13 @@ MixetteK3CueTrial.reset = function(d) {
 };
 MixetteK3CueTrial.init = function() {
     MixetteK3CueTrial.shifted = false;
+    MixetteK3CueTrial.faderRate = [false, false, false, false];
     [1, 2, 3, 4].forEach(function(d) {
         MixetteK3CueTrial.reset(d);
-        var connection = engine.makeConnection(MixetteK3CueTrial.group(d), 'track_loaded', function() { MixetteK3CueTrial.reset(d); });
+        MixetteK3CueTrial.pickupTargets(d).forEach(function(t) {engine.softTakeover(t[0], t[1], true);});
+        var connection = engine.makeConnection(MixetteK3CueTrial.group(d), 'track_loaded', function() {
+            MixetteK3CueTrial.reset(d); MixetteK3CueTrial.rearmPickup(d);
+        });
         if (connection) MixetteK3CueTrial.connections.push(connection);
         else console.warn('K3 CUE : connexion impossible pour la platine ' + d + ', vérifier les quatre platines.');
     });
@@ -103,7 +117,7 @@ MixetteK3CueTrial.cue = function(d, v, s) {
 MixetteK3CueTrial.shift = function(c, n, v, s) { MixetteK3CueTrial.shifted = MixetteK3CueTrial.pressed(v, s); };
 MixetteK3CueTrial.layer = function(c, n, v, s) {
     if (!MixetteK3CueTrial.pressed(v, s)) return;
-    [1, 2, 3, 4].forEach(MixetteK3CueTrial.reset);
+    [1, 2, 3, 4].forEach(function(d) {MixetteK3CueTrial.reset(d); MixetteK3CueTrial.rearmPickup(d);});
     MixetteK3CueTrial.shifted = false;
 };
 MixetteK3CueTrial.transport = function(d, row, v, s) {
@@ -126,6 +140,25 @@ MixetteK3CueTrial.loopPush = function(d, v, s) {
         if (!(engine.getValue(g, 'beatloop_size') > 0)) engine.setValue(g, 'beatloop_size', 4);
         MixetteK3CueTrial.pulse(g, 'beatloop_activate');
     }
+};
+MixetteK3CueTrial.fader = function(d, v) {
+    var rateMode = MixetteK3CueTrial.faderRate[d - 1];
+    engine.setParameter(MixetteK3CueTrial.group(d), rateMode ? 'rate' : 'volume', rateMode ? MixetteK3CueTrial.centered(v) : v / 127);
+};
+MixetteK3CueTrial.faderMode = function(d, v, s) {
+    if (!MixetteK3CueTrial.pressed(v, s)) return;
+    MixetteK3CueTrial.faderRate[d - 1] = !MixetteK3CueTrial.faderRate[d - 1];
+    var g = MixetteK3CueTrial.group(d);
+    engine.softTakeoverIgnoreNextValue(g, 'volume');
+    engine.softTakeoverIgnoreNextValue(g, 'rate');
+};
+MixetteK3CueTrial.pot = function(d, row, v) {
+    engine.setParameter(MixetteK3CueTrial.eqGroup(d), 'parameter' + (3 - row), MixetteK3CueTrial.centered(v));
+};
+MixetteK3CueTrial.pfl = function(d, v, s) {
+    if (!MixetteK3CueTrial.pressed(v, s)) return;
+    var g = MixetteK3CueTrial.group(d);
+    engine.setValue(g, 'pfl', engine.getValue(g, 'pfl') ? 0 : 1);
 };
 MixetteK3CueTrial.loopTurn = function(d, v) {
     var delta = v < 64 ? v : v - 128, g = MixetteK3CueTrial.group(d);
@@ -165,6 +198,9 @@ MixetteK3CueTrial.report = function(c, n, v, s) {
         state.decks.push({deck: d, loaded: engine.getValue(g, 'track_loaded'), playing: engine.getValue(g, 'play'),
             position: engine.getValue(g, 'playposition'), samples: engine.getValue(g, 'track_samples'), selected: MixetteK3CueTrial.selection(d), cues: cues,
             keyMode: MixetteK3CueTrial.states[d - 1].keyMode, pitch: engine.getValue(g, 'pitch_adjust'),
+            faderMode: MixetteK3CueTrial.faderRate[d - 1] ? 'rate' : 'volume', volume: engine.getValue(g, 'volume'),
+            rate: engine.getValue(g, 'rate'), pfl: engine.getValue(g, 'pfl'),
+            eq: [3, 2, 1].map(function(band) {return engine.getValue(MixetteK3CueTrial.eqGroup(d), 'parameter' + band);}),
             loop: {enabled: engine.getValue(g, 'loop_enabled'), size: engine.getValue(g, 'beatloop_size'),
                 start: engine.getValue(g, 'loop_start_position'), end: engine.getValue(g, 'loop_end_position')}});
     });
@@ -175,6 +211,12 @@ MixetteK3CueTrial.report = function(c, n, v, s) {
     console.log('K3_CUE_STATE ' + text);
 };
 [1, 2, 3, 4].forEach(function(d) {
+    MixetteK3CueTrial['fader' + d] = function(c, n, v) { MixetteK3CueTrial.fader(d, v); };
+    MixetteK3CueTrial['faderMode' + d] = function(c, n, v, s) { MixetteK3CueTrial.faderMode(d, v, s); };
+    MixetteK3CueTrial['pfl' + d] = function(c, n, v, s) { MixetteK3CueTrial.pfl(d, v, s); };
+    [0, 1, 2].forEach(function(row) {
+        MixetteK3CueTrial['pot' + row + 'deck' + d] = function(c, n, v) { MixetteK3CueTrial.pot(d, row, v); };
+    });
     MixetteK3CueTrial['loopPush' + d] = function(c, n, v, s) { MixetteK3CueTrial.loopPush(d, v, s); };
     MixetteK3CueTrial['loopTurn' + d] = function(c, n, v) { MixetteK3CueTrial.loopTurn(d, v); };
     MixetteK3CueTrial['cue' + d] = function(c, n, v, s) { MixetteK3CueTrial.cue(d, v, s); };

@@ -1,5 +1,24 @@
 # Essai réel des gestes CUE — 21 décembre 2026
 
+## Correction après essai physique des commandes supérieures
+
+Le retour utilisateur « rien ne passe au-delà des boutons en bas » a révélé
+deux omissions : les poussoirs des encodeurs avaient été liés aux SwitchIndex
+0–3 (notes 48–51), au lieu de 30–33 (notes 52–55), et les commandes EQ, casque
+et faders approuvées n’étaient pas encore transposées. Les essais MIDI précédents
+validaient donc les actions logicielles des poussoirs, mais pas leur association
+physique. Le test de construction vérifie maintenant les bonnes notes et les
+adresses de toutes les nouvelles commandes.
+
+Le preset est complété : EQ aigus/médiums/graves sur CC 4–15, faders CC 16–19,
+switches volume/vitesse notes 44–47, casque notes 40–43. CC16 est bien le fader
+de gauche, précisé par l’utilisateur. Volume, vitesse et EQ utilisent la reprise
+native Mixxx ; le changement de mode réarme volume et vitesse. La valeur MIDI
+64 représente exactement le centre pour tempo et EQ.
+
+Tests automatisés et vérification TypeScript effectués ; les nouvelles liaisons
+doivent être rechargées dans Mixxx avant les essais réels de cette correction.
+
 Essai dans Mixxx avec les morceaux chargés par l’utilisateur, lecture autorisée
 et son coupé par l’utilisateur. Commandes envoyées via TimoxVasio Gr 1 → Gr 5 ;
 chaque résultat est vérifié par réponse MIDI SysEx corrélée. Il s’agit du vrai

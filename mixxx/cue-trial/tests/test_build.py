@@ -17,9 +17,16 @@ class CueBuildTests(unittest.TestCase):
         rows = ET.fromstring(files[b.PRESET]).findall('.//controls/control')
         for deck in range(1, 5):
             for callback, expected in [(f'loopTurn{deck}', {(0xB0, deck - 1)}),
-                                       (f'loopPush{deck}', {(0x90, 47 + deck), (0x80, 47 + deck)})]:
+                                       (f'loopPush{deck}', {(0x90, 51 + deck), (0x80, 51 + deck)}),
+                                       (f'fader{deck}', {(0xB0, 15 + deck)}),
+                                       (f'faderMode{deck}', {(0x90, 43 + deck), (0x80, 43 + deck)}),
+                                       (f'pfl{deck}', {(0x90, 39 + deck), (0x80, 39 + deck)})]:
                 self.assertEqual({(int(c.findtext('status'), 0), int(c.findtext('midino'), 0))
                                   for c in rows if c.findtext('key') == 'MixetteK3CueTrial.' + callback}, expected)
+            for row in range(3):
+                self.assertEqual({(int(c.findtext('status'), 0), int(c.findtext('midino'), 0))
+                                  for c in rows if c.findtext('key') == f'MixetteK3CueTrial.pot{row}deck{deck}'},
+                                 {(0xB0, 3 + row * 4 + deck)})
 
     def test_hot_reload_accepts_comment_changes_and_rejects_midi_binding_changes(self):
         original = '<MixxxControllerPreset><!-- old --><control><status>0x90</status><midino>36</midino></control></MixxxControllerPreset>'

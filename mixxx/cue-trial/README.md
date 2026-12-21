@@ -42,8 +42,8 @@ du bouton LAYER et les transitions réelles restent à confirmer sur le matérie
 - SHIFT est reconnu dans les trois couches, mais la grille et la navigation de
   cet essai ne sont affectées que dans la couche Base.
 
-Les potentiomètres, les boutons supérieurs hors encodeurs, les faders, les effets et la couche Hotcues ne sont pas
-transposés dans cet essai ciblé. Aucun retour LED logiciel n’est ajouté ; les
+Les boutons supérieurs de la rangée 1, les effets et la couche Hotcues ne sont pas
+transposés. Les autres commandes approuvées sont maintenant affectées. Aucun retour LED logiciel n’est ajouté ; les
 couleurs matérielles ne prouvent pas l’état des CUE. L’aide HTML décrit les 52 positions.
 
 ## Encodeurs supérieurs : boucle et tonalité
@@ -70,14 +70,14 @@ sélectionnée ; une boucle manuelle de longueur différente doit être recréé
 avec cet encodeur. Redimensionner une boucle sauvegardée peut modifier sa
 longueur enregistrée, conformément au [fonctionnement Mixxx](https://manual.mixxx.org/2.6/en/chapters/appendix/mixxx_controls).
 
-Les liaisons ajoutées sont CC 0–3 et notes 48–51, canal 1, extraites de
+Les liaisons sont CC 0–3 et notes **52–55**, canal 1, extraites de
 `maptrakktor.xml`. Leur ajout modifie le XML : le preset doit être rechargé une
 fois dans Mixxx. Les gestes CUE déjà validés restent inchangés. Après cette
-reprise, les quatre colonnes ont été vérifiées par MIDI dans Mixxx : longueur,
-mode tonalité et montée/descente d’un demi-ton. Sur la platine 1, création,
-doublement, réduction et désactivation de boucle ont été vérifiés à l’arrêt,
-sans déplacer le curseur ni toucher les CUE. L’essai des encodeurs physiques
-reste à effectuer.
+reprise, les fonctions ont été vérifiées par MIDI dans Mixxx, mais les poussoirs
+étaient initialement liés par erreur aux notes 48–51 (boutons supérieurs rangée 1).
+Leur correction aux notes 52–55 doit être vérifiée après rechargement du XML,
+puis par un essai des encodeurs physiques. Les essais antérieurs vérifient les
+actions logicielles, pas la bonne association des poussoirs physiques.
 
 ## Notice interactive
 
@@ -87,17 +87,30 @@ Précédent/Suivant parcourt les résultats. La présentation s’adapte au mobi
 et les fiches sont accessibles au clavier. Cette notice décrit les commandes
 effectivement affectées ; les fonctions futures restent signalées comme non affectées.
 
-## Affectations approuvées pour la suite
+## Égalisation, casque et faders
 
-- Potentiomètres : rangées 1, 2 et 3 approuvées par l’utilisateur.
+- Potentiomètres : rangée 1 = aigus, rangée 2 = médiums, rangée 3 = graves,
+  une colonne par platine ; CC 4–7, 8–11 et 12–15 respectivement.
 - Boutons supérieurs, rangée 3 : préécoute casque (PFL), une platine par colonne.
+  Notes 40–43, appui pour basculer, relâchement ignoré.
 - Boutons supérieurs, rangée 2 : interrupteur logiciel indépendant par colonne ;
-  ON affecte le fader à la vitesse, OFF au volume de la même platine.
+  ON affecte le fader à la vitesse, OFF au volume de la même platine ; notes 44–47.
 - Faders : colonnes 1–4 pour les platines 1–4. Reprise de position requise pour
   le volume comme pour la vitesse, au changement de mode et après une modification
   externe : aucun changement tant que le fader n’a pas rejoint la valeur Mixxx.
 
-Ces affectations ne sont pas encore exécutées par ce preset d’essai.
+CC 16 = fader gauche, puis 17, 18 et 19 vers la droite. Le script utilise la
+reprise native `engine.softTakeover` pour volume, vitesse et EQ ; le changement
+de mode réarme les deux cibles avec `softTakeoverIgnoreNextValue`.
+Un fader éloigné de la valeur Mixxx ne produit donc pas de changement immédiat :
+le déplacer doucement jusqu’à rejoindre la position affichée. Le réglage de
+vitesse est centré au milieu et respecte la plage de tempo configurée dans Mixxx.
+Le preset démarre en mode volume ; SHIFT ne change pas ces commandes. Les
+changements de piste et de couche réarment la reprise, et les changements
+externes sont pris en charge par la reprise native.
+
+Ces affectations sont implémentées et testées automatiquement ; leur validation
+réelle après rechargement des nouvelles liaisons XML reste à effectuer.
 
 ## Construire et installer
 

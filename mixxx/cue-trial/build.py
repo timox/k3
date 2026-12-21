@@ -47,10 +47,20 @@ def build():
     for d in range(1, 5):
         control(0, 'Encoder', d - 1, d, f'Boucle / tonalité · platine {d}',
                 'rotation relative : en mode boucle, longueur par puissances de deux entre ¼ et 512 temps ; adapte une boucle active correspondant à la longueur sélectionnée. En mode tonalité, ±1 demi-ton par cran, sans changer le tempo.', f'loopTurn{d}', 'turn')
-        control(0, 'Switch', d - 1, d, f'Boucle · platine {d}',
+        control(0, 'Switch', 29 + d, d, f'Boucle · platine {d}',
                 'appui sans SHIFT : démarre une boucle à la position actuelle avec la longueur sélectionnée (4 temps si aucune longueur disponible), ou désactive la boucle active ; conserve lecture/pause, même en mode tonalité.', f'loopPush{d}')
-        control(0, 'Switch', d - 1, d, f'Mode tonalité · platine {d}',
+        control(0, 'Switch', 29 + d, d, f'Mode tonalité · platine {d}',
                 'SHIFT + appui : bascule boucle / tonalité pour cette colonne, sans activer de boucle ni changer la tonalité. Retour au mode boucle au changement de piste ou de couche et au rechargement du script.', f'loopPush{d}', modifiers=['SHIFT'])
+        for row, band in enumerate(['aigus', 'médiums', 'graves']):
+            physical = [[5, 38, 41, 8], [6, 39, 42, 9], [7, 40, 43, 10]][row][d - 1]
+            control(0, 'Analogue', row * 4 + d - 1, physical, f'EQ {band} · platine {d}',
+                    'rotation absolue : règle les ' + band + ' avec reprise de position native Mixxx, également après une modification externe. SHIFT sans effet.', f'pot{row}deck{d}', 'turn')
+        control(0, 'Analogue', 11 + d, 17 + d, f'Volume / vitesse · platine {d}',
+                'déplacement : volume par défaut, vitesse si le switch de la rangée supérieure 2 est ON. Reprise de position native sur les deux valeurs, au changement de mode et après modification externe. Vitesse centrée au milieu, plage définie par Mixxx. SHIFT sans effet.', f'fader{d}', 'move')
+        control(0, 'Switch', 3 + d, [12, 45, 47, 15][d - 1], f'Mode du fader · platine {d}',
+                'appui : bascule indépendamment OFF = volume, ON = vitesse. Réarme la reprise de position des deux valeurs ; relâchement ignoré. Volume au chargement du preset. SHIFT sans effet.', f'faderMode{d}')
+        control(0, 'Switch', 7 + d, [13, 17, 48, 16][d - 1], f'Casque / PFL · platine {d}',
+                'appui : active/désactive la préécoute casque de cette platine ; relâchement ignoré. SHIFT sans effet.', f'pfl{d}')
         idx = 11 + d
         desc = [
             ('press', [], 'court : pose un hotcue normal au point du premier appui, borné entre début et fin du morceau, après 300 ms au relâchement. Premier emplacement libre parmi 1–36, aucun écrasement ; sans SHIFT.'),
@@ -79,13 +89,13 @@ def build():
     mapped = {r['physicalNumber'] for r in records}
     for number in sorted(set(range(1, 53)) - mapped):
         records.append(dict(physicalNumber=number, control='Hors essai CUE', gesture='press', modifiers=[], bindings=[], mappingStatus='unmapped',
-                            explanation='Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition.'))
+                            explanation='Bouton supérieur rangée 1 non affecté : fonction restant à définir. Les couches Effets et Hotcues ne sont pas transposées.'))
     schema = json.loads((MIXXX / 'manifeste-schema-commentaire.json').read_text(encoding='utf8'))
     for record in records: workflow.validate(record, schema['record'])
     root = ET.Element('MixxxControllerPreset', schemaVersion='1', mixxxVersion='2.4.0+')
     info = ET.SubElement(root, 'info')
     ET.SubElement(info, 'name').text = 'Mixette K3 — ESSAI CUE quatre platines'
-    ET.SubElement(info, 'description').text = 'Couche Base, colonnes 1–4 = platines 1–4, canal 1. CUE, transport et encodeurs boucle/tonalité ; potentiomètres et faders non affectés.'
+    ET.SubElement(info, 'description').text = 'Couche Base, colonnes 1–4 = platines 1–4, canal 1. CUE, transport, boucle/tonalité, EQ, casque et faders volume/vitesse avec reprise de position.'
     controller = ET.SubElement(root, 'controller', id='Mixette K3 CUE Trial')
     ET.SubElement(ET.SubElement(controller, 'scriptfiles'), 'file', filename=SCRIPT, functionprefix='MixetteK3CueTrial')
     controls = ET.SubElement(controller, 'controls')
@@ -106,7 +116,7 @@ def build():
     match = re.search(workflow.TEMPLATE, outer, re.S)
     template = json.loads(match[2])
     template = template.replace('Xone:K3 · repères Mixxx', 'Xone:K3 · ESSAI CUE quatre platines')
-    template = template.replace("Deux platines. Aucune donnée n'est intégrée à la page : importez un fichier XML ou JSON pour afficher les commandes.", 'Couche Base, canal 1, colonnes 1–4 = platines 1–4. Grille, navigation et encodeurs supérieurs affectés ; potentiomètres et faders non affectés. CUE : court poser, long supprimer, double suivant, SHIFT + double précédent. Encodeurs : appui boucle, rotation longueur, SHIFT + appui mode tonalité.')
+    template = template.replace("Deux platines. Aucune donnée n'est intégrée à la page : importez un fichier XML ou JSON pour afficher les commandes.", 'Couche Base, canal 1, colonnes 1–4 = platines 1–4. CUE, navigation, boucle/tonalité, EQ, casque et volume/vitesse avec reprise de position. Boutons supérieurs rangée 1 et couches Effets/Hotcues non affectés. Encodeurs : appui boucle, rotation longueur, SHIFT + appui mode tonalité.')
     template = template.replace("'xoneK3Mapping.loadedData'", "'xoneK3CueTrial.loadedData'")
     start = template.index('    try {\n      const saved = localStorage.getItem(STORAGE_KEY);')
     end = template.index('    this._onResize', start)

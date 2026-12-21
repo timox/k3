@@ -45,6 +45,12 @@ def build():
 
     grid = [[22, 23, 24, 25], [26, 27, 28, 29], [30, 49, 50, 31], [32, 51, 52, 33]]
     for d in range(1, 5):
+        control(0, 'Encoder', d - 1, d, f'Boucle / tonalité · platine {d}',
+                'rotation relative : en mode boucle, longueur par puissances de deux entre ¼ et 512 temps ; adapte une boucle active correspondant à la longueur sélectionnée. En mode tonalité, ±1 demi-ton par cran, sans changer le tempo.', f'loopTurn{d}', 'turn')
+        control(0, 'Switch', d - 1, d, f'Boucle · platine {d}',
+                'appui sans SHIFT : démarre une boucle à la position actuelle avec la longueur sélectionnée (4 temps si aucune longueur disponible), ou désactive la boucle active ; conserve lecture/pause, même en mode tonalité.', f'loopPush{d}')
+        control(0, 'Switch', d - 1, d, f'Mode tonalité · platine {d}',
+                'SHIFT + appui : bascule boucle / tonalité pour cette colonne, sans activer de boucle ni changer la tonalité. Retour au mode boucle au changement de piste ou de couche et au rechargement du script.', f'loopPush{d}', modifiers=['SHIFT'])
         idx = 11 + d
         desc = [
             ('press', [], 'court : pose un hotcue normal au point du premier appui, borné entre début et fin du morceau, après 300 ms au relâchement. Premier emplacement libre parmi 1–36, aucun écrasement ; sans SHIFT.'),
@@ -73,13 +79,13 @@ def build():
     mapped = {r['physicalNumber'] for r in records}
     for number in sorted(set(range(1, 53)) - mapped):
         records.append(dict(physicalNumber=number, control='Hors essai CUE', gesture='press', modifiers=[], bindings=[], mappingStatus='unmapped',
-                            explanation='Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition.'))
+                            explanation='Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition.'))
     schema = json.loads((MIXXX / 'manifeste-schema-commentaire.json').read_text(encoding='utf8'))
     for record in records: workflow.validate(record, schema['record'])
     root = ET.Element('MixxxControllerPreset', schemaVersion='1', mixxxVersion='2.4.0+')
     info = ET.SubElement(root, 'info')
     ET.SubElement(info, 'name').text = 'Mixette K3 — ESSAI CUE quatre platines'
-    ET.SubElement(info, 'description').text = 'Couche Base, colonnes 1–4 = platines 1–4, canal 1. Essai CUE et transport ; partie supérieure non affectée.'
+    ET.SubElement(info, 'description').text = 'Couche Base, colonnes 1–4 = platines 1–4, canal 1. CUE, transport et encodeurs boucle/tonalité ; potentiomètres et faders non affectés.'
     controller = ET.SubElement(root, 'controller', id='Mixette K3 CUE Trial')
     ET.SubElement(ET.SubElement(controller, 'scriptfiles'), 'file', filename=SCRIPT, functionprefix='MixetteK3CueTrial')
     controls = ET.SubElement(controller, 'controls')
@@ -100,7 +106,7 @@ def build():
     match = re.search(workflow.TEMPLATE, outer, re.S)
     template = json.loads(match[2])
     template = template.replace('Xone:K3 · repères Mixxx', 'Xone:K3 · ESSAI CUE quatre platines')
-    template = template.replace("Deux platines. Aucune donnée n'est intégrée à la page : importez un fichier XML ou JSON pour afficher les commandes.", 'Essai ciblé : couche Base, canal 1, colonnes 1–4 = platines 1–4. Grille et navigation affectées ; partie supérieure et faders non affectés. Court : poser ; long 600 ms : supprimer la sélection ; double : suivant ; SHIFT + double : précédent.')
+    template = template.replace("Deux platines. Aucune donnée n'est intégrée à la page : importez un fichier XML ou JSON pour afficher les commandes.", 'Couche Base, canal 1, colonnes 1–4 = platines 1–4. Grille, navigation et encodeurs supérieurs affectés ; potentiomètres et faders non affectés. CUE : court poser, long supprimer, double suivant, SHIFT + double précédent. Encodeurs : appui boucle, rotation longueur, SHIFT + appui mode tonalité.')
     template = template.replace("'xoneK3Mapping.loadedData'", "'xoneK3CueTrial.loadedData'")
     start = template.index('    try {\n      const saved = localStorage.getItem(STORAGE_KEY);')
     end = template.index('    this._onResize', start)

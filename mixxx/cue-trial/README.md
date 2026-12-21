@@ -42,9 +42,38 @@ du bouton LAYER et les transitions réelles restent à confirmer sur le matérie
 - SHIFT est reconnu dans les trois couches, mais la grille et la navigation de
   cet essai ne sont affectées que dans la couche Base.
 
-La partie supérieure, les faders, les effets et la couche Hotcues ne sont pas
+Les potentiomètres, les boutons supérieurs hors encodeurs, les faders, les effets et la couche Hotcues ne sont pas
 transposés dans cet essai ciblé. Aucun retour LED logiciel n’est ajouté ; les
 couleurs matérielles ne prouvent pas l’état des CUE. L’aide HTML décrit les 52 positions.
+
+## Encodeurs supérieurs : boucle et tonalité
+
+Les quatre encodeurs pilotent respectivement les platines 1–4, en couche Base :
+
+| Geste | Action |
+| --- | --- |
+| Appui sans SHIFT | Démarre une boucle avec la longueur sélectionnée ; si une boucle est active, la désactive |
+| Rotation en mode boucle | Droite : longueur doublée ; gauche : divisée par deux ; ¼ à 512 temps |
+| SHIFT + appui | Bascule cette colonne entre mode boucle et mode tonalité |
+| Rotation en mode tonalité | Droite : +1 demi-ton par cran ; gauche : −1, sans changer le tempo |
+
+L’appui simple garde son action sur la boucle en mode tonalité. Changer de mode
+ne change ni la tonalité ni la boucle. Chaque colonne a son propre mode ; le
+chargement d’un morceau, LAYER et le rechargement du script rétablissent le mode
+boucle. Aucun geste ne démarre une platine arrêtée.
+
+La longueur existante de Mixxx est conservée (normalement 4 temps) ; sans valeur
+valide, le script prend 4 temps. Quantize et l’ancrage de boucle suivent les
+réglages Mixxx. Sans grille rythmique, Mixxx utilise des secondes. Le
+redimensionnement natif s’applique si la boucle correspond à la longueur
+sélectionnée ; une boucle manuelle de longueur différente doit être recréée
+avec cet encodeur. Redimensionner une boucle sauvegardée peut modifier sa
+longueur enregistrée, conformément au [fonctionnement Mixxx](https://manual.mixxx.org/2.6/en/chapters/appendix/mixxx_controls).
+
+Les liaisons ajoutées sont CC 0–3 et notes 48–51, canal 1, extraites de
+`maptrakktor.xml`. Leur ajout modifie le XML : le preset doit être rechargé une
+fois dans Mixxx. Les gestes CUE déjà validés restent inchangés. Cette extension
+attend encore son essai dans Mixxx et sur les encodeurs physiques.
 
 ## Construire et installer
 

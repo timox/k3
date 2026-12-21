@@ -53,6 +53,62 @@ function fixture() {
     return {k, engine, put, cue, calls, connections, timers, sysex, logs, advance, press, release, click, double};
 }
 
+test('upper encoders start and leave loops on each deck without changing playback', () => {
+    const f = fixture();
+    for (let d = 1; d <= 4; d++) {
+        f.put(d, 'play', d % 2);
+        f.k['loopPush' + d](0, 47 + d, 0, 0x80);
+        assert.equal(f.calls.length, 0);
+        f.k['loopPush' + d](0, 47 + d, 127, 0x90);
+        assert.equal(f.engine.getValue(`[Channel${d}]`, 'beatloop_size'), 4);
+        assert.ok(f.calls.some(c => c[0] === `[Channel${d}]` && c[1] === 'beatloop_activate' && c[2] === 1));
+        f.put(d, 'loop_enabled', 1);
+        f.k['loopPush' + d](0, 47 + d, 127, 0x90);
+        assert.equal(f.engine.getValue(`[Channel${d}]`, 'loop_enabled'), 0);
+        assert.equal(f.engine.getValue(`[Channel${d}]`, 'play'), d % 2);
+        f.calls.length = 0;
+    }
+});
+
+test('upper encoder length follows relative steps, clamps limits and ignores empty decks', () => {
+    const f = fixture();
+    f.k.loopTurn1(0, 0, 1); assert.equal(f.engine.getValue('[Channel1]', 'beatloop_size'), 8);
+    f.k.loopTurn1(0, 0, 127); assert.equal(f.engine.getValue('[Channel1]', 'beatloop_size'), 4);
+    f.k.loopTurn1(0, 0, 2); assert.equal(f.engine.getValue('[Channel1]', 'beatloop_size'), 16);
+    f.k.loopTurn1(0, 0, 63); assert.equal(f.engine.getValue('[Channel1]', 'beatloop_size'), 512);
+    f.k.loopTurn1(0, 0, 65); assert.equal(f.engine.getValue('[Channel1]', 'beatloop_size'), 0.25);
+    f.calls.length = 0;
+    f.k.loopTurn1(0, 0, 0); f.k.loopTurn1(0, 0, 64);
+    f.put(2, 'track_loaded', 0);
+    f.k.loopTurn2(0, 1, 1); f.k.loopPush2(0, 49, 127, 0x90);
+    assert.equal(f.calls.length, 0);
+});
+
+test('SHIFT push toggles independent key modes; normal push still controls loops', () => {
+    const f = fixture();
+    f.k.shift(0, 15, 127, 0x90);
+    f.k.loopPush2(0, 49, 127, 0x90);
+    f.k.loopPush2(0, 49, 0, 0x80);
+    assert.equal(f.calls.length, 0);
+    f.k.shift(0, 15, 0, 0x80);
+    f.k.loopTurn2(0, 1, 2);
+    assert.equal(f.calls.filter(c => c[0] === '[Channel2]' && c[1] === 'pitch_up' && c[2] === 1).length, 2);
+    f.k.loopTurn2(0, 1, 127);
+    assert.ok(f.calls.some(c => c[1] === 'pitch_down' && c[2] === 1));
+    assert.equal(f.calls.some(c => c[1] === 'beatloop_size'), false);
+    f.k.loopTurn1(0, 0, 1);
+    assert.equal(f.engine.getValue('[Channel1]', 'beatloop_size'), 8);
+    f.k.loopPush2(0, 49, 127, 0x90);
+    assert.ok(f.calls.some(c => c[0] === '[Channel2]' && c[1] === 'beatloop_activate' && c[2] === 1));
+    f.k.shift(0, 15, 127, 0x90); f.k.loopPush2(0, 49, 127, 0x90); f.k.shift(0, 15, 0, 0x80);
+    f.k.loopTurn2(0, 1, 127);
+    assert.equal(f.engine.getValue('[Channel2]', 'beatloop_size'), 2);
+    f.k.shift(0, 15, 127, 0x90); f.k.loopPush2(0, 49, 127, 0x90); f.k.shift(0, 15, 0, 0x80);
+    f.connections.find(c => c.g === '[Channel2]').callback();
+    f.k.loopTurn2(0, 1, 1);
+    assert.equal(f.engine.getValue('[Channel2]', 'beatloop_size'), 4);
+});
+
 test('short press waits for double click and marks the press position without moving playback', () => {
     const f = fixture();
     f.press(1); f.advance(40); f.release(1);

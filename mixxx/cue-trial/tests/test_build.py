@@ -12,6 +12,15 @@ spec.loader.exec_module(b)
 
 
 class CueBuildTests(unittest.TestCase):
+    def test_upper_encoders_use_verified_export_addresses(self):
+        files = b.build()
+        rows = ET.fromstring(files[b.PRESET]).findall('.//controls/control')
+        for deck in range(1, 5):
+            for callback, expected in [(f'loopTurn{deck}', {(0xB0, deck - 1)}),
+                                       (f'loopPush{deck}', {(0x90, 47 + deck), (0x80, 47 + deck)})]:
+                self.assertEqual({(int(c.findtext('status'), 0), int(c.findtext('midino'), 0))
+                                  for c in rows if c.findtext('key') == 'MixetteK3CueTrial.' + callback}, expected)
+
     def test_hot_reload_accepts_comment_changes_and_rejects_midi_binding_changes(self):
         original = '<MixxxControllerPreset><!-- old --><control><status>0x90</status><midino>36</midino></control></MixxxControllerPreset>'
         b.check_hot_reload(original, original.replace('old', 'new'))

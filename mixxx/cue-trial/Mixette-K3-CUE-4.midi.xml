@@ -2,13 +2,16 @@
 <MixxxControllerPreset schemaVersion="1" mixxxVersion="2.4.0+">
   <info>
     <name>Mixette K3 — ESSAI CUE quatre platines</name>
-    <description>Couche Base, colonnes 1–4 = platines 1–4, canal 1. Essai CUE et transport ; partie supérieure non affectée.</description>
+    <description>Couche Base, colonnes 1–4 = platines 1–4, canal 1. CUE, transport et encodeurs boucle/tonalité ; potentiomètres et faders non affectés.</description>
   </info>
   <controller id="Mixette K3 CUE Trial">
     <scriptfiles>
       <file filename="Mixette-K3-CUE-4.js" functionprefix="MixetteK3CueTrial" />
     </scriptfiles>
     <controls>
+      <!-- {"physicalNumber": 1, "control": "Boucle / tonalité · platine 1", "gesture": "turn", "modifiers": [], "bindings": ["MixetteK3CueTrial.loopTurn1"], "explanation": "Couche 1, canal MIDI 1, CC 0 : rotation relative : en mode boucle, longueur par puissances de deux entre ¼ et 512 temps ; adapte une boucle active correspondant à la longueur sélectionnée. En mode tonalité, ±1 demi-ton par cran, sans changer le tempo."} -->
+      <!-- {"physicalNumber": 1, "control": "Boucle · platine 1", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.loopPush1"], "explanation": "Couche 1, canal MIDI 1, note 48 : appui sans SHIFT : démarre une boucle à la position actuelle avec la longueur sélectionnée (4 temps si aucune longueur disponible), ou désactive la boucle active ; conserve lecture/pause, même en mode tonalité."} -->
+      <!-- {"physicalNumber": 1, "control": "Mode tonalité · platine 1", "gesture": "press", "modifiers": ["SHIFT"], "bindings": ["MixetteK3CueTrial.loopPush1"], "explanation": "Couche 1, canal MIDI 1, note 48 : SHIFT + appui : bascule boucle / tonalité pour cette colonne, sans activer de boucle ni changer la tonalité. Retour au mode boucle au changement de piste ou de couche et au rechargement du script."} -->
       <!-- {"physicalNumber": 22, "control": "CUE · platine 1", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue1"], "explanation": "Couche 1, canal MIDI 1, note 36 : court : pose un hotcue normal au point du premier appui, borné entre début et fin du morceau, après 300 ms au relâchement. Premier emplacement libre parmi 1–36, aucun écrasement ; sans SHIFT."} -->
       <!-- {"physicalNumber": 22, "control": "CUE · platine 1", "gesture": "long_press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue1"], "explanation": "Couche 1, canal MIDI 1, note 36 : maintien 600 ms : supprime uniquement le dernier CUE posé ou sélectionné avec ce bouton, si sa position est inchangée ; sans sélection, aucune suppression. SHIFT ne change pas cette action."} -->
       <!-- {"physicalNumber": 22, "control": "CUE · platine 1", "gesture": "double_press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue1"], "explanation": "Couche 1, canal MIDI 1, note 36 : deux appuis courts, second dans les 300 ms après le premier relâchement, SHIFT relâché : CUE suivant dans l’ordre du morceau ; ignore les boucles, sans bouclage de liste, conserve lecture/pause."} -->
@@ -16,6 +19,9 @@
       <!-- {"physicalNumber": 26, "control": "Play/Pause · platine 1", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.row1deck1"], "explanation": "Couche 1, canal MIDI 1, note 32 : bascule lecture/pause ; SHIFT sans effet."} -->
       <!-- {"physicalNumber": 30, "control": "Sync · platine 1", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.row2deck1"], "explanation": "Couche 1, canal MIDI 1, note 28 : appui : bascule Sync. SHIFT + appui : bascule le rôle leader."} -->
       <!-- {"physicalNumber": 32, "control": "Load · platine 1", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.row3deck1"], "explanation": "Couche 1, canal MIDI 1, note 24 : charge la piste sélectionnée seulement si cette platine ne joue pas."} -->
+      <!-- {"physicalNumber": 2, "control": "Boucle / tonalité · platine 2", "gesture": "turn", "modifiers": [], "bindings": ["MixetteK3CueTrial.loopTurn2"], "explanation": "Couche 1, canal MIDI 1, CC 1 : rotation relative : en mode boucle, longueur par puissances de deux entre ¼ et 512 temps ; adapte une boucle active correspondant à la longueur sélectionnée. En mode tonalité, ±1 demi-ton par cran, sans changer le tempo."} -->
+      <!-- {"physicalNumber": 2, "control": "Boucle · platine 2", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.loopPush2"], "explanation": "Couche 1, canal MIDI 1, note 49 : appui sans SHIFT : démarre une boucle à la position actuelle avec la longueur sélectionnée (4 temps si aucune longueur disponible), ou désactive la boucle active ; conserve lecture/pause, même en mode tonalité."} -->
+      <!-- {"physicalNumber": 2, "control": "Mode tonalité · platine 2", "gesture": "press", "modifiers": ["SHIFT"], "bindings": ["MixetteK3CueTrial.loopPush2"], "explanation": "Couche 1, canal MIDI 1, note 49 : SHIFT + appui : bascule boucle / tonalité pour cette colonne, sans activer de boucle ni changer la tonalité. Retour au mode boucle au changement de piste ou de couche et au rechargement du script."} -->
       <!-- {"physicalNumber": 23, "control": "CUE · platine 2", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue2"], "explanation": "Couche 1, canal MIDI 1, note 37 : court : pose un hotcue normal au point du premier appui, borné entre début et fin du morceau, après 300 ms au relâchement. Premier emplacement libre parmi 1–36, aucun écrasement ; sans SHIFT."} -->
       <!-- {"physicalNumber": 23, "control": "CUE · platine 2", "gesture": "long_press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue2"], "explanation": "Couche 1, canal MIDI 1, note 37 : maintien 600 ms : supprime uniquement le dernier CUE posé ou sélectionné avec ce bouton, si sa position est inchangée ; sans sélection, aucune suppression. SHIFT ne change pas cette action."} -->
       <!-- {"physicalNumber": 23, "control": "CUE · platine 2", "gesture": "double_press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue2"], "explanation": "Couche 1, canal MIDI 1, note 37 : deux appuis courts, second dans les 300 ms après le premier relâchement, SHIFT relâché : CUE suivant dans l’ordre du morceau ; ignore les boucles, sans bouclage de liste, conserve lecture/pause."} -->
@@ -23,6 +29,9 @@
       <!-- {"physicalNumber": 27, "control": "Play/Pause · platine 2", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.row1deck2"], "explanation": "Couche 1, canal MIDI 1, note 33 : bascule lecture/pause ; SHIFT sans effet."} -->
       <!-- {"physicalNumber": 49, "control": "Sync · platine 2", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.row2deck2"], "explanation": "Couche 1, canal MIDI 1, note 29 : appui : bascule Sync. SHIFT + appui : bascule le rôle leader."} -->
       <!-- {"physicalNumber": 51, "control": "Load · platine 2", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.row3deck2"], "explanation": "Couche 1, canal MIDI 1, note 25 : charge la piste sélectionnée seulement si cette platine ne joue pas."} -->
+      <!-- {"physicalNumber": 3, "control": "Boucle / tonalité · platine 3", "gesture": "turn", "modifiers": [], "bindings": ["MixetteK3CueTrial.loopTurn3"], "explanation": "Couche 1, canal MIDI 1, CC 2 : rotation relative : en mode boucle, longueur par puissances de deux entre ¼ et 512 temps ; adapte une boucle active correspondant à la longueur sélectionnée. En mode tonalité, ±1 demi-ton par cran, sans changer le tempo."} -->
+      <!-- {"physicalNumber": 3, "control": "Boucle · platine 3", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.loopPush3"], "explanation": "Couche 1, canal MIDI 1, note 50 : appui sans SHIFT : démarre une boucle à la position actuelle avec la longueur sélectionnée (4 temps si aucune longueur disponible), ou désactive la boucle active ; conserve lecture/pause, même en mode tonalité."} -->
+      <!-- {"physicalNumber": 3, "control": "Mode tonalité · platine 3", "gesture": "press", "modifiers": ["SHIFT"], "bindings": ["MixetteK3CueTrial.loopPush3"], "explanation": "Couche 1, canal MIDI 1, note 50 : SHIFT + appui : bascule boucle / tonalité pour cette colonne, sans activer de boucle ni changer la tonalité. Retour au mode boucle au changement de piste ou de couche et au rechargement du script."} -->
       <!-- {"physicalNumber": 24, "control": "CUE · platine 3", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue3"], "explanation": "Couche 1, canal MIDI 1, note 38 : court : pose un hotcue normal au point du premier appui, borné entre début et fin du morceau, après 300 ms au relâchement. Premier emplacement libre parmi 1–36, aucun écrasement ; sans SHIFT."} -->
       <!-- {"physicalNumber": 24, "control": "CUE · platine 3", "gesture": "long_press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue3"], "explanation": "Couche 1, canal MIDI 1, note 38 : maintien 600 ms : supprime uniquement le dernier CUE posé ou sélectionné avec ce bouton, si sa position est inchangée ; sans sélection, aucune suppression. SHIFT ne change pas cette action."} -->
       <!-- {"physicalNumber": 24, "control": "CUE · platine 3", "gesture": "double_press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue3"], "explanation": "Couche 1, canal MIDI 1, note 38 : deux appuis courts, second dans les 300 ms après le premier relâchement, SHIFT relâché : CUE suivant dans l’ordre du morceau ; ignore les boucles, sans bouclage de liste, conserve lecture/pause."} -->
@@ -30,6 +39,9 @@
       <!-- {"physicalNumber": 28, "control": "Play/Pause · platine 3", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.row1deck3"], "explanation": "Couche 1, canal MIDI 1, note 34 : bascule lecture/pause ; SHIFT sans effet."} -->
       <!-- {"physicalNumber": 50, "control": "Sync · platine 3", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.row2deck3"], "explanation": "Couche 1, canal MIDI 1, note 30 : appui : bascule Sync. SHIFT + appui : bascule le rôle leader."} -->
       <!-- {"physicalNumber": 52, "control": "Load · platine 3", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.row3deck3"], "explanation": "Couche 1, canal MIDI 1, note 26 : charge la piste sélectionnée seulement si cette platine ne joue pas."} -->
+      <!-- {"physicalNumber": 4, "control": "Boucle / tonalité · platine 4", "gesture": "turn", "modifiers": [], "bindings": ["MixetteK3CueTrial.loopTurn4"], "explanation": "Couche 1, canal MIDI 1, CC 3 : rotation relative : en mode boucle, longueur par puissances de deux entre ¼ et 512 temps ; adapte une boucle active correspondant à la longueur sélectionnée. En mode tonalité, ±1 demi-ton par cran, sans changer le tempo."} -->
+      <!-- {"physicalNumber": 4, "control": "Boucle · platine 4", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.loopPush4"], "explanation": "Couche 1, canal MIDI 1, note 51 : appui sans SHIFT : démarre une boucle à la position actuelle avec la longueur sélectionnée (4 temps si aucune longueur disponible), ou désactive la boucle active ; conserve lecture/pause, même en mode tonalité."} -->
+      <!-- {"physicalNumber": 4, "control": "Mode tonalité · platine 4", "gesture": "press", "modifiers": ["SHIFT"], "bindings": ["MixetteK3CueTrial.loopPush4"], "explanation": "Couche 1, canal MIDI 1, note 51 : SHIFT + appui : bascule boucle / tonalité pour cette colonne, sans activer de boucle ni changer la tonalité. Retour au mode boucle au changement de piste ou de couche et au rechargement du script."} -->
       <!-- {"physicalNumber": 25, "control": "CUE · platine 4", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue4"], "explanation": "Couche 1, canal MIDI 1, note 39 : court : pose un hotcue normal au point du premier appui, borné entre début et fin du morceau, après 300 ms au relâchement. Premier emplacement libre parmi 1–36, aucun écrasement ; sans SHIFT."} -->
       <!-- {"physicalNumber": 25, "control": "CUE · platine 4", "gesture": "long_press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue4"], "explanation": "Couche 1, canal MIDI 1, note 39 : maintien 600 ms : supprime uniquement le dernier CUE posé ou sélectionné avec ce bouton, si sa position est inchangée ; sans sélection, aucune suppression. SHIFT ne change pas cette action."} -->
       <!-- {"physicalNumber": 25, "control": "CUE · platine 4", "gesture": "double_press", "modifiers": [], "bindings": ["MixetteK3CueTrial.cue4"], "explanation": "Couche 1, canal MIDI 1, note 39 : deux appuis courts, second dans les 300 ms après le premier relâchement, SHIFT relâché : CUE suivant dans l’ordre du morceau ; ignore les boucles, sans bouclage de liste, conserve lecture/pause."} -->
@@ -47,41 +59,64 @@
       <!-- {"physicalNumber": 35, "control": "Pistes", "gesture": "turn", "modifiers": [], "bindings": ["MixetteK3CueTrial.tracks"], "explanation": "Couche 1, canal MIDI 1, CC 21 : rotation : parcourt la liste des pistes."} -->
       <!-- {"physicalNumber": 34, "control": "Dossiers", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.treePush"], "explanation": "Couche 1, canal MIDI 1, note 13 : appui : déplie/replie le dossier sélectionné."} -->
       <!-- {"physicalNumber": 35, "control": "Pistes", "gesture": "press", "modifiers": [], "bindings": ["MixetteK3CueTrial.browser"], "explanation": "Couche 1, canal MIDI 1, note 14 : appui : agrandit/réduit le navigateur."} -->
-      <!-- {"physicalNumber": 1, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 2, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 3, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 4, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 5, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 6, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 7, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 8, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 9, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 10, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 11, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 12, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 13, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 14, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 15, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 16, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 17, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 18, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 19, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 20, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 21, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 38, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 39, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 40, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 41, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 42, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 43, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 44, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 45, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 46, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 47, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
-      <!-- {"physicalNumber": 48, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Partie supérieure et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 5, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 6, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 7, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 8, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 9, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 10, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 11, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 12, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 13, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 14, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 15, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 16, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 17, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 18, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 19, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 20, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 21, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 38, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 39, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 40, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 41, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 42, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 43, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 44, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 45, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 46, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 47, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
+      <!-- {"physicalNumber": 48, "control": "Hors essai CUE", "gesture": "press", "modifiers": [], "bindings": [], "mappingStatus": "unmapped", "explanation": "Contrôle non affecté dans cet essai ciblé. Potentiomètres, boutons supérieurs hors encodeurs et faders réservés à la suite de la transposition."} -->
       <!-- Diagnostic logiciel, sans repère matériel : canal 16, CC127, valeur 1–127 = identifiant de requête ; réponse SysEx 7D 4B 33 suivie du JSON ASCII et copie dans le journal. Lecture seule. -->
       <control>
         <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopTurn1</key>
+        <status>0xb0</status>
+        <midino>0x0</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopPush1</key>
+        <status>0x90</status>
+        <midino>0x30</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopPush1</key>
+        <status>0x80</status>
+        <midino>0x30</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
         <key>MixetteK3CueTrial.cue1</key>
         <status>0x90</status>
         <midino>0x24</midino>
@@ -148,6 +183,33 @@
         <key>MixetteK3CueTrial.row3deck1</key>
         <status>0x80</status>
         <midino>0x18</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopTurn2</key>
+        <status>0xb0</status>
+        <midino>0x1</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopPush2</key>
+        <status>0x90</status>
+        <midino>0x31</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopPush2</key>
+        <status>0x80</status>
+        <midino>0x31</midino>
         <options>
           <script-binding />
         </options>
@@ -226,6 +288,33 @@
       </control>
       <control>
         <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopTurn3</key>
+        <status>0xb0</status>
+        <midino>0x2</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopPush3</key>
+        <status>0x90</status>
+        <midino>0x32</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopPush3</key>
+        <status>0x80</status>
+        <midino>0x32</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
         <key>MixetteK3CueTrial.cue3</key>
         <status>0x90</status>
         <midino>0x26</midino>
@@ -292,6 +381,33 @@
         <key>MixetteK3CueTrial.row3deck3</key>
         <status>0x80</status>
         <midino>0x1a</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopTurn4</key>
+        <status>0xb0</status>
+        <midino>0x3</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopPush4</key>
+        <status>0x90</status>
+        <midino>0x33</midino>
+        <options>
+          <script-binding />
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>MixetteK3CueTrial.loopPush4</key>
+        <status>0x80</status>
+        <midino>0x33</midino>
         <options>
           <script-binding />
         </options>

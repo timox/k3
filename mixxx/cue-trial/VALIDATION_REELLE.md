@@ -60,6 +60,25 @@ Cette confirmation est consignée comme accord utilisateur sur ces commandes ;
 le preset d’essai CUE ne les affecte pas encore. Leur transposition dans ce
 preset et leur vérification dans Mixxx restent à effectuer.
 
+## Extension encodeurs boucle / tonalité
+
+Fonctionnement approuvé par l’utilisateur : appui simple pour démarrer ou
+désactiver une boucle, rotation pour sa longueur, SHIFT + appui pour basculer
+la rotation en réglage de tonalité par demi-tons. L’appui simple continue de
+piloter la boucle dans les deux modes. Chaque colonne reste indépendante.
+
+L’extension est implémentée et couverte par les tests automatisés : quatre
+platines, relâchements ignorés, aucune action sur platine vide, valeurs relatives,
+bornes de longueur, modes indépendants et retour au mode boucle au chargement.
+Le diagnostic expose aussi la boucle et le mode de chaque platine.
+
+Les nouvelles liaisons XML sont livrées avec sauvegarde. Un envoi réel de CC 0
+a confirmé qu’elles ne sont pas encore chargées par Mixxx ; aucune valeur n’a
+changé pendant cette vérification. La reprise du preset dans Mixxx puis les
+essais réels des boucles et de la tonalité restent à effectuer. Le rechargement
+automatique du JS seul ne recharge pas les nouvelles liaisons XML ; l’API MIDI
+TimoxVasio ne commande pas les préférences Mixxx.
+
 Les relevés bruts locaux sont conservés dans le dossier ignoré `build/` :
 `live-cue-test.json`, `live-cue-columns.json`, `live-cue-preroll.json` et
 `live-cue-hot-reload.json`.

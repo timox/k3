@@ -12,14 +12,19 @@ une émission sur le canal MIDI 16. Mixxx devra recevoir les status `0x90`
 
 Cet export constitue la référence MIDI matérielle commune pour Traktor et Mixxx :
 mêmes messages pour un même contrôle, geste et couche. La traduction des fonctions
-revient au TSI Traktor et au XML/JavaScript Mixxx. L’adaptation de Mixxx reste à faire ;
-le chargement de l’export ne prouve pas sa compatibilité avec le preset actuel.
+revient au TSI Traktor et au XML/JavaScript Mixxx. La couche Base est maintenant
+adaptée dans le [preset Mixxx quatre platines](../mixxx/cue-trial/README.md).
+Le chargement de l’export ne constitue pas à lui seul une validation physique
+de tous les gestes ; le [rapport des essais](../mixxx/cue-trial/VALIDATION_REELLE.md)
+distingue matériel, essais MIDI réels et tests automatisés.
 
 ## Fonctions validées pour Mixxx
 
 L’utilisateur valide les blocs de l’inventaire Traktor **Navigation / LAYER /
-SHIFT** et **grille, rangées 2, 3 et 4**. Mixxx devra suivre ces fonctionnalités
-selon la couche sélectionnée. Les autres blocs restent à valider.
+SHIFT** et **grille, rangées 2, 3 et 4**. Cette validation a défini la cible de
+la transposition Mixxx. La couche Base est implémentée ; les autres couches
+restent à transposer. L’utilisateur a ensuite approuvé CUE, EQ, casque,
+faders volume/vitesse avec reprise de position et encodeurs boucle/tonalité.
 
 En couche Base, cela comprend la navigation dossiers (rotation, appui pour
 déplier/replier), la navigation pistes (rotation, appui pour agrandir le
@@ -29,9 +34,11 @@ pause ; elle ne commande pas Stop.
 Les mêmes positions ont les fonctions décrites dans l’inventaire des couches
 Effets et Hotcues. LAYER sélectionne la couche ; SHIFT est maintenu pour les
 gestes secondaires. Les détails encore marqués « à confirmer » dans l’inventaire
-restent ouverts : ordre des voies, orientation des encodeurs inférieurs,
-navigation hors Base, sélection exacte des FX et numéro des hotcues.
-Cette validation constitue la cible fonctionnelle, pas une adaptation déjà réalisée.
+restent ouverts pour Traktor ou les couches non transposées : ordre des voies
+du TSI, orientation des encodeurs inférieurs, navigation hors Base, sélection
+exacte des FX et numéro des hotcues. Dans Mixxx Base, l’ordre des colonnes est
+désormais fixé à 1–2–3–4 et les CUE suivent les gestes ci-dessous.
+Pour l’état courant de la réalisation, consulter le [README principal](../README.md).
 
 ## Rangée 1 de la grille — précision utilisateur
 
@@ -49,8 +56,10 @@ et livré séparément : colonnes 1–4 vers platines 1–4, couche Base, canal 
 Seuils de l’essai : double appui 300 ms, maintien 600 ms. Court différé mais
 position du premier appui conservée. Navigation sans retour circulaire, parmi
 les hotcues normaux 1–36, en préservant lecture/pause. Suppression limitée au
-dernier point posé ou sélectionné avec le bouton. Cet essai ne transpose pas
-encore les effets, les faders ou la partie supérieure. Validation physique attendue.
+dernier point posé ou sélectionné avec le bouton. Les gestes CUE ont depuis été
+validés sur le K3 physique par l’utilisateur. Le preset comprend désormais les
+faders, EQ, casque et encodeurs supérieurs ; leurs essais MIDI réels et limites
+sont consignés dans le rapport. Les effets et couches supplémentaires restent ouverts.
 
 Les autres exports sont conservés sans changement dans [archive/](archive/) :
 

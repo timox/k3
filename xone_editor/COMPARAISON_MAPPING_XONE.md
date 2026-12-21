@@ -1,11 +1,14 @@
 # Comparaison des nouveaux exports Xone — 20 décembre 2026
 
-Statut : rapport à valider. Aucun preset modifié.
+Statut : comparaison historique des exports. Les fichiers sources comparés n’ont pas été modifiés.
 
 Mise à jour : le 20 décembre 2026, l’utilisateur a confirmé avoir chargé
 `maptrakktor.xml` sur le K3. Cet export devient la référence MIDI commune.
 Les trois autres exports Xone sont conservés dans `archive/` ; les comparaisons
-ci-dessous décrivent leur état historique. L’adaptation XML/JS Mixxx reste à faire.
+ci-dessous décrivent leur état historique. L’adaptation XML/JS Mixxx a depuis
+été réalisée pour la couche Base, en quatre platines : voir le
+[README principal](../README.md). Ce rapport conserve les constats de comparaison
+des exports ; il ne décrit pas l’état de validation du logiciel courant.
 
 L’utilisateur confirme l’émission sur le canal MIDI 1. La résolution Global=1
 employée ici correspond à cette configuration déclarée ; aucune nouvelle capture

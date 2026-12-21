@@ -47,8 +47,10 @@ sélectionner LateNight. Voir les [instructions officielles sur les thèmes](htt
 Test automatisé : ordre 1–2–3–4, conservation des styles attachés à chaque
 voie, références vers les deux fichiers remplacés, original inchangé et
 rejet d’une structure différente. Les trois XML installés sont valides et
-leurs références de modèles sont résolues. Le rendu final dans Mixxx reste
-à confirmer après sélection du thème.
+leurs références de modèles sont résolues. Après correction des chemins,
+le journal du 21 décembre 2026 confirme le chargement de LateNight1234 sans
+nouvelle erreur de modèle sur ce chargement. L’utilisateur a ensuite indiqué
+que l’affichage semblait correct. Les mappings MIDI restent inchangés.
 
 ## Origine et licence
 

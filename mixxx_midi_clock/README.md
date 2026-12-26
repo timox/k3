@@ -28,3 +28,16 @@ Un départ entre deux temps attend le prochain temps pour émettre le premier ti
 Le script suit les changements de [beat_distance de la platine](https://github.com/mixxxdj/mixxx/blob/2.5/src/engine/controls/bpmcontrol.cpp) et utilise [sendShortMsg](https://github.com/mixxxdj/mixxx/blob/2.5/src/controllers/midi/portmidicontroller.cpp). La précision dépend du tampon audio et du traitement des callbacks JavaScript par Mixxx. Une subdivision manquée est perdue. Il n’y a aucun rattrapage. Pour les essais, commencer à 128 ou 256 échantillons à 48 kHz si la configuration le permet. Les sauts, le scratch et la lecture inversée ne sont pas des sources de phase fiables.
 
 Depuis la racine, `node tests/midi-clock.test.cjs` simule les contrôles Mixxx et vérifie les appels MIDI. Ce test ne mesure ni la gigue Windows ni le matériel.
+
+## Suivre Ableton Link depuis TimoxVasio
+
+Copier aussi **MixetteFollow.js** et **MixetteFollow.midi.xml** dans le dossier des contrôleurs. La sortie Mixette MIDI Clock existante reste inchangée.
+
+1. Dans TimoxVasio avec Link Lead et le bloc Link, relier **Mixxx · BPM + phase** à un groupe dédié au retour puis choisir **Send tempo and phase**. Activer Link sur un autre participant du réseau local.
+2. Dans Mixxx, choisir **Mixette Link Follow** sur ce groupe. Ne pas utiliser le même groupe pour la sortie Clock et ne pas faire suivre à la platine sa propre horloge.
+3. Désactiver SYNC, charger un morceau analysé et lancer manuellement la platine 1. Modifier `deck` dans MixetteFollow.js pour une autre platine (1 à 4). Si la sortie audio de Mixxx est en retard, essayer `advanceMs: 5` puis ajuster à l’écoute. Relancer le mapping après modification.
+4. Vérifier la plage du curseur de vitesse. Le script ne modifie pas une platine à l’arrêt, synchronisée par Mixxx ou dont la plage ne permet pas le tempo cible. Prévoir une marge supplémentaire de 2 % pour recaler progressivement les temps. La lecture reste manuelle. Activer le verrouillage de tonalité si nécessaire.
+
+Ce mapping reçoit des CC 20–24 sur le canal 16. Il attend les cinq messages dans l’ordre et abandonne les trames incomplètes. Le retour transporte le tempo et la phase de la noire, sans position de morceau. En cas de perte du signal pendant environ 0,6 s, la correction temporaire est retirée si le curseur n’a pas été repris, le dernier tempo est conservé. Désactiver le mapping pour reprendre la vitesse à la main.
+
+Tests depuis la racine avec `node tests/link-follow.test.cjs` et `node tests/midi-clock.test.cjs`.

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MixxxControllerPreset schemaVersion="1" mixxxVersion="2.4.0+">
+  <info><name>Mixette Link Follow</name><description>Link Follow - dedicated MIDI port</description></info>
+  <controller id="MixetteFollow">
+    <scriptfiles><file filename="MixetteFollow.js" functionprefix="MixetteFollow"/></scriptfiles>
+    <controls>
+      <control><group>[Channel1]</group><key>MixetteFollow.receive</key>
+        <status>0xBF</status><midino>0x14</midino><options><script-binding/></options></control>
+      <control><group>[Channel1]</group><key>MixetteFollow.receive</key>
+        <status>0xBF</status><midino>0x15</midino><options><script-binding/></options></control>
+      <control><group>[Channel1]</group><key>MixetteFollow.receive</key>
+        <status>0xBF</status><midino>0x16</midino><options><script-binding/></options></control>
+      <control><group>[Channel1]</group><key>MixetteFollow.receive</key>
+        <status>0xBF</status><midino>0x17</midino><options><script-binding/></options></control>
+      <control><group>[Channel1]</group><key>MixetteFollow.receive</key>
+        <status>0xBF</status><midino>0x18</midino><options><script-binding/></options></control>
+    </controls>
+    <outputs/>
+  </controller>
+</MixxxControllerPreset>

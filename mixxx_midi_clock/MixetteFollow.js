@@ -107,9 +107,13 @@ var MixetteFollow = {
                 return;
             }
         }
+        var launch = false;
         var rate = engine.getValue(g,'rate');
         if (this.peer) {
             if (MixettePeer.shareTransport && transport <= 1) {
+                // TimoxVasio holds CC25 at Stop until the Link launch timestamp.
+                // Consume this edge once, even if the deck cannot accept the rate.
+                launch = !play && this.remotePlay === 0 && transport === 1;
                 play = MixettePeer.transport(g, play, transport);
             }
             // Compare the actual slider with our last applied rate, never with
@@ -130,7 +134,7 @@ var MixetteFollow = {
             this.previousPlay = play;
             this.previousRate = rate;
         }
-        if (!play) { this.status = 2; this.base = null; return; }
+        if (!play && !launch) { this.status = 2; this.base = null; return; }
         var base = (bpm/local - 1)/(dir*range);
         if (Math.abs(base) > 1.000001) { this.status = 6; this.releaseRate(); return; }
         base = Math.max(-1, Math.min(1, base));
@@ -153,6 +157,11 @@ var MixetteFollow = {
         // A rejected or delayed engine write must never become a local tempo proposal.
         this.previousRate = Math.abs(engine.getValue(g,'rate') - this.last) < 0.0001 ? this.last : null;
         if (this.previousRate === null) this.status = 7;
+        else if (launch) {
+            // Set the tempo before Play, leaving the operator's cue position untouched.
+            this.pendingPlay = 1;
+            engine.setValue(g,'play',1);
+        }
     }
 };
 
@@ -160,7 +169,15 @@ var MixetteFollow = {
 // The first complete frame establishes the baseline without starting a deck.
 var MixettePeer = {
     shareTransport: false,
-    init: function() { MixetteFollow.start(true); },
+    init: function() {
+        // Mixxx 2.5+ owns the setting. Mixxx 2.4 uses the script option above.
+        if (typeof engine.getSetting === 'function') {
+            var shared = engine.getSetting('shareTransport');
+            if (typeof shared !== 'boolean') throw new Error('Install the matching MixettePeer.midi.xml');
+            MixettePeer.shareTransport = shared;
+        }
+        MixetteFollow.start(true);
+    },
     shutdown: function() { MixetteFollow.shutdown(); },
     receive: MixetteFollow.receive,
     presence: function() {
@@ -190,8 +207,11 @@ var MixettePeer = {
         var m = MixetteFollow;
         if (m.remotePlay !== null && remote !== m.remotePlay) {
             // A network transition takes precedence over a simultaneous local action.
-            m.pendingPlay = remote;
-            if (play !== remote) engine.setValue(group,'play',remote);
+            m.pendingPlay = null;
+            if (!remote && play) {
+                m.pendingPlay = 0;
+                engine.setValue(group,'play',0);
+            }
         } else if (m.pendingPlay === null && m.previousPlay !== null && play !== m.previousPlay) {
             midi.sendShortMsg(0xBE,29,play);
         }

@@ -39,7 +39,14 @@ TimoxVasio héberge un participant du [SDK Ableton Link](https://github.com/Able
 4. Charger un morceau avec grille analysée sur la platine 1. Désactiver SYNC sur cette platine. Pour choisir une autre platine, régler `deck` de 1 à 4 dans le JS. Lancer la lecture. Le curseur de vitesse doit couvrir la cible et laisser environ 2 % de marge pour le recalage. À la butée, la phase peut rester décalée. Une valeur positive de `advanceMs` avance la cible si le son est en retard. Recharger le mapping après un changement du JS.
 5. Ouvrir **Ableton Link** dans TimoxVasio et vérifier **Connected · Deck 1**. Le script signale sa présence même à l’arrêt. Tester le pitch dans Mixxx pendant la lecture, puis changer le tempo dans un autre pair. Pour le changer depuis TimoxVasio, cocher **Standalone Link**. Le script suit la phase à la noire et ne déplace jamais la grille collective quand on déplace la tête de lecture.
 
-**Transport facultatif.** La lecture reste manuelle par défaut. Pour partager les changements de lecture, régler `MixettePeer.shareTransport` à `true` dans le fichier et activer Start Stop Sync chez les autres pairs. La première trame initialise le suivi sans lancer la platine. Les transitions suivantes peuvent lancer et arrêter la lecture à distance. Le mapping ne transmet ni le titre, ni une position absolue, ni de l’audio.
+### Démarrer sur le premier temps
+
+1. Installer ensemble le script et le XML. Dans Mixxx 2.5 ou version suivante, ouvrir les réglages du mappage **Mixette Link Peer**, cocher **Share Start/Stop** et appliquer. Sous Mixxx 2.4, régler `MixettePeer.shareTransport` à `true` dans le script. Le partage est bidirectionnel et désactivé par défaut.
+2. Laisser la platine arrêtée sur le premier temps choisi, avec SYNC désactivé. Vérifier la grille et la plage de vitesse. Activer Start/Stop Sync sur les autres participants concernés.
+3. Dans TimoxVasio, cocher **Standalone Link**, vérifier **Start/Stop shared** et choisir **Start on next bar** quand le transport est arrêté. Utiliser **Cancel start** pour annuler. Le bouton Start ordinaire reste immédiat.
+4. TimoxVasio maintient CC25 à 0 avant la mesure et le passe à 1 sur la première trame à partir du premier temps. Appliquer le tempo avant la lecture évite un démarrage à l’ancienne vitesse. La cadence des trames et les latences MIDI et audio limitent la précision. Le script ne recherche pas automatiquement le premier temps du morceau.
+
+**Transport facultatif.** La première trame initialise le suivi sans lancer la platine. Les transitions suivantes peuvent lancer et arrêter la lecture à distance. Le mapping ne transmet ni le titre, ni une position absolue, ni de l’audio.
 
 ### Vérifier le suivi
 

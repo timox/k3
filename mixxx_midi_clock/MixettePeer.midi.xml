@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <MixxxControllerPreset schemaVersion="1" mixxxVersion="2.4.0+">
   <info><name>Mixette Link Peer</name><description>Bidirectional Link via TimoxVasio - dedicated duplex group</description></info>
+  <settings>
+    <group label="Ableton Link">
+      <row orientation="vertical">
+        <option variable="shareTransport" type="boolean" default="false" label="Share Start/Stop">
+          <description>Allow Link to start and stop this deck and send local transport changes to Link. Cue beat 1 before using Start on next bar in TimoxVasio.</description>
+        </option>
+      </row>
+    </group>
+  </settings>
   <controller id="MixettePeer">
     <scriptfiles><file filename="MixetteFollow.js" functionprefix="MixettePeer"/></scriptfiles>
     <controls>

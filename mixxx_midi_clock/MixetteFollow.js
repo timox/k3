@@ -27,11 +27,17 @@ var MixetteFollow = {
         if (peer && this.timer) MixettePeer.presence();
     },
     release: function() {
-        var g = this.group;
         this.data = [];
         this.previousRate = this.previousPlay = this.remotePlay = this.pendingPlay = null;
+        this.releaseRate();
+    },
+    releaseRate: function() {
+        var g = this.group;
         if (this.base !== null && engine.getValue(g,'play') && !engine.getValue(g,"scratch2_enable") && !engine.getValue(g,"sync_enabled") && Math.abs(engine.getValue(g,'rate') - this.last) < 0.0001)
+        {
             engine.setValue(g,'rate',this.base);
+            this.previousRate = null;
+        }
         this.base = null;
         this.error = 0;
     },
@@ -91,7 +97,7 @@ var MixetteFollow = {
         }
         if (!play) { this.base = null; return; }
         var base = (bpm/local - 1)/(dir*range);
-        if (Math.abs(base) > 1.000001) { this.base = null; return; }
+        if (Math.abs(base) > 1.000001) { this.releaseRate(); return; }
         base = Math.max(-1, Math.min(1, base));
         var e = phase + this.advanceMs*bpm/60000 - pos;
         e -= Math.round(e);

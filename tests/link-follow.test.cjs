@@ -25,10 +25,21 @@ function frame(bpm, phase, skip = -1) {
         if (skip !== i) follow.receive(15,20+i,value);
     });
 }
+function unreachableTarget(send) {
+    deck.beat_distance = 0;
+    send(126,.25);
+    assert(Math.abs(tempo()-128.52)<1e-6);
+    send(150,0);
+    assert(Math.abs(tempo()-126)<1e-6);
+    send(150,0);
+    for (let i=0;i<8;i++) timer();
+    assert(Math.abs(tempo()-126)<1e-6);
+}
 follow.init();
 frame(128,.3,2);
 frame(169,.3);
 assert.equal(writes,0);
+unreachableTarget(frame);
 deck.beat_distance = .98;
 frame(128,.02);
 assert(tempo() > 128 && tempo() <= 128*1.02);
@@ -72,6 +83,8 @@ deck.rate = 0;
 deck.rate_dir = -1;
 peer.init();
 assert.deepEqual(sent.shift(), [0xBE, 30, 1]);
+unreachableTarget(peerFrame);
+assert.deepEqual(sent.splice(0), [[0xBE,30,1],[0xBE,30,1]]);
 for (let i=0; i<20; ++i) {
     peerFrame(123 + i/10, .02*i);
     if (i%2 === 0) timer();

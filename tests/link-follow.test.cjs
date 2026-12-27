@@ -137,13 +137,37 @@ peer.shutdown();
 assert.deepEqual(sent.pop(),[0xBE,30,0]);
 sent.length=0;
 
-peer.shareTransport = true;
+context.engine.getSetting = name => {
+    assert.equal(name, 'shareTransport');
+    return true;
+};
 peer.init();
 assert.deepEqual(sent.shift(),[0xBE,30,9]);
 peerFrame(125,.4,1);
 peerFrame(125,.5,0);
 assert.equal(deck.play,0);
 peerFrame(125,.6,0);
+const transportWrites = [];
+const write = context.engine.setValue;
+context.engine.setValue = (group,key,value) => {
+    transportWrites.push(key);
+    write(group,key,value);
+};
+peerFrame(190,0,1); // outside the deck's ±50% range
+assert.equal(follow.status,6);
+assert.equal(deck.play,0);
+peerFrame(125,.95,0);
+assert.deepEqual(transportWrites,[]);
+deck.beat_distance = 0;
+peerFrame(125,0,1);
+assert.deepEqual(transportWrites,['rate','play']);
+assert.equal(deck.play,1);
+assert(Math.abs(tempo()-125)<1e-6);
+peerFrame(125,.02,1);
+assert.deepEqual(transportWrites,['rate','play','rate']);
+context.engine.setValue = write;
+peerFrame(125,.3,0);
+peerFrame(125,.4,0);
 assert.equal(sent.length,0);
 deck.play=1;
 peerFrame(125,.7,0);
@@ -167,5 +191,6 @@ assert.equal(deck.rateRange,.16);
 console.log('Mixxx Link Peer OK');
 
 const mapping = fs.readFileSync(path.join(__dirname, '../mixxx_midi_clock/MixettePeer.midi.xml'), 'utf8');
+assert.match(mapping, /variable="shareTransport" type="boolean" default="false"/);
 assert.match(mapping, /filename="MixetteFollow.js" functionprefix="MixettePeer"/);
 assert.deepEqual([...mapping.matchAll(/<key>MixettePeer.receive<\/key>\s*<status>0xBF<\/status><midino>(0x..)<\/midino>/g)].map(m=>Number(m[1])), [20,21,22,23,24,25]);

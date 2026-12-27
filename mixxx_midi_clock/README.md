@@ -50,7 +50,7 @@ TimoxVasio héberge un participant du [SDK Ableton Link](https://github.com/Able
 | Mixxx → TimoxVasio | 15 | 29 | Arrêt (0) ou lecture (1) si le partage est activé |
 | Mixxx → TimoxVasio | 15 | 30 | Numéro de platine, augmenté de 8 si transport partagé, toutes les 400 ms. Zéro à la fermeture |
 
-TimoxVasio émet une trame toutes les 40 ms une fois connecté. Une perte de présence de 1,5 s retire le participant délégué. Les pairs distants peuvent mettre un délai supplémentaire à constater le départ. Le script abandonne les fragments incomplets, retire la correction temporaire après environ 600 ms de silence pendant la lecture et ignore ses propres corrections. Toute modification externe du curseur pendant la lecture peut être interprétée comme un geste du DJ. Éviter les autres scripts qui pilotent ce curseur.
+TimoxVasio émet une trame toutes les 40 ms une fois connecté. Une perte de présence de 1,5 s retire le participant délégué. Les pairs distants peuvent mettre un délai supplémentaire à constater le départ. Le script abandonne les fragments incomplets, retire la correction temporaire après environ 600 ms de silence pendant la lecture et ignore ses propres corrections. Pendant un scratch signalé par Mixxx (`scratch2_enable`), Peer et Follow suspendent le suivi. À la reprise, Peer relit les commandes sans publier le geste comme changement de tempo. Toute modification externe du curseur pendant la lecture peut être interprétée comme un geste du DJ. Éviter les autres scripts qui pilotent ce curseur.
 
 ## Suivre Ableton Link depuis TimoxVasio (réception seule)
 

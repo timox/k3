@@ -30,7 +30,7 @@ var MixetteFollow = {
         var g = this.group;
         this.data = [];
         this.previousRate = this.previousPlay = this.remotePlay = this.pendingPlay = null;
-        if (this.base !== null && engine.getValue(g,'play') && !engine.getValue(g,"sync_enabled") && Math.abs(engine.getValue(g,'rate') - this.last) < 0.0001)
+        if (this.base !== null && engine.getValue(g,'play') && !engine.getValue(g,"scratch2_enable") && !engine.getValue(g,"sync_enabled") && Math.abs(engine.getValue(g,'rate') - this.last) < 0.0001)
             engine.setValue(g,'rate',this.base);
         this.base = null;
         this.error = 0;
@@ -60,7 +60,7 @@ var MixetteFollow = {
         var local = engine.getValue(g,'local_bpm');
         var range = engine.getValue(g,'rateRange'), dir = engine.getValue(g,'rate_dir');
         var pos = engine.getValue(g,'beat_distance');
-        if (engine.getValue(g,'sync_enabled') ||
+        if (engine.getValue(g,'scratch2_enable') || engine.getValue(g,'sync_enabled') ||
                 !(local > 0 && range > 0 && Math.abs(dir) === 1 && pos >= 0 && pos <= 1) ||
                 !(bpm >= 20 && bpm <= 300)) { this.release(); return; }
         var play = engine.getValue(g,'play') ? 1 : 0;

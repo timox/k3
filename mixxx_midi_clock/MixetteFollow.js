@@ -144,7 +144,8 @@ var MixetteFollow = {
         var delta = e - this.error;
         this.error += 0.2*(delta-Math.round(delta));
         this.error -= Math.round(this.error);
-        var bend = Math.abs(this.error)<0.012 ? 0 : Math.max(-0.02,Math.min(0.02,this.error*0.18));
+        // Match Mixxx BpmControl::calcSyncAdjustment (0.01 beat).
+        var bend = Math.abs(this.error) <= 0.01 ? 0 : Math.max(-0.02,Math.min(0.02,this.error*0.18));
         this.group = g;
         this.base = base;
         this.last = Math.max(-1,Math.min(1,base + bend*bpm/local/(dir*range)));

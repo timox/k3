@@ -1,48 +1,104 @@
-// Set deck to 1, 2, 3 or 4. Playback stays under DJ control.
+// Set deck to 1, 2, 3 or 4. Follow is receive-only. Peer settings are below.
 var MixetteFollow = {
     deck: 1,
     advanceMs: 0,  // Positive values compensate for a late Mixxx output.
-    init: function() {
+    init: function() { MixetteFollow.start(false); },
+    start: function(peer) {
+        this.peer = peer;
+        this.previousRate = null;
+        this.previousPlay = null;
+        this.remotePlay = null;
+        this.pendingPlay = null;
+        this.error = 0;
+        this.partialAge = 0;
+        this.presenceTicks = 0;
         this.data = [];
         this.age = 0;
         this.base = null;
         this.timer = engine.beginTimer(100, function() {
-            if (++MixetteFollow.age === 6) MixetteFollow.release();
+            var m = MixetteFollow;
+            if (m.data.length && ++m.partialAge >= 2) m.data = [];
+            if (++m.age === 6) m.release();
+            if (m.peer && ++m.presenceTicks === 4) {
+                m.presenceTicks = 0;
+                MixettePeer.presence();
+            }
         });
+        if (peer && this.timer) MixettePeer.presence();
     },
     release: function() {
+        this.data = [];
+        this.previousRate = this.previousPlay = this.remotePlay = this.pendingPlay = null;
+        this.releaseRate();
+    },
+    releaseRate: function() {
         var g = this.group;
-        if (this.base !== null && !engine.getValue(g,"sync_enabled") && Math.abs(engine.getValue(g,'rate') - this.last) < 0.0001)
+        if (this.base !== null && engine.getValue(g,'play') && !engine.getValue(g,"scratch2_enable") && !engine.getValue(g,"sync_enabled") && Math.abs(engine.getValue(g,'rate') - this.last) < 0.0001)
+        {
             engine.setValue(g,'rate',this.base);
+            this.previousRate = null;
+        }
         this.base = null;
         this.error = 0;
     },
     shutdown: function() {
         if (this.timer) engine.stopTimer(this.timer);
         this.timer = 0;
+        if (this.peer) midi.sendShortMsg(0xBE, 30, 0);
+        this.peer = false;
         this.release();
     },
     receive: function(channel, control, value) {
         var m = MixetteFollow;
-        if (control === 20) m.data = [];
+        if (channel !== 15 || (m.peer && !m.timer)) return;
+        if (control === 20) { m.data = []; m.partialAge = 0; }
         if (control !== 20 + m.data.length) { m.data = []; return; }
         m.data.push(value);
-        if (control !== 24) return;
+        if (control !== (m.peer ? 25 : 24)) return;
         var d = m.data;
         m.data = [];
+        if (m.peer && d[5] > 2) return;
         m.age = 0;
-        m.track((d[0]*16384 + d[1]*128 + d[2])/100, (128*d[3]+d[4])/16384);
+        m.track((d[0]*16384 + d[1]*128 + d[2])/100, (128*d[3]+d[4])/16384, d[5]);
     },
-    track: function(bpm, phase) {
+    track: function(bpm, phase, transport) {
         var g = '[Channel' + this.deck + ']';
         var local = engine.getValue(g,'local_bpm');
         var range = engine.getValue(g,'rateRange'), dir = engine.getValue(g,'rate_dir');
         var pos = engine.getValue(g,'beat_distance');
-        if (!engine.getValue(g,'play') || engine.getValue(g,'sync_enabled') ||
+        if (engine.getValue(g,'scratch2_enable') || engine.getValue(g,'sync_enabled') ||
                 !(local > 0 && range > 0 && Math.abs(dir) === 1 && pos >= 0 && pos <= 1) ||
                 !(bpm >= 20 && bpm <= 300)) { this.release(); return; }
+        var play = engine.getValue(g,'play') ? 1 : 0;
+        var rate = engine.getValue(g,'rate');
+        if (this.peer) {
+            if (MixettePeer.shareTransport && transport <= 1) {
+                play = MixettePeer.transport(g, play, transport);
+            }
+            // Compare the actual slider with our last applied rate, never with
+            // the changing effective BPM or the incoming phase correction.
+            if (this.previousRate !== null && this.previousPlay === play && play &&
+                    this.previousLocal === local && this.previousRange === range && this.previousDir === dir &&
+                    Math.abs(rate - this.previousRate) > 0.0001) {
+                var wanted = Math.round(local * (1 + dir * range * rate) * 100);
+                if (wanted >= 2000 && wanted <= 30000) {
+                    midi.sendShortMsg(0xBE,26,wanted >> 14);
+                    midi.sendShortMsg(0xBE,27,(wanted >> 7) & 127);
+                    midi.sendShortMsg(0xBE,28,wanted & 127);
+                    bpm = wanted / 100;
+                    this.base = null;
+                }
+            }
+            this.previousLocal = local;
+            this.previousRange = range;
+            this.previousDir = dir;
+            this.previousPlay = play;
+            this.previousRate = rate;
+        }
+        if (!play) { this.base = null; return; }
         var base = (bpm/local - 1)/(dir*range);
-        if (Math.abs(base) > 1.000001) { this.release(); return; }
+        if (Math.abs(base) > 1.000001) { this.releaseRate(); return; }
+        base = Math.max(-1, Math.min(1, base));
         var e = phase + this.advanceMs*bpm/60000 - pos;
         e -= Math.round(e);
         // Circular low-pass filter, then limit phase correction to 2%.
@@ -55,5 +111,33 @@ var MixetteFollow = {
         this.base = base;
         this.last = Math.max(-1,Math.min(1,base + bend*bpm/local/(dir*range)));
         engine.setValue(g,'rate',this.last);
+        // A rejected or delayed engine write must never become a local tempo proposal.
+        this.previousRate = Math.abs(engine.getValue(g,'rate') - this.last) < 0.0001 ? this.last : null;
+    }
+};
+
+// Enabled only by the Mixette Link Peer preset. Start/Stop is opt-in.
+// The first complete frame establishes the baseline without starting a deck.
+var MixettePeer = {
+    shareTransport: false,
+    init: function() { MixetteFollow.start(true); },
+    shutdown: function() { MixetteFollow.shutdown(); },
+    receive: MixetteFollow.receive,
+    presence: function() {
+        var deck = MixetteFollow.deck;
+        if (deck >= 1 && deck <= 4) midi.sendShortMsg(0xBE,30,deck + (this.shareTransport ? 8 : 0));
+    },
+    transport: function(group, play, remote) {
+        var m = MixetteFollow;
+        if (m.remotePlay !== null && remote !== m.remotePlay) {
+            // A network transition takes precedence over a simultaneous local action.
+            m.pendingPlay = remote;
+            if (play !== remote) engine.setValue(group,'play',remote);
+        } else if (m.pendingPlay === null && m.previousPlay !== null && play !== m.previousPlay) {
+            midi.sendShortMsg(0xBE,29,play);
+        }
+        m.remotePlay = remote;
+        if (play === m.pendingPlay) m.pendingPlay = null;
+        return m.pendingPlay === 0 ? 0 : play;
     }
 };

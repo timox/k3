@@ -8,7 +8,7 @@ const context = {engine: {
     getValue: (group, key) => deck[key] || 0,
     setValue(group, key, value) {
         assert.equal(group, '[Channel1]');
-        assert.equal(key, 'rate');
+        assert(['rate','play'].includes(key));
         assert(Math.abs(value) <= 1);
         deck[key] = value;
         writes++;
@@ -25,10 +25,21 @@ function frame(bpm, phase, skip = -1) {
         if (skip !== i) follow.receive(15,20+i,value);
     });
 }
+function unreachableTarget(send) {
+    deck.beat_distance = 0;
+    send(126,.25);
+    assert(Math.abs(tempo()-128.52)<1e-6);
+    send(150,0);
+    assert(Math.abs(tempo()-126)<1e-6);
+    send(150,0);
+    for (let i=0;i<8;i++) timer();
+    assert(Math.abs(tempo()-126)<1e-6);
+}
 follow.init();
 frame(128,.3,2);
 frame(169,.3);
 assert.equal(writes,0);
+unreachableTarget(frame);
 deck.beat_distance = .98;
 frame(128,.02);
 assert(tempo() > 128 && tempo() <= 128*1.02);
@@ -57,3 +68,79 @@ assert.equal(writes,before);
 follow.shutdown();
 assert.equal(timer,null);
 console.log('Mixxx Link Follow OK');
+
+// Exercise the same parser and deck in both directions. No reflected Link
+// frame or script-applied bend may be reinterpreted as a DJ gesture.
+const sent = [];
+context.midi = {sendShortMsg: (...packet) => sent.push(packet)};
+const peer = context.MixettePeer;
+const peerFrame = (bpm, phase, transport = 2) => {
+    frame(bpm, phase);
+    peer.receive(15, 25, transport);
+};
+deck.play = 1;
+deck.rate = 0;
+deck.rate_dir = -1;
+peer.init();
+assert.deepEqual(sent.shift(), [0xBE, 30, 1]);
+unreachableTarget(peerFrame);
+assert.deepEqual(sent.splice(0), [[0xBE,30,1],[0xBE,30,1]]);
+for (let i=0; i<20; ++i) {
+    peerFrame(123 + i/10, .02*i);
+    if (i%2 === 0) timer();
+}
+assert.deepEqual(sent.splice(0), [[0xBE,30,1],[0xBE,30,1]]);
+deck.rate = -0.5;
+peerFrame(124,0);
+assert.deepEqual(sent.splice(0), [[0xBE,26,0],[0xBE,27,98],[0xBE,28,56]]);
+peerFrame(126,.2);
+peerFrame(126,.4);
+assert.equal(sent.length,0);
+const beforeScratch = writes;
+deck.scratch2_enable = 1;
+peerFrame(126,.7);
+deck.rate = .35;
+peerFrame(126,.8);
+assert.equal(writes,beforeScratch);
+deck.scratch2_enable = 0;
+peerFrame(126,.9);
+assert.equal(writes,beforeScratch+1);
+assert.equal(sent.length,0);
+deck.play = 0;
+const paused = writes;
+peerFrame(120,.6);
+assert.equal(writes,paused);
+deck.play = 1;
+peerFrame(132,0);
+for (let i=0;i<6;i++) timer();
+assert.equal(deck.rate,-1);
+const incomplete = writes;
+[0,97,84].forEach((value,i) => peer.receive(15,20+i,value));
+for (let i=0;i<6;i++) timer();
+[0,0,2].forEach((value,i) => peer.receive(15,23+i,value));
+assert.equal(writes,incomplete);
+peer.shutdown();
+assert.deepEqual(sent.pop(),[0xBE,30,0]);
+sent.length=0;
+
+peer.shareTransport = true;
+peer.init();
+assert.deepEqual(sent.shift(),[0xBE,30,9]);
+peerFrame(125,.4,1);
+peerFrame(125,.5,0);
+assert.equal(deck.play,0);
+peerFrame(125,.6,0);
+assert.equal(sent.length,0);
+deck.play=1;
+peerFrame(125,.7,0);
+assert.deepEqual(sent.splice(0),[[0xBE,29,1]]);
+peerFrame(125,.8,1);
+peerFrame(125,.9,1);
+assert.equal(sent.length,0);
+peer.shutdown();
+assert.deepEqual(sent,[[0xBE,30,0]]);
+console.log('Mixxx Link Peer OK');
+
+const mapping = fs.readFileSync(path.join(__dirname, '../mixxx_midi_clock/MixettePeer.midi.xml'), 'utf8');
+assert.match(mapping, /filename="MixetteFollow.js" functionprefix="MixettePeer"/);
+assert.deepEqual([...mapping.matchAll(/<key>MixettePeer.receive<\/key>\s*<status>0xBF<\/status><midino>(0x..)<\/midino>/g)].map(m=>Number(m[1])), [20,21,22,23,24,25]);

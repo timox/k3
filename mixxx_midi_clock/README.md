@@ -31,7 +31,7 @@ Depuis la racine, `node tests/midi-clock.test.cjs` simule les contrôles Mixxx e
 
 ## Participer à Ableton Link avec Mixette Link Peer
 
-TimoxVasio héberge un participant du [SDK Ableton Link](https://github.com/Ableton/link/tree/45931b8bd2a7066f1950f2a0beab81a0c51f28fe) pour une platine Mixxx, en plus de son propre participant. Le script communique par MIDI avec TimoxVasio. Aucun serveur Node.js ni autre exécutable à lancer. Le nom Mixxx et la platine sont identifiés localement. Un autre logiciel Link peut simplement afficher un pair supplémentaire.
+TimoxVasio héberge un participant du [SDK Ableton Link](https://github.com/Ableton/link/tree/fd3cc12552995f16dd91109b4122fd02d8594f9f) pour une platine Mixxx, en plus de son propre participant. Le participant délégué utilise le SDK officiel Link Audio 5.0b4 sous le nom `Mixxx via TimoxVasio`. Seuls le tempo, la phase, le transport facultatif et la découverte sont utilisés. Aucun canal audio n’est publié ou reçu. Les clients qui listent les canaux ne verront donc pas forcément ce nom. Le script communique par MIDI local avec TimoxVasio. Aucun serveur Node.js ni autre exécutable à lancer. Le nom Mixxx et la platine sont identifiés localement. Un autre logiciel Link peut simplement afficher un pair supplémentaire.
 
 1. Dans TimoxVasio, démarrer le module MIDI, puis ouvrir **Ableton Link → Connect Mixxx**. Sélectionner le groupe bidirectionnel réservé à Mixxx, par exemple le groupe 4. Quitter Link Lead et les modes qui publient déjà Mixxx vers Link.
 2. Choisir **Connect**. Si des routes concurrentes sont listées, les vérifier avant de confirmer leur désactivation. Elles resteront désactivées après déconnexion. Aucun câble manuel ni route de retour à ajouter.

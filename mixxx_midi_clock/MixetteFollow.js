@@ -12,6 +12,7 @@ var MixetteFollow = {
         this.error = 0;
         this.partialAge = 0;
         this.presenceTicks = 0;
+        this.target = 0;
         this.data = [];
         this.age = 0;
         this.base = null;
@@ -63,12 +64,16 @@ var MixetteFollow = {
     },
     track: function(bpm, phase, transport) {
         var g = '[Channel' + this.deck + ']';
+        this.target = bpm;
+        this.status = 0;
         var local = engine.getValue(g,'local_bpm');
         var range = engine.getValue(g,'rateRange'), dir = engine.getValue(g,'rate_dir');
         var pos = engine.getValue(g,'beat_distance');
-        if (engine.getValue(g,'scratch2_enable') || engine.getValue(g,'sync_enabled') ||
-                !(local > 0 && range > 0 && Math.abs(dir) === 1 && pos >= 0 && pos <= 1) ||
-                !(bpm >= 20 && bpm <= 300)) { this.release(); return; }
+        if (engine.getValue(g,'scratch2_enable')) this.status = 3;
+        else if (engine.getValue(g,'sync_enabled')) this.status = 4;
+        else if (!(local > 0 && range > 0 && Math.abs(dir) === 1 && pos >= 0 && pos <= 1)) this.status = 5;
+        else if (!(bpm >= 20 && bpm <= 300)) this.status = 1;
+        if (this.status) { this.release(); return; }
         var play = engine.getValue(g,'play') ? 1 : 0;
         var rate = engine.getValue(g,'rate');
         if (this.peer) {
@@ -82,9 +87,7 @@ var MixetteFollow = {
                     Math.abs(rate - this.previousRate) > 0.0001) {
                 var wanted = Math.round(local * (1 + dir * range * rate) * 100);
                 if (wanted >= 2000 && wanted <= 30000) {
-                    midi.sendShortMsg(0xBE,26,wanted >> 14);
-                    midi.sendShortMsg(0xBE,27,(wanted >> 7) & 127);
-                    midi.sendShortMsg(0xBE,28,wanted & 127);
+                    MixettePeer.sendBpm(26, wanted / 100);
                     bpm = wanted / 100;
                     this.base = null;
                 }
@@ -95,9 +98,9 @@ var MixetteFollow = {
             this.previousPlay = play;
             this.previousRate = rate;
         }
-        if (!play) { this.base = null; return; }
+        if (!play) { this.status = 2; this.base = null; return; }
         var base = (bpm/local - 1)/(dir*range);
-        if (Math.abs(base) > 1.000001) { this.releaseRate(); return; }
+        if (Math.abs(base) > 1.000001) { this.status = 6; this.releaseRate(); return; }
         base = Math.max(-1, Math.min(1, base));
         var e = phase + this.advanceMs*bpm/60000 - pos;
         e -= Math.round(e);
@@ -113,6 +116,7 @@ var MixetteFollow = {
         engine.setValue(g,'rate',this.last);
         // A rejected or delayed engine write must never become a local tempo proposal.
         this.previousRate = Math.abs(engine.getValue(g,'rate') - this.last) < 0.0001 ? this.last : null;
+        if (this.previousRate === null) this.status = 7;
     }
 };
 
@@ -125,7 +129,21 @@ var MixettePeer = {
     receive: MixetteFollow.receive,
     presence: function() {
         var deck = MixetteFollow.deck;
-        if (deck >= 1 && deck <= 4) midi.sendShortMsg(0xBE,30,deck + (this.shareTransport ? 8 : 0));
+        if (!(deck >= 1 && deck <= 4)) return;
+        midi.sendShortMsg(0xBE,30,deck + (this.shareTransport ? 8 : 0));
+        // Read the deck's effective tempo on the heartbeat, never as a tempo proposal.
+        var m = MixetteFollow;
+        var measured = engine.getValue('[Channel' + deck + ']', 'bpm');
+        var stale = !m.target || m.age >= 6;
+        this.sendBpm(40, stale ? 0 : m.target);
+        this.sendBpm(43, measured);
+        midi.sendShortMsg(0xBE,46,stale ? 1 : m.status);
+    },
+    sendBpm: function(cc, bpm) {
+        var value = bpm > 0 && bpm <= 999 ? Math.round(bpm*100) : 0;
+        midi.sendShortMsg(0xBE,cc,value >> 14);
+        midi.sendShortMsg(0xBE,cc+1,(value >> 7) & 127);
+        midi.sendShortMsg(0xBE,cc+2,value & 127);
     },
     transport: function(group, play, remote) {
         var m = MixetteFollow;

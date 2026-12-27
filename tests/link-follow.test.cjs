@@ -72,7 +72,8 @@ console.log('Mixxx Link Follow OK');
 // Exercise the same parser and deck in both directions. No reflected Link
 // frame or script-applied bend may be reinterpreted as a DJ gesture.
 const sent = [];
-context.midi = {sendShortMsg: (...packet) => sent.push(packet)};
+const reports = [];
+context.midi = {sendShortMsg: (...packet) => (packet[1] >= 40 ? reports : sent).push(packet)};
 const peer = context.MixettePeer;
 const peerFrame = (bpm, phase, transport = 2) => {
     frame(bpm, phase);
@@ -83,7 +84,16 @@ deck.rate = 0;
 deck.rate_dir = -1;
 peer.init();
 assert.deepEqual(sent.shift(), [0xBE, 30, 1]);
+assert.equal(reports.pop()[2],1);
+reports.length = 0;
+deck.bpm = 121.25;
+peerFrame(125,0);
+for(let i=0;i<4;i++) timer();
+assert.deepEqual(reports.splice(0),[0,97,84,0,94,93,0].map((v,i)=>[0xBE,40+i,v]));
+assert.deepEqual(sent.splice(0),[[0xBE,30,1]]);
 unreachableTarget(peerFrame);
+assert.equal(reports[6][2],6);
+assert.equal(reports[13][2],1);
 assert.deepEqual(sent.splice(0), [[0xBE,30,1],[0xBE,30,1]]);
 for (let i=0; i<20; ++i) {
     peerFrame(123 + i/10, .02*i);

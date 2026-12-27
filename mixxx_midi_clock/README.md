@@ -33,13 +33,17 @@ Depuis la racine, `node tests/midi-clock.test.cjs` simule les contrôles Mixxx e
 
 TimoxVasio héberge un participant du [SDK Ableton Link](https://github.com/Ableton/link/tree/45931b8bd2a7066f1950f2a0beab81a0c51f28fe) pour une platine Mixxx, en plus de son propre participant. Le script communique par MIDI avec TimoxVasio. Aucun serveur Node.js ni autre exécutable à lancer. Le nom Mixxx et la platine sont identifiés localement. Un autre logiciel Link peut simplement afficher un pair supplémentaire.
 
-1. Installer une version de TimoxVasio qui propose **Mixxx Link Peer · bidirectional**. Démarrer le module MIDI, réserver un groupe TimoxVasio bidirectionnel et supprimer ses autres routes. Quitter Link Lead et les modes qui publient Mixxx vers Link.
-2. Dans **MIDI → Clock**, tirer un câble de **Mixxx · BPM + phase** vers ce groupe direct. Choisir **Mixxx Link Peer · bidirectional**. Sur un câble existant, ouvrir les propriétés par le menu contextuel et cocher **Mixxx Link Peer**. Ne pas ajouter de liaison de retour.
+1. Dans TimoxVasio, démarrer le module MIDI, puis ouvrir **Ableton Link → Connect Mixxx**. Sélectionner le groupe bidirectionnel réservé à Mixxx, par exemple le groupe 4. Quitter Link Lead et les modes qui publient déjà Mixxx vers Link.
+2. Choisir **Connect**. Si des routes concurrentes sont listées, les vérifier avant de confirmer leur désactivation. Elles resteront désactivées après déconnexion. Aucun câble manuel ni route de retour à ajouter.
 3. Copier ensemble `MixetteFollow.js` et `MixettePeer.midi.xml` dans le dossier `controllers` de Mixxx. Sous Windows, utiliser `%LOCALAPPDATA%\Mixxx\controllers`. Dans **Préférences → Contrôleurs**, activer uniquement **Mixette Link Peer** sur ce groupe. Il faut que le port Mixxx puisse émettre et recevoir. Désactiver Mixette Link Follow, Mixette MIDI Clock et tout renvoi de ce groupe.
 4. Charger un morceau avec grille analysée sur la platine 1. Désactiver SYNC sur cette platine. Pour choisir une autre platine, régler `deck` de 1 à 4 dans le JS. Lancer la lecture. Le curseur de vitesse doit couvrir la cible et laisser environ 2 % de marge pour le recalage. À la butée, la phase peut rester décalée. Une valeur positive de `advanceMs` avance la cible si le son est en retard. Recharger le mapping après un changement du JS.
 5. Ouvrir **Ableton Link** dans TimoxVasio et vérifier **Connected · Deck 1**. Le script signale sa présence même à l’arrêt. Tester le pitch dans Mixxx pendant la lecture, puis changer le tempo dans un autre pair. Pour le changer depuis TimoxVasio, cocher **Standalone Link**. Le script suit la phase à la noire et ne déplace jamais la grille collective quand on déplace la tête de lecture.
 
 **Transport facultatif.** La lecture reste manuelle par défaut. Pour partager les changements de lecture, régler `MixettePeer.shareTransport` à `true` dans le fichier et activer Start Stop Sync chez les autres pairs. La première trame initialise le suivi sans lancer la platine. Les transitions suivantes peuvent lancer et arrêter la lecture à distance. Le mapping ne transmet ni le titre, ni une position absolue, ni de l’audio.
+
+### Vérifier le suivi
+
+**Connected · Deck 1** confirme la présence. En lecture, modifier le tempo de Renoise de 1 BPM dans la plage de vitesse de la platine. Comparer **Received** (cible reçue par le script) et **Mixxx** (commande `bpm` lue dans Mixxx). **Following tempo** indique un écart de 0,10 BPM maximum sur cet échantillon et une cible correspondant au tempo Link. Le recalage de phase peut provoquer un écart temporaire. Cette mesure ne vérifie ni la phase audio ni les délais de sortie. **Tempo unverified** indique un retour absent ou périmé. Mettre à jour le script et TimoxVasio ensemble.
 
 ### Contrat du groupe dédié
 
@@ -49,6 +53,10 @@ TimoxVasio héberge un participant du [SDK Ableton Link](https://github.com/Able
 | Mixxx → TimoxVasio | 15 | 26–28 | Nouveau BPM × 100, octet fort en premier, de 20 à 300 BPM |
 | Mixxx → TimoxVasio | 15 | 29 | Arrêt (0) ou lecture (1) si le partage est activé |
 | Mixxx → TimoxVasio | 15 | 30 | Numéro de platine, augmenté de 8 si transport partagé, toutes les 400 ms. Zéro à la fermeture |
+| Mixxx → TimoxVasio | 15 | 40–42, 43–45 | Cible reçue puis BPM de platine, même encodage que CC26–28. Zéro si indisponible |
+| Mixxx → TimoxVasio | 15 | 46 | 0 suivi actif, 1 trame absente, 2 pause, 3 scratch, 4 SYNC, 5 grille ou contrôles indisponibles, 6 hors plage, 7 réglage non appliqué |
+
+Les CC40–46 suivent chaque présence non nulle, dans l’ordre et en moins de 100 ms. La mesure expire après 800 ms. Elle ne modifie jamais le tempo Link. Seuls CC26–28 proposent un changement de tempo.
 
 TimoxVasio émet une trame toutes les 40 ms une fois connecté. Une perte de présence de 1,5 s retire le participant délégué. Les pairs distants peuvent mettre un délai supplémentaire à constater le départ. Le script abandonne les fragments incomplets, retire la correction temporaire après environ 600 ms de silence pendant la lecture et ignore ses propres corrections. Pendant un scratch signalé par Mixxx (`scratch2_enable`), Peer et Follow suspendent le suivi. À la reprise, Peer relit les commandes sans publier le geste comme changement de tempo. Toute modification externe du curseur pendant la lecture peut être interprétée comme un geste du DJ. Éviter les autres scripts qui pilotent ce curseur.
 

@@ -54,9 +54,14 @@ TimoxVasio héberge un participant du [SDK Ableton Link](https://github.com/Able
 | Mixxx → TimoxVasio | 15 | 29 | Arrêt (0) ou lecture (1) si le partage est activé |
 | Mixxx → TimoxVasio | 15 | 30 | Numéro de platine, augmenté de 8 si transport partagé, toutes les 400 ms. Zéro à la fermeture |
 | Mixxx → TimoxVasio | 15 | 40–42, 43–45 | Cible reçue puis BPM de platine, même encodage que CC26–28. Zéro si indisponible |
-| Mixxx → TimoxVasio | 15 | 46 | 0 suivi actif, 1 trame absente, 2 pause, 3 scratch, 4 SYNC, 5 grille ou contrôles indisponibles, 6 hors plage, 7 réglage non appliqué |
+| Mixxx → TimoxVasio | 15 | 46 | 0 suivi actif, 1 trame absente, 2 pause, 3 scratch, 4 SYNC, 5 grille ou contrôles indisponibles, 6 hors plage, 7 réglage non appliqué, 8 plage ±50 % refusée ou modifiée |
+| Mixxx → TimoxVasio | 15 | 47–48 | En suivi actif uniquement, écart signé Link moins platine en fractions de noire. Décoder par (128 × CC47 + CC48 − 8192) / 16384 |
 
-Les CC40–46 suivent chaque présence non nulle, dans l’ordre et en moins de 100 ms. La mesure expire après 800 ms. Elle ne modifie jamais le tempo Link. Seuls CC26–28 proposent un changement de tempo.
+Le preset **Mixette Link Peer** impose ±50 % sur la platine choisie à la première trame valide avec grille utilisable. Il restaure la plage précédente à la fermeture ou après six cycles de 100 ms sans trame si la plage est toujours ±50 %. En cas de refus ou de modification, reconnecter le script. Le preset Follow conserve la plage manuelle.
+
+La phase est échantillonnée avant compensation et lissage. Une valeur positive indique une platine en retard sur la trame reçue. Le délai audio de la carte son reste inconnu.
+
+Les CC40–48 suivent chaque présence non nulle, dans l’ordre et en moins de 100 ms. La mesure expire après 800 ms. Elle ne modifie jamais le tempo Link. Seuls CC26–28 proposent un changement de tempo.
 
 TimoxVasio émet une trame toutes les 40 ms une fois connecté. Une perte de présence de 1,5 s retire le participant délégué. Les pairs distants peuvent mettre un délai supplémentaire à constater le départ. Le script abandonne les fragments incomplets, retire la correction temporaire après environ 600 ms de silence pendant la lecture et ignore ses propres corrections. Pendant un scratch signalé par Mixxx (`scratch2_enable`), Peer et Follow suspendent le suivi. À la reprise, Peer relit les commandes sans publier le geste comme changement de tempo. Toute modification externe du curseur pendant la lecture peut être interprétée comme un geste du DJ. Éviter les autres scripts qui pilotent ce curseur.
 

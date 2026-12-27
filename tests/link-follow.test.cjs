@@ -8,8 +8,9 @@ const context = {engine: {
     getValue: (group, key) => deck[key] || 0,
     setValue(group, key, value) {
         assert.equal(group, '[Channel1]');
-        assert(['rate','play'].includes(key));
+        assert(['rate','play','rateRange'].includes(key));
         assert(Math.abs(value) <= 1);
+        if (key === 'rateRange') deck.rate *= deck.rateRange / value; // Mixxx preserves the speed ratio
         deck[key] = value;
         writes++;
     },
@@ -29,9 +30,9 @@ function unreachableTarget(send) {
     deck.beat_distance = 0;
     send(126,.25);
     assert(Math.abs(tempo()-128.52)<1e-6);
-    send(150,0);
+    send(190,0);
     assert(Math.abs(tempo()-126)<1e-6);
-    send(150,0);
+    send(190,0);
     for (let i=0;i<8;i++) timer();
     assert(Math.abs(tempo()-126)<1e-6);
 }
@@ -87,10 +88,13 @@ assert.deepEqual(sent.shift(), [0xBE, 30, 1]);
 assert.equal(reports.pop()[2],1);
 reports.length = 0;
 deck.bpm = 121.25;
-peerFrame(125,0);
+deck.beat_distance = .96875;
+peerFrame(125,.03125);
+assert.equal(deck.rateRange,.5);
 for(let i=0;i<4;i++) timer();
-assert.deepEqual(reports.splice(0),[0,97,84,0,94,93,0].map((v,i)=>[0xBE,40+i,v]));
+assert.deepEqual(reports.splice(0),[0,97,84,0,94,93,0,72,0].map((v,i)=>[0xBE,40+i,v]));
 assert.deepEqual(sent.splice(0),[[0xBE,30,1]]);
+follow.release();
 unreachableTarget(peerFrame);
 assert.equal(reports[6][2],6);
 assert.equal(reports[13][2],1);
@@ -100,7 +104,7 @@ for (let i=0; i<20; ++i) {
     if (i%2 === 0) timer();
 }
 assert.deepEqual(sent.splice(0), [[0xBE,30,1],[0xBE,30,1]]);
-deck.rate = -0.5;
+deck.rate = -0.1;
 peerFrame(124,0);
 assert.deepEqual(sent.splice(0), [[0xBE,26,0],[0xBE,27,98],[0xBE,28,56]]);
 peerFrame(126,.2);
@@ -123,7 +127,7 @@ assert.equal(writes,paused);
 deck.play = 1;
 peerFrame(132,0);
 for (let i=0;i<6;i++) timer();
-assert.equal(deck.rate,-1);
+assert.equal(deck.rateRange,.1);
 const incomplete = writes;
 [0,97,84].forEach((value,i) => peer.receive(15,20+i,value));
 for (let i=0;i<6;i++) timer();
@@ -149,6 +153,17 @@ peerFrame(125,.9,1);
 assert.equal(sent.length,0);
 peer.shutdown();
 assert.deepEqual(sent,[[0xBE,30,0]]);
+assert.equal(deck.rateRange,.1);
+peer.init();
+deck.beat_distance = .03125;
+peerFrame(139,.96875);
+assert.equal(follow.status,0);
+assert.equal(follow.phaseCode,7168);
+deck.rateRange = .16;
+peerFrame(114,0);
+assert.equal(follow.status,8);
+peer.shutdown();
+assert.equal(deck.rateRange,.16);
 console.log('Mixxx Link Peer OK');
 
 const mapping = fs.readFileSync(path.join(__dirname, '../mixxx_midi_clock/MixettePeer.midi.xml'), 'utf8');

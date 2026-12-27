@@ -5,6 +5,8 @@ var MixetteFollow = {
     init: function() { MixetteFollow.start(false); },
     start: function(peer) {
         this.peer = peer;
+        this.savedRange = null;
+        this.rangeFailed = false;
         this.previousRate = null;
         this.previousPlay = null;
         this.remotePlay = null;
@@ -19,7 +21,7 @@ var MixetteFollow = {
         this.timer = engine.beginTimer(100, function() {
             var m = MixetteFollow;
             if (m.data.length && ++m.partialAge >= 2) m.data = [];
-            if (++m.age === 6) m.release();
+            if (++m.age === 6) m.disconnect();
             if (m.peer && ++m.presenceTicks === 4) {
                 m.presenceTicks = 0;
                 MixettePeer.presence();
@@ -42,12 +44,26 @@ var MixetteFollow = {
         this.base = null;
         this.error = 0;
     },
+    disconnect: function() {
+        this.release();
+        if (this.savedRange !== null) {
+            var g = '[Channel' + this.deck + ']';
+            // Leave an explicit user change alone.
+            if (this.savedRange !== 0.5 && engine.getValue(g,'rateRange') === 0.5) {
+                engine.setValue(g,'rateRange',this.savedRange);
+                if (engine.getValue(g,'rateRange') !== this.savedRange)
+                    console.log('Mixette Link Peer: failed to restore rateRange on ' + g);
+            }
+            this.savedRange = null;
+        }
+        this.rangeFailed = false;
+    },
     shutdown: function() {
         if (this.timer) engine.stopTimer(this.timer);
         this.timer = 0;
         if (this.peer) midi.sendShortMsg(0xBE, 30, 0);
         this.peer = false;
-        this.release();
+        this.disconnect();
     },
     receive: function(channel, control, value) {
         var m = MixetteFollow;
@@ -75,6 +91,22 @@ var MixetteFollow = {
         else if (!(bpm >= 20 && bpm <= 300)) this.status = 1;
         if (this.status) { this.release(); return; }
         var play = engine.getValue(g,'play') ? 1 : 0;
+        if (this.peer) {
+            if (this.savedRange === null) {
+                this.savedRange = range;
+                if (range !== 0.5) {
+                    engine.setValue(g,'rateRange',0.5);
+                    range = engine.getValue(g,'rateRange');
+                }
+            }
+            if (range !== 0.5 || this.rangeFailed) {
+                this.rangeFailed = true;
+                this.status = 8;
+                this.base = null;
+                this.release();
+                return;
+            }
+        }
         var rate = engine.getValue(g,'rate');
         if (this.peer) {
             if (MixettePeer.shareTransport && transport <= 1) {
@@ -102,7 +134,10 @@ var MixetteFollow = {
         var base = (bpm/local - 1)/(dir*range);
         if (Math.abs(base) > 1.000001) { this.status = 6; this.releaseRate(); return; }
         base = Math.max(-1, Math.min(1, base));
-        var e = phase + this.advanceMs*bpm/60000 - pos;
+        // Raw Link minus deck, before advance, filtering or bend. Positive = deck late.
+        var difference = phase - pos;
+        this.phaseCode = (Math.round(difference * 16384) + 24576) % 16384;
+        var e = difference + this.advanceMs*bpm/60000;
         e -= Math.round(e);
         // Circular low-pass filter, then limit phase correction to 2%.
         if (this.base === null) this.error = e;
@@ -137,7 +172,12 @@ var MixettePeer = {
         var stale = !m.target || m.age >= 6;
         this.sendBpm(40, stale ? 0 : m.target);
         this.sendBpm(43, measured);
-        midi.sendShortMsg(0xBE,46,stale ? 1 : m.status);
+        var status = stale ? 1 : m.status;
+        midi.sendShortMsg(0xBE,46,status);
+        if (status === 0) {
+            midi.sendShortMsg(0xBE,47,m.phaseCode >> 7);
+            midi.sendShortMsg(0xBE,48,m.phaseCode & 127);
+        }
     },
     sendBpm: function(cc, bpm) {
         var value = bpm > 0 && bpm <= 999 ? Math.round(bpm*100) : 0;

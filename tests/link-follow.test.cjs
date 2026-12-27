@@ -87,6 +87,26 @@ peer.init();
 assert.deepEqual(sent.shift(), [0xBE, 30, 1]);
 assert.equal(reports.pop()[2],1);
 reports.length = 0;
+// Change tempo 1 ms after a frame, leaving 9 ms at the previous speed.
+// Keep Link and deck phase continuous across jumps, including beat wrap.
+let linkPhase = 0;
+deck.beat_distance = 0;
+for (const bpm of [120, 166, 99, 120, 153]) {
+    const previous = tempo();
+    for (let ms = 0; ms < 8000; ms += 10) {
+        linkPhase = (linkPhase + (ms === 0 ? previous + 9*bpm : 10*bpm)/60000) % 1;
+        deck.beat_distance = (deck.beat_distance + tempo()*10/60000) % 1;
+        peerFrame(bpm, linkPhase);
+        deck.bpm = tempo();
+        if (ms % 100 === 90) timer();
+        const error = linkPhase - deck.beat_distance;
+        assert(Math.abs(error - Math.round(error))*60000/bpm < 7);
+        if (ms >= 5000) assert(Math.abs(deck.bpm - bpm) < 1e-6);
+    }
+}
+assert(sent.every(packet => packet[1] === 30)); // presence only, no tempo echo
+sent.length = reports.length = 0;
+follow.release();
 deck.bpm = 121.25;
 deck.beat_distance = .96875;
 peerFrame(125,.03125);

@@ -22,7 +22,23 @@ def build(source=SOURCE):
         raise ValueError(f'Structure LateNight inattendue : {order}, adaptation refusée')
     ordered = iter(blocks[order.index(str(n))] for n in range(1, 5))
     texts[paths[2]] = re.sub(pattern, lambda _: next(ordered), texts[paths[2]], flags=re.S)
+    # Move whole waveform panels so deck colours and visibility follow each channel.
+    wavefile = 'waveforms_container.xml'
+    waves = ET.parse(source / wavefile, parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
+    for group in waves.iter('WidgetGroup'):
+        children = group.find('Children')
+        if children is None:
+            continue
+        channels = [panel.findtext("Children/Template[@src='skins:LateNight/waveform.xml']/SetVariable[@name='ChanNum']") for panel in children]
+        if channels == ['3', '1', '2', '4']:
+            children[:] = [children[channels.index(str(n))] for n in range(1, 5)]
+            group.find('Layout').text = 'vertical'
+            break
+    else:
+        raise ValueError('Disposition des formes d’onde LateNight inattendue')
+    texts[wavefile] = ET.tostring(waves.getroot(), encoding='unicode')
     for name, old, new in [
+        ('skin.xml', 'skins:LateNight/waveforms_container.xml', 'skin:waveforms_container.xml'),
         ('skin.xml', '<title>LateNight</title>', f'<title>{NAME}</title>'),
         ('skin.xml', 'skins:LateNight/mixer.xml', 'skin:mixer.xml'),
         ('mixer.xml', 'skins:LateNight/mixer/mixer_4decks.xml', 'skin:mixer/mixer_4decks.xml'),

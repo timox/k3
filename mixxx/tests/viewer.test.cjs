@@ -44,3 +44,15 @@ test('large reader preserves gestures and SHIFT and navigates only through searc
     assert.ok(html.includes('class="k3-reader"'));
     assert.ok(html.includes('font-size:16px;line-height:1.6'));
 });
+
+test('card selection locates its modifier and diagram selection zooms the photo', () => {
+    const {component: c} = viewer();
+    c.select(22);
+    const active = () => c.renderVals().markers.filter(m => m.markerClass).map(m => m.num);
+    assert.deepEqual(Array.from(active()), [22, 37]);
+    c.renderVals().markers.find(m => m.num === 1).onClick();
+    assert.match(c.renderVals().photoStyle, /scale/);
+    assert.deepEqual(Array.from(active()), [1]);
+    c.select(1);
+    assert.doesNotMatch(c.renderVals().photoStyle, /scale/);
+});

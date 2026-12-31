@@ -48,8 +48,7 @@ du bouton LAYER et les transitions réelles restent à confirmer sur le matérie
 - SHIFT est reconnu dans les trois couches, mais la grille et la navigation de
   cet essai ne sont affectées que dans la couche Base.
 
-Les boutons supérieurs de la rangée 1, les effets et la couche Hotcues ne sont pas
-transposés. Les autres commandes approuvées sont maintenant affectées. Aucun retour LED logiciel n’est ajouté ; les
+Maintenir le bouton supérieur de rangée 1 et tourner l’encodeur du haut de la même colonne déplace le curseur d’un temps par cran, ou toute la boucle si elle est active. Tourner à droite avance, à gauche recule. Relâcher rend à l’encodeur sa fonction boucle ou tonalité. Les effets et la couche Hotcues ne sont pas transposés. Les autres commandes approuvées sont maintenant affectées. Aucun retour LED logiciel n’est ajouté ; les
 couleurs matérielles ne prouvent pas l’état des CUE. L’aide HTML décrit les 52 positions.
 
 ## Encodeurs supérieurs : boucle et tonalité
@@ -90,7 +89,7 @@ actions logicielles, pas la bonne association des poussoirs physiques.
 
 Ouvrir `mixxx/Xone-K3-mapping.html` (point d’entrée) ou `Xone-K3-CUE-4.html` : texte des fiches agrandi, recherche par commande
 ou `#repère`, clic sur une fiche ou un repère pour une lecture agrandie.
-Précédent/Suivant parcourt les résultats. La présentation s’adapte au mobile
+Un clic sur un bouton du schéma agrandit la photo autour de lui. Un clic sur une fiche agrandit son texte et fait clignoter les repères associés, dont SHIFT pour les combinaisons. Les loupes de la fiche montrent leur emplacement. Un second clic sur la sélection ferme le zoom. Précédent/Suivant parcourt les résultats. La présentation s’adapte au mobile
 et les fiches sont accessibles au clavier. Cette notice décrit les commandes
 effectivement affectées ; les fonctions futures restent signalées comme non affectées.
 Le titre « notice actuelle · quatre platines » distingue cette version de

@@ -45,8 +45,10 @@ def build():
 
     grid = [[22, 23, 24, 25], [26, 27, 28, 29], [30, 49, 50, 31], [32, 51, 52, 33]]
     for d in range(1, 5):
+        seek = 'Maintenir le bouton supérieur de la rangée 1 et tourner l’encodeur du haut de la même colonne : un temps par cran, vers la droite pour avancer, vers la gauche pour reculer. Une boucle active se déplace en entier ; sinon le curseur de lecture se déplace. Relâcher pour retrouver la rotation normale. Aucun retour LED logiciel.'
+        control(0, 'Switch', d - 1, [11, 44, 46, 14][d - 1], f'Déplacement · platine {d}', seek, f'seekHold{d}')
         control(0, 'Encoder', d - 1, d, f'Boucle / tonalité · platine {d}',
-                'rotation relative : en mode boucle, longueur par puissances de deux entre ¼ et 512 temps ; adapte une boucle active correspondant à la longueur sélectionnée. En mode tonalité, ±1 demi-ton par cran, sans changer le tempo.', f'loopTurn{d}', 'turn')
+                'rotation relative : en mode boucle, longueur par puissances de deux entre ¼ et 512 temps ; adapte une boucle active correspondant à la longueur sélectionnée. En mode tonalité, ±1 demi-ton par cran, sans changer le tempo. ' + seek, f'loopTurn{d}', 'turn')
         control(0, 'Switch', 29 + d, d, f'Boucle · platine {d}',
                 'appui sans SHIFT : démarre une boucle à la position actuelle avec la longueur sélectionnée (4 temps si aucune longueur disponible), ou désactive la boucle active ; conserve lecture/pause, même en mode tonalité.', f'loopPush{d}')
         control(0, 'Switch', 29 + d, d, f'Mode tonalité · platine {d}',
@@ -121,7 +123,7 @@ def build():
     groups = [
         dict(col='left', title='Encodeurs supérieurs · quatre colonnes', nums=[1, 2, 3, 4]),
         dict(col='left', title='Égalisation · quatre colonnes', nums=[5, 38, 41, 8, 6, 39, 42, 9, 7, 40, 43, 10]),
-        dict(col='left', title='Boutons supérieurs · rangée 1 · non affectés', nums=[11, 44, 46, 14]),
+        dict(col='left', title='Boutons supérieurs · rangée 1 · déplacement', nums=[11, 44, 46, 14]),
         dict(col='left', title='Boutons supérieurs · rangée 2 · volume / vitesse', nums=[12, 45, 47, 15]),
         dict(col='left', title='Boutons supérieurs · rangée 3 · casque', nums=[13, 17, 48, 16]),
         dict(col='right', title='Faders · quatre colonnes', nums=[18, 19, 20, 21]),
@@ -130,7 +132,7 @@ def build():
     ]
     template = re.sub(r'const GROUPS = .*?;', lambda _: 'const GROUPS = ' + json.dumps(groups, ensure_ascii=False) + ';', template, count=1, flags=re.S)
     template = re.sub(r'const FX_NUMS = .*?;', 'const FX_NUMS = new Set([]);', template, count=1)
-    template = template.replace("Deux platines. Aucune donnée n'est intégrée à la page : importez un fichier XML ou JSON pour afficher les commandes.", 'Couche Base, canal 1, colonnes 1–4 = platines 1–4. CUE, navigation, boucle/tonalité, EQ, casque et volume/vitesse avec reprise de position. Boutons supérieurs rangée 1 et couches Effets/Hotcues non affectés. Encodeurs : appui boucle, rotation longueur, SHIFT + appui mode tonalité.')
+    template = template.replace("Deux platines. Aucune donnée n'est intégrée à la page : importez un fichier XML ou JSON pour afficher les commandes.", 'Couche Base, canal 1, colonnes 1–4 = platines 1–4. CUE, navigation, boucle/tonalité, EQ, casque et volume/vitesse avec reprise de position. Bouton supérieur rangée 1 maintenu + encodeur : déplacement par temps du curseur ou de la boucle active. Couches Effets/Hotcues non affectées. Encodeurs : appui boucle, rotation longueur, SHIFT + appui mode tonalité.')
     template = template.replace("'xoneK3Mapping.loadedData'", "'xoneK3CueTrial.loadedData'")
     start = template.index('    try {\n      const saved = localStorage.getItem(STORAGE_KEY);')
     end = template.index('    this._onResize', start)

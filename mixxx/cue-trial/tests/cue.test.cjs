@@ -309,3 +309,18 @@ test('diagnostic request ignores unrelated MIDI and zero values', () => {
     assert.equal(f.sysex.length, 0);
     assert.equal(f.logs.length, 0);
 });
+
+test('row one holds seek on its own deck and moves an active loop', () => {
+    const f = fixture();
+    f.k.seekHold2(0, 49, 127, 0x90);
+    f.k.loopTurn2(0, 1, 2);
+    assert.deepEqual(f.calls.at(-1), ['[Channel2]', 'beatjump', 2]);
+    f.k.loopTurn1(0, 0, 1);
+    assert.equal(f.calls.at(-1)[1], 'beatloop_size');
+    f.put(2, 'loop_enabled', 1);
+    f.k.loopTurn2(0, 1, 127);
+    assert.deepEqual(f.calls.at(-1), ['[Channel2]', 'loop_move', -1]);
+    f.k.seekHold2(0, 49, 0, 0x80);
+    f.k.loopTurn2(0, 1, 1);
+    assert.equal(f.calls.at(-1)[1], 'beatloop_size');
+});

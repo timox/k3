@@ -14,16 +14,22 @@ class SkinOrderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder)
             (source / 'mixer').mkdir()
-            (source / 'skin.xml').write_text('<skin><manifest><title>LateNight</title></manifest><Template src="skins:LateNight/mixer.xml"/><Template src="skins:LateNight/decks/deck.xml"/></skin>')
+            (source / 'skin.xml').write_text('<skin><Template src="skins:LateNight/waveforms_container.xml"/><manifest><title>LateNight</title></manifest><Template src="skins:LateNight/mixer.xml"/><Template src="skins:LateNight/decks/deck.xml"/></skin>')
             (source / 'mixer.xml').write_text('<Template><Template src="skins:LateNight/mixer/mixer_4decks.xml"/></Template>')
             path = source / 'mixer/mixer_4decks.xml'
             path.write_text('<Template>' + ''.join(
                 f'<Template src="skins:LateNight/mixer/channel_4decks.xml"><SetVariable name="ChanNum">{n}</SetVariable><SetVariable name="xfaderLeft">style{n}</SetVariable></Template>'
                 for n in [3, 1, 2, 4]) + '</Template>')
+            panels = ''.join(f'<WidgetGroup><Children><Template src="skins:LateNight/waveform.xml"><SetVariable name="ChanNum">{n}</SetVariable></Template></Children></WidgetGroup>' for n in (3, 1, 2, 4))
+            (source / 'waveforms_container.xml').write_text(f'<Template><WidgetGroup><Layout>vertical</Layout><Children>{panels}</Children></WidgetGroup></Template>')
             before = path.read_bytes()
             files = skin.build(source)
-            self.assertEqual(len(files), 3)
+            self.assertEqual(len(files), 4)
             root = ET.fromstring(files['mixer/mixer_4decks.xml'])
+            waves = ET.fromstring(files['waveforms_container.xml'])
+            self.assertEqual(waves.findtext('WidgetGroup/Layout'), 'vertical')
+            self.assertEqual([x.text for x in waves.iter('SetVariable')], list('1234'))
+            self.assertIn(b'skin:waveforms_container.xml', files['skin.xml'])
             channels = root.findall('Template')
             self.assertEqual([x.findtext('SetVariable') for x in channels], ['1', '2', '3', '4'])
             self.assertEqual([x.findall('SetVariable')[1].text for x in channels], ['style1', 'style2', 'style3', 'style4'])
